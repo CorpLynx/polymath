@@ -1,0 +1,27 @@
+{
+  "name": "Polymath",
+  "group": "Research & AI",
+  "gui": 0,
+  "aws": 0,
+  "blurb": "iPhone app that turns any subject into a course, backed by a Python AI server.",
+  "what": "An iPhone app that builds structured courses with spaced review, mastery checks and an AI tutor. A FastAPI server with an arq worker, Postgres and Valkey runs the course-building pipeline, normally on dev-vm.",
+  "url": [["API health", "http://127.0.0.1:8000/health"]],
+  "services": [{"name": "API", "port": 8000, "match": "polymath|podman|gvproxy"}],
+  "start": [
+    ["Start server (on the host that runs it)", "cd {ROOT}/polymath/backend && podman compose up -d --build"],
+    ["Copy code to dev-vm", "cd {ROOT}/polymath && scripts/sync-dev-vm.sh"],
+    ["Test iOS core", "cd {ROOT}/polymath/ios/PolymathCore && scripts/test.sh"]
+  ],
+  "stop": [["Stop server", "cd {ROOT}/polymath/backend && podman compose down"]],
+  "steps": [
+    "First run: in backend/, copy .env.example to .env and set TOKEN_HASH_SECRET, POSTGRES_PASSWORD, ANTHROPIC_API_KEY and PUBLIC_BASE_URL.",
+    "Start the server with the Start button, then run scripts/smoke.sh in backend/ to check health, auth and the worker queue.",
+    "Make a phone token: podman compose exec api python -m app.admin create-token --name iphone --qr",
+    "Backend tests run on dev-vm: ssh dev-vm 'cd ~/src/polymath/backend && uv run pytest'."
+  ],
+  "notes": [
+    "Edit on the Mac, then mirror to dev-vm with scripts/sync-dev-vm.sh. The Mac copy is the source of truth.",
+    "The Xcode project is not built yet. Only the PolymathCore Swift package and its tests run.",
+    "uv and docker are not installed on this Mac, so run the backend with podman or on dev-vm."
+  ]
+}

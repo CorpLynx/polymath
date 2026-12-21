@@ -1,0 +1,17 @@
+# Model per role, per provider. Pipeline code names roles (planner, writer, fast, vision), never models.
+# A provider is enabled only when its API key is set in the environment.
+anthropic:
+  max_context: 200000
+  models:
+    planner: claude-sonnet-5-5   # MAY be claude-opus-5-5
+    writer: claude-sonnet-5-5
+    fast: claude-haiku-5-5
+    vision: claude-sonnet-5-5
+
+# Added in M6; fill in the model names you want.
+# gemini:
+#   models: { planner: , writer: , fast: , vision: }
+# openai:
+#   models: { planner: , writer: , fast: , vision: }
+# openai_compat:
+#   models: { planner: , writer: , fast: , vision: }

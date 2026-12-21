@@ -1,0 +1,57 @@
+[project]
+name = "polymath-backend"
+version = "0.1.0"
+description = "Polymath course-builder backend: FastAPI API and arq worker"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.58",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "httpx>=0.29",
+    "sqlalchemy[asyncio]>=2.1",
+    "asyncpg>=0.32",
+    "alembic>=1.20",
+    "arq>=0.28",
+    "pyyaml>=6.0.5",
+    "segno>=1.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "aiosqlite>=0.22",
+    "ruff>=0.17",
+    "mypy>=2.5",
+    "types-pyyaml>=6.0.12",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]  # fixture secrets
+"alembic/*" = ["I"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/"]
+
+[[tool.mypy.overrides]]
+module = ["arq.*", "segno.*"]
+ignore_missing_imports = true
