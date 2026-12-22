@@ -71,17 +71,25 @@ Mock mode: `podman compose --profile mock up -d` also starts an API on port 8001
 
 ## iOS
 
-Open `ios/Polymath.xcodeproj`. After changing `ios/project.yml` or adding targets, run `cd ios && xcodegen generate`. New source files inside existing folders are picked up by regenerating too.
+Build products are never kept: the scripts below build in a temporary folder and delete it when they finish.
 
 ```sh
-cd ios
-xcodebuild test -project Polymath.xcodeproj -scheme Polymath -destination 'platform=iOS Simulator,name=iPhone 17'
-# also check against a running server, from inside the app (App Transport Security applies):
-TEST_RUNNER_POLYMATH_IT_URL=http://192.168.254.39:8000 TEST_RUNNER_POLYMATH_IT_TOKEN=pm_... xcodebuild test ...
-# PolymathCore alone, fast, on macOS:
-cd PolymathCore && scripts/test.sh
+scripts/ios-run.sh                 # build, install and launch on the iPhone 17 simulator
+scripts/ios-test.sh                # package tests, renderer test, app and UI tests
+scripts/ios-test.sh core           # PolymathCore and PolymathData (swift test)
+scripts/ios-test.sh app -only-testing:PolymathUITests/StudyFlowUITests
 ```
 
-Package tests: `cd ios/PolymathCore && swift test` (FSRS vectors: `/tmp/fsrsref/bin/python shared/fixtures/fsrs/generate.py`, see the file for setup). Renderer test: `node ios/LessonRendererTests/render.test.js`.
+`ios-run.sh` passes launch arguments to the app. Demo states use the in-memory store, so they reset on every launch:
 
-Launch with `--mock-api` (Scheme > Run > Arguments) to run against the built-in mock server: the token `pm_demo` connects, anything else is rejected, and a host containing `unreachable` fails as if the server were down.
+```sh
+scripts/ios-run.sh --in-memory-store --skip-onboarding                       # sample course, nothing done yet
+scripts/ios-run.sh --in-memory-store --skip-onboarding --seed-due-reviews    # nine cards due for review
+scripts/ios-run.sh --in-memory-store --skip-onboarding --seed-gate-ready     # module 1 gate quiz open
+scripts/ios-run.sh --in-memory-store --skip-onboarding --seed-backlog        # catch-up plan offered
+scripts/ios-run.sh --mock-api      # offline mock server: token pm_demo connects
+```
+
+From Xcode: open `ios/Polymath.xcodeproj`, pick the Polymath scheme and an iPhone simulator in the toolbar, and press ⌘R. Xcode keeps its own build in `~/Library/Developer/Xcode/DerivedData`; delete `Polymath-*` there when you're done.
+
+After changing `ios/project.yml` or adding files, run `cd ios && xcodegen generate`. FSRS reference vectors: see `shared/fixtures/fsrs/generate.py`.
