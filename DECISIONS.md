@@ -20,6 +20,7 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 ## Development setup
 
 - **Source of truth is the Mac** (`~/Desktop/repo/polymath`, git). `scripts/sync-dev-vm.sh` mirrors it to `dev-vm:~/src/polymath`, where the backend's tests and compose stack run. iOS work needs Xcode on the Mac anyway, and one git checkout avoids two diverging copies. Files that live only on the VM (`.env`, `.venv`) are excluded from the sync and never deleted by it.
+- **GitHub repo `CorpLynx/polymath` is public during initial testing**, so macOS CI minutes are free, and goes private once the app is more stable (`gh repo edit CorpLynx/polymath --visibility private --accept-visibility-change-consequences`). Nothing secret is committed: `.env` is gitignored and gitleaks finds no leaks.
 - **Podman instead of Docker** on dev-vm. `docker-compose.yml` uses only standard Compose features, so `docker compose up` works the same.
 - **uv** manages the backend's Python 3.12 and dependencies (`uv.lock` is committed). The Dockerfile installs from the lock.
 
