@@ -1,0 +1,111 @@
+# Source of truth for Polymath.xcodeproj. After editing: `cd ios && xcodegen generate` (CI checks the
+# committed project matches). See DECISIONS.md.
+name: Polymath
+
+options:
+  bundleIdPrefix: com.corplynx
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: 6.0
+    # Set your Apple Developer team here (or in Xcode) before running on a device or adding iCloud.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"  # iPhone app; iPad runs the iPhone layout (spec non-goal)
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  PolymathCore:
+    path: PolymathCore
+
+targets:
+  Polymath:
+    type: application
+    platform: iOS
+    sources:
+      - path: Polymath
+    dependencies:
+      - package: PolymathCore
+    info:
+      path: Polymath/Info.plist
+      properties:
+        CFBundleDisplayName: Polymath
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleURLTypes:
+          - CFBundleURLName: com.corplynx.polymath
+            CFBundleURLSchemes: [polymath]
+        # Plain HTTP only to local-network servers (development); ServerAddress enforces the same rule.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Polymath connects to your course server when it runs on your local network.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath
+        PRODUCT_NAME: Polymath
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Apple's current defaults for new app targets: main-actor isolation unless stated otherwise.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+        ENABLE_PREVIEWS: YES
+
+  PolymathTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PolymathTests
+    dependencies:
+      - target: Polymath
+      - package: PolymathCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Polymath.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Polymath
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  PolymathUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PolymathUITests
+    dependencies:
+      - target: Polymath
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Polymath
+
+schemes:
+  Polymath:
+    build:
+      targets:
+        Polymath: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - PolymathTests
+        - PolymathUITests
+        - package: PolymathCore/PolymathCoreTests

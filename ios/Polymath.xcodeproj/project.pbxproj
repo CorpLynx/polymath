@@ -1,0 +1,642 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0FE91F221B586850ADFE2FBE /* LiveServerHostedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF27ECBDDE7334B597A9C23 /* LiveServerHostedTests.swift */; };
+		12F687EAEBFD09608A100233 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 12D65F65FBECF8F440172EBA /* Assets.xcassets */; };
+		16B0792DB30053F0FCF98423 /* PolymathApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A190431ADFCDACCC19FC49 /* PolymathApp.swift */; };
+		4BFB578AE08199EA7E8AB838 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0AE4AD7FCB0521C001F0A3B1 /* Localizable.xcstrings */; };
+		4FCD025041CC24E35D8BFD6D /* PolymathCore in Frameworks */ = {isa = PBXBuildFile; productRef = 387F956B88D3849B1F1F6764 /* PolymathCore */; };
+		5282DDFE8C29F8412F80C7C0 /* KeychainTokenStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7680A98A26AF204EA99362D /* KeychainTokenStoreTests.swift */; };
+		965D14E3884ED8B20AE0BF16 /* Placeholders.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3DB52E8BB49BEF9C065159 /* Placeholders.swift */; };
+		C1C196F53D5A86C85A2654D2 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9205025D4592360D220A779 /* RootTabView.swift */; };
+		C3CD50DC5C8B744F4A1E8CE9 /* PolymathCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3223B79CE33CDA463FF43C5B /* PolymathCore */; };
+		E0CE0E09AB622E795ED593C2 /* SettingsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5956B18CA00D6F7E2D677E33 /* SettingsUITests.swift */; };
+		FA8BDA863F020CDECE16A216 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCF0A2EB28CA9018BC0830CA /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7C7789B67D85BF2FCE9BC38A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 084EEBC57B84E7FBBEC73E22 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3BE7895E1A5929B725C9D1A;
+			remoteInfo = Polymath;
+		};
+		811B563583285C8D54481B23 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 084EEBC57B84E7FBBEC73E22 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3BE7895E1A5929B725C9D1A;
+			remoteInfo = Polymath;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		079B69E84BA9B210CE59005B /* PolymathTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PolymathTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0AE4AD7FCB0521C001F0A3B1 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		12D65F65FBECF8F440172EBA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		47E1659406CD1F77E2B3695F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5956B18CA00D6F7E2D677E33 /* SettingsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUITests.swift; sourceTree = "<group>"; };
+		63A190431ADFCDACCC19FC49 /* PolymathApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolymathApp.swift; sourceTree = "<group>"; };
+		901FB4CE7F123C79E0EEE078 /* PolymathCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PolymathCore; path = PolymathCore; sourceTree = SOURCE_ROOT; };
+		A602A1874139DF3EB14AE3BB /* PolymathUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PolymathUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CCF0A2EB28CA9018BC0830CA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		CF3DB52E8BB49BEF9C065159 /* Placeholders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Placeholders.swift; sourceTree = "<group>"; };
+		DBF27ECBDDE7334B597A9C23 /* LiveServerHostedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveServerHostedTests.swift; sourceTree = "<group>"; };
+		E7680A98A26AF204EA99362D /* KeychainTokenStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTokenStoreTests.swift; sourceTree = "<group>"; };
+		F9205025D4592360D220A779 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		FBE7C9F78F047858500F2A5F /* Polymath.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Polymath.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A4EC904DA40856B322452600 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3CD50DC5C8B744F4A1E8CE9 /* PolymathCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE98A9C8C4B5620E7DC18613 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FCD025041CC24E35D8BFD6D /* PolymathCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13E5325426FC1834AA72CB4C /* PolymathUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5956B18CA00D6F7E2D677E33 /* SettingsUITests.swift */,
+			);
+			path = PolymathUITests;
+			sourceTree = "<group>";
+		};
+		149CD260D7AAB4EA9D1A55AD /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				901FB4CE7F123C79E0EEE078 /* PolymathCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		36EFB74BC8ED80793597F7B7 = {
+			isa = PBXGroup;
+			children = (
+				149CD260D7AAB4EA9D1A55AD /* Packages */,
+				6C9D2B49268FC45D7789385F /* Polymath */,
+				E16DA9B139892262CC3DFD1D /* PolymathTests */,
+				13E5325426FC1834AA72CB4C /* PolymathUITests */,
+				52CF9F5DD56E634E944D373E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		52CF9F5DD56E634E944D373E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FBE7C9F78F047858500F2A5F /* Polymath.app */,
+				079B69E84BA9B210CE59005B /* PolymathTests.xctest */,
+				A602A1874139DF3EB14AE3BB /* PolymathUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6C9D2B49268FC45D7789385F /* Polymath */ = {
+			isa = PBXGroup;
+			children = (
+				47E1659406CD1F77E2B3695F /* Info.plist */,
+				8AA06EAE96991EC102256334 /* App */,
+				F3B77040AF489612601777A0 /* Features */,
+				F87BB924038365D71AB11EC6 /* Resources */,
+			);
+			path = Polymath;
+			sourceTree = "<group>";
+		};
+		8164F0363CB099315433D73A /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				CCF0A2EB28CA9018BC0830CA /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		8AA06EAE96991EC102256334 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				63A190431ADFCDACCC19FC49 /* PolymathApp.swift */,
+				F9205025D4592360D220A779 /* RootTabView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E16DA9B139892262CC3DFD1D /* PolymathTests */ = {
+			isa = PBXGroup;
+			children = (
+				E7680A98A26AF204EA99362D /* KeychainTokenStoreTests.swift */,
+				DBF27ECBDDE7334B597A9C23 /* LiveServerHostedTests.swift */,
+			);
+			path = PolymathTests;
+			sourceTree = "<group>";
+		};
+		F3B77040AF489612601777A0 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				CF3DB52E8BB49BEF9C065159 /* Placeholders.swift */,
+				8164F0363CB099315433D73A /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		F87BB924038365D71AB11EC6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				12D65F65FBECF8F440172EBA /* Assets.xcassets */,
+				0AE4AD7FCB0521C001F0A3B1 /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5D87C8323DF5FC4779153217 /* PolymathUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6DD3FAAE03D83DD2254151C1 /* Build configuration list for PBXNativeTarget "PolymathUITests" */;
+			buildPhases = (
+				F8EE91319931FAA9362E8450 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8A35DF464AD3D96949831F61 /* PBXTargetDependency */,
+			);
+			name = PolymathUITests;
+			packageProductDependencies = (
+			);
+			productName = PolymathUITests;
+			productReference = A602A1874139DF3EB14AE3BB /* PolymathUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DAD77EEC7D89B0D9F767E5F2 /* PolymathTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C94F29DE52654FA344FB2D8 /* Build configuration list for PBXNativeTarget "PolymathTests" */;
+			buildPhases = (
+				246E9400F369A6A797B93133 /* Sources */,
+				A4EC904DA40856B322452600 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A9DD6ABB79B9CBAC93D11D6E /* PBXTargetDependency */,
+			);
+			name = PolymathTests;
+			packageProductDependencies = (
+				3223B79CE33CDA463FF43C5B /* PolymathCore */,
+			);
+			productName = PolymathTests;
+			productReference = 079B69E84BA9B210CE59005B /* PolymathTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E3BE7895E1A5929B725C9D1A /* Polymath */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 958055975E59223D74646679 /* Build configuration list for PBXNativeTarget "Polymath" */;
+			buildPhases = (
+				5A8D2648BA5E5954FF425BA8 /* Sources */,
+				E104CD0F5AD69A3A26F2742E /* Resources */,
+				BE98A9C8C4B5620E7DC18613 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Polymath;
+			packageProductDependencies = (
+				387F956B88D3849B1F1F6764 /* PolymathCore */,
+			);
+			productName = Polymath;
+			productReference = FBE7C9F78F047858500F2A5F /* Polymath.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		084EEBC57B84E7FBBEC73E22 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5D87C8323DF5FC4779153217 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = E3BE7895E1A5929B725C9D1A;
+					};
+					DAD77EEC7D89B0D9F767E5F2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E3BE7895E1A5929B725C9D1A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 67516BFB97BA8B2F48AE9137 /* Build configuration list for PBXProject "Polymath" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 36EFB74BC8ED80793597F7B7;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AB3CCA69F3B86CC958AA7AF4 /* XCLocalSwiftPackageReference "PolymathCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 52CF9F5DD56E634E944D373E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3BE7895E1A5929B725C9D1A /* Polymath */,
+				DAD77EEC7D89B0D9F767E5F2 /* PolymathTests */,
+				5D87C8323DF5FC4779153217 /* PolymathUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E104CD0F5AD69A3A26F2742E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12F687EAEBFD09608A100233 /* Assets.xcassets in Resources */,
+				4BFB578AE08199EA7E8AB838 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		246E9400F369A6A797B93133 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5282DDFE8C29F8412F80C7C0 /* KeychainTokenStoreTests.swift in Sources */,
+				0FE91F221B586850ADFE2FBE /* LiveServerHostedTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A8D2648BA5E5954FF425BA8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				965D14E3884ED8B20AE0BF16 /* Placeholders.swift in Sources */,
+				16B0792DB30053F0FCF98423 /* PolymathApp.swift in Sources */,
+				C1C196F53D5A86C85A2654D2 /* RootTabView.swift in Sources */,
+				FA8BDA863F020CDECE16A216 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8EE91319931FAA9362E8450 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0CE0E09AB622E795ED593C2 /* SettingsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8A35DF464AD3D96949831F61 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3BE7895E1A5929B725C9D1A /* Polymath */;
+			targetProxy = 811B563583285C8D54481B23 /* PBXContainerItemProxy */;
+		};
+		A9DD6ABB79B9CBAC93D11D6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3BE7895E1A5929B725C9D1A /* Polymath */;
+			targetProxy = 7C7789B67D85BF2FCE9BC38A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1450D541AC575495647DD318 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2043ACB5E2B11956F6FD8644 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		3F08600206804BE9030C2D17 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.corplynx.polymath.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Polymath.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Polymath";
+			};
+			name = Debug;
+		};
+		45739A8AF5497FD4BC6B4798 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Polymath/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.corplynx.polymath;
+				PRODUCT_NAME = Polymath;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9F0023ACD81D3BACE6BF3121 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.corplynx.polymath.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Polymath.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Polymath";
+			};
+			name = Release;
+		};
+		A11F60D194D21D5EAD0B7D6F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Polymath/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.corplynx.polymath;
+				PRODUCT_NAME = Polymath;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC8A6024419F01CC0C02AC8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.corplynx.polymath.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Polymath;
+			};
+			name = Debug;
+		};
+		CC7895B597E2643880861268 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.corplynx.polymath.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Polymath;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		67516BFB97BA8B2F48AE9137 /* Build configuration list for PBXProject "Polymath" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1450D541AC575495647DD318 /* Debug */,
+				2043ACB5E2B11956F6FD8644 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6DD3FAAE03D83DD2254151C1 /* Build configuration list for PBXNativeTarget "PolymathUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC8A6024419F01CC0C02AC8D /* Debug */,
+				CC7895B597E2643880861268 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C94F29DE52654FA344FB2D8 /* Build configuration list for PBXNativeTarget "PolymathTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F08600206804BE9030C2D17 /* Debug */,
+				9F0023ACD81D3BACE6BF3121 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		958055975E59223D74646679 /* Build configuration list for PBXNativeTarget "Polymath" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11F60D194D21D5EAD0B7D6F /* Debug */,
+				45739A8AF5497FD4BC6B4798 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AB3CCA69F3B86CC958AA7AF4 /* XCLocalSwiftPackageReference "PolymathCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PolymathCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3223B79CE33CDA463FF43C5B /* PolymathCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PolymathCore;
+		};
+		387F956B88D3849B1F1F6764 /* PolymathCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PolymathCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 084EEBC57B84E7FBBEC73E22 /* Project object */;
+}

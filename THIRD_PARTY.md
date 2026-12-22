@@ -38,4 +38,10 @@ Every dependency and its license, confirmed against the package's own metadata w
 
 ## iOS
 
-None yet. PolymathCore uses only Apple frameworks (Foundation, Security, Observation).
+No third-party packages. The app and PolymathCore use only Apple frameworks (SwiftUI, Foundation, Security, Observation).
+
+## Build tools
+
+| Tool | Purpose | License |
+| --- | --- | --- |
+| XcodeGen | Generates `ios/Polymath.xcodeproj` from `ios/project.yml` | MIT |

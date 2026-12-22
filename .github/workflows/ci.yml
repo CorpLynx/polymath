@@ -22,11 +22,23 @@ jobs:
       - run: uv run mypy app tests
       - run: uv run pytest
 
-  ios-core:
-    runs-on: macos-26
+  ios:
+    # Xcode 27 image, matching the local toolchain (see DECISIONS.md).
+    runs-on: xcode-27
     defaults:
       run:
-        working-directory: ios/PolymathCore
+        working-directory: ios
     steps:
       - uses: actions/checkout@v7
-      - run: swift test
+      - name: Project matches project.yml
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          git diff --exit-code -- Polymath.xcodeproj
+      - name: PolymathCore on macOS
+        run: swift test
+        working-directory: ios/PolymathCore
+      - name: App, core and UI tests on the simulator
+        run: >-
+          xcodebuild test -project Polymath.xcodeproj -scheme Polymath
+          -destination 'platform=iOS Simulator,name=iPhone 17'

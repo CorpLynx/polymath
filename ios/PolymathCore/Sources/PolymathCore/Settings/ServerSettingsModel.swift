@@ -72,9 +72,21 @@ public final class ServerSettingsModel {
         } catch let problem as ServerAddress.Problem {
             saveError = ConnectionFailure.invalidAddress(problem).message
         } catch {
-            saveError = String(localized: "The token couldn't be saved to the Keychain.")
+            saveError = String(localized: "The token couldn't be saved to the Keychain.", bundle: .module)
         }
         return false
+    }
+
+    /// Throws away unsaved edits: the fields go back to what's stored.
+    public func revert() {
+        serverURLText = defaults.string(forKey: Self.serverURLKey) ?? ""
+        tokenText = (try? tokenStore.read()) ?? ""
+        connection = .untested
+        saveError = nil
+    }
+
+    public func clearSaveError() {
+        saveError = nil
     }
 
     /// Tests what's in the fields (without saving): health first, then an authenticated call.
@@ -120,26 +132,26 @@ public enum ConnectionFailure: Equatable, Sendable {
     /// Plain-language reason for the Settings screen. Never includes raw server or provider text.
     public var message: String {
         switch self {
-        case .invalidAddress(.empty): String(localized: "Enter the server address.")
-        case .invalidAddress(.malformed): String(localized: "That doesn't look like a web address.")
-        case .invalidAddress(.unsupportedScheme): String(localized: "The address must start with https://.")
+        case .invalidAddress(.empty): String(localized: "Enter the server address.", bundle: .module)
+        case .invalidAddress(.malformed): String(localized: "That doesn't look like a web address.", bundle: .module)
+        case .invalidAddress(.unsupportedScheme): String(localized: "The address must start with https://.", bundle: .module)
         case .invalidAddress(.insecureRemoteHost):
-            String(localized: "Use https:// for servers outside your local network.")
+            String(localized: "Use https:// for servers outside your local network.", bundle: .module)
         case .invalidAddress(.hasQueryOrFragment):
-            String(localized: "Remove anything after ? or # from the address.")
-        case .missingToken: String(localized: "Paste the access token from create-token.")
-        case .api(.notConfigured): String(localized: "Enter the server address and token.")
+            String(localized: "Remove anything after ? or # from the address.", bundle: .module)
+        case .missingToken: String(localized: "Paste the access token from create-token.", bundle: .module)
+        case .api(.notConfigured): String(localized: "Enter the server address and token.", bundle: .module)
         case .api(.unreachable(let reason)): reason
         case .api(.unauthorized):
-            String(localized: "The server rejected this token. It may be mistyped or revoked.")
+            String(localized: "The server rejected this token. It may be mistyped or revoked.", bundle: .module)
         case .api(.clientOutdated):
-            String(localized: "This server needs a newer version of Polymath. Update from TestFlight.")
-        case .api(.rateLimited): String(localized: "Too many attempts. Wait a moment and try again.")
+            String(localized: "This server needs a newer version of Polymath. Update from TestFlight.", bundle: .module)
+        case .api(.rateLimited): String(localized: "Too many attempts. Wait a moment and try again.", bundle: .module)
         case .api(.server(let problem)): problem.title
         case .api(.unexpectedStatus(let code)):
-            String(localized: "The server answered with an unexpected status (\(code)). Is this a Polymath server?")
+            String(localized: "The server answered with an unexpected status (\(code)). Is this a Polymath server?", bundle: .module)
         case .api(.decoding):
-            String(localized: "The server's answer wasn't understood. Is this a Polymath server?")
+            String(localized: "The server's answer wasn't understood. Is this a Polymath server?", bundle: .module)
         }
     }
 }

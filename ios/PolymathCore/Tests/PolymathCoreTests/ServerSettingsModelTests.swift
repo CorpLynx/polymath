@@ -47,6 +47,17 @@ private func model(_ client: FakeClient = FakeClient(), token: String? = nil,
         #expect(try store.read() == nil)
     }
 
+    @Test func revertDiscardsUnsavedEdits() async {
+        let (m, _, _) = model(FakeClient(), token: "pm_saved", url: "https://saved.test")
+        m.serverURLText = "https://edited.test"
+        m.tokenText = "pm_edited"
+        await m.testConnection()
+        m.revert()
+        #expect(m.serverURLText == "https://saved.test")
+        #expect(m.tokenText == "pm_saved")
+        #expect(m.connection == .untested)
+    }
+
     @Test func emptyTokenDeletesIt() throws {
         let (m, _, store) = model(token: "pm_old", url: "https://a.test")
         m.tokenText = ""

@@ -27,19 +27,19 @@ public enum APIError: Error, Equatable, Sendable {
     static func from(transport error: any Error) -> APIError {
         if let urlError = error as? URLError {
             switch urlError.code {
-            case .cannotFindHost: return .unreachable(String(localized: "The server name couldn't be found."))
-            case .cannotConnectToHost: return .unreachable(String(localized: "The server refused the connection."))
-            case .timedOut: return .unreachable(String(localized: "The server didn't answer in time."))
+            case .cannotFindHost: return .unreachable(String(localized: "The server name couldn't be found.", bundle: .module))
+            case .cannotConnectToHost: return .unreachable(String(localized: "The server refused the connection.", bundle: .module))
+            case .timedOut: return .unreachable(String(localized: "The server didn't answer in time.", bundle: .module))
             case .notConnectedToInternet, .networkConnectionLost:
-                return .unreachable(String(localized: "This iPhone is offline."))
+                return .unreachable(String(localized: "This iPhone is offline.", bundle: .module))
             case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
                  .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot:
-                return .unreachable(String(localized: "The server's HTTPS certificate isn't trusted."))
+                return .unreachable(String(localized: "The server's HTTPS certificate isn't trusted.", bundle: .module))
             case .appTransportSecurityRequiresSecureConnection:
-                return .unreachable(String(localized: "This address needs HTTPS."))
+                return .unreachable(String(localized: "This address needs HTTPS.", bundle: .module))
             default: break
             }
         }
-        return .unreachable(String(localized: "The server couldn't be reached."))
+        return .unreachable(String(localized: "The server couldn't be reached.", bundle: .module))
     }
 }

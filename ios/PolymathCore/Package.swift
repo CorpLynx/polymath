@@ -9,7 +9,7 @@ let package = Package(
     platforms: [.iOS(.v26), .macOS(.v26)],
     products: [.library(name: "PolymathCore", targets: ["PolymathCore"])],
     targets: [
-        .target(name: "PolymathCore"),
+        .target(name: "PolymathCore", resources: [.process("Resources")]),
         .testTarget(name: "PolymathCoreTests", dependencies: ["PolymathCore"]),
     ],
     swiftLanguageModes: [.v6]

@@ -8,21 +8,23 @@ An iPhone app that turns any subject into a structured course with spaced review
 
 ## Status
 
-M0 (Foundations), backend and iOS core done; the Xcode project waits for Xcode.
+M0 (Foundations) is done locally. CI runs once the repo is pushed to GitHub.
 
 | M0 item | State |
 | --- | --- |
-| Monorepo layout; `docker compose up` starts api, worker, postgres, redis | Done |
+| Monorepo layout; Xcode project builds; `docker compose up` starts api, worker, postgres, redis | Done |
 | Token auth, `GET /health`, `GET /v1/providers` (Claude only) | Done |
-| Settings saves server URL and token; Test connection succeeds and fails clearly | Logic and tests done in PolymathCore; SwiftUI screen waits for Xcode |
-| Xcode project builds | Waiting for Xcode |
-| CI runs pytest and the iOS unit tests | Workflow written (`.github/workflows/ci.yml`); runs once the repo is pushed to GitHub |
+| Settings saves server URL and token; Test connection succeeds and fails clearly | Done (UI tests against the mock API, hosted test against the real server) |
+| CI runs `pytest` and the iOS unit tests | Workflow written (`.github/workflows/ci.yml`); not run yet |
 
 ## Layout
 
 ```
 backend/            FastAPI API, arq worker, Alembic migrations, tests, compose stack
-ios/PolymathCore/   Swift package: networking, settings state, pure logic (tests run without Xcode)
+ios/project.yml     XcodeGen spec for Polymath.xcodeproj (edit this, then `xcodegen generate`)
+ios/Polymath/       SwiftUI app: App/, Features/, Resources/
+ios/PolymathTests/, ios/PolymathUITests/
+ios/PolymathCore/   Swift package: networking, settings state, pure logic
 docs/               SPEC.md and its per-section split
 scripts/            split_spec.py, sync-dev-vm.sh
 shared/             course.schema.json (generated from the Pydantic models, M1)
@@ -49,10 +51,17 @@ podman compose exec api python -m app.admin create-token --name iphone --qr
 
 Checks: `uv run ruff check . && uv run ruff format --check . && uv run mypy app tests && uv run pytest`.
 
-## iOS core
+## iOS
+
+Open `ios/Polymath.xcodeproj`. After changing `ios/project.yml` or adding targets, run `cd ios && xcodegen generate`. New source files inside existing folders are picked up by regenerating too.
 
 ```sh
-cd ios/PolymathCore && scripts/test.sh
-# against a running server:
-POLYMATH_IT_URL=http://192.168.254.39:8000 POLYMATH_IT_TOKEN=pm_... scripts/test.sh
+cd ios
+xcodebuild test -project Polymath.xcodeproj -scheme Polymath -destination 'platform=iOS Simulator,name=iPhone 17'
+# also check against a running server, from inside the app (App Transport Security applies):
+TEST_RUNNER_POLYMATH_IT_URL=http://192.168.254.39:8000 TEST_RUNNER_POLYMATH_IT_TOKEN=pm_... xcodebuild test ...
+# PolymathCore alone, fast, on macOS:
+cd PolymathCore && scripts/test.sh
 ```
+
+Launch with `--mock-api` (Scheme > Run > Arguments) to run against the built-in mock server: the token `pm_demo` connects, anything else is rejected, and a host containing `unreachable` fails as if the server were down.

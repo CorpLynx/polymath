@@ -34,9 +34,22 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 - **`GET /v1/providers` needs a token** and returns an empty list when no provider key is set. The app's Test connection calls `/health` and then this endpoint, so it checks both reachability and the token.
 - **Not yet in M0:** per-token rate limits, Sentry, the `jobs` tables and `sse-starlette`. They arrive with the milestones that need them (M3 for jobs and streaming).
 
-## iOS (M0, before Xcode)
+## iOS (M0)
 
-- **PolymathCore Swift package** (`ios/PolymathCore`) holds non-UI code: networking, settings state, and later the pure logic (FSRS, SessionPlanner, progress math). It builds and tests with `swift test` on a Mac without Xcode; `scripts/test.sh` adds the framework paths that the Command Line Tools need. The Xcode app target will link it as a local package.
+- **XcodeGen.** `ios/project.yml` generates `Polymath.xcodeproj`, and both are committed, so the project opens without XcodeGen installed. CI regenerates it and fails on any difference. A YAML spec diffs and merges cleanly, where a hand-edited `project.pbxproj` doesn't. XcodeGen is a build-time tool (MIT), not a package in the app.
+- **Bundle ID `com.corplynx.polymath`** (spec default with your GitHub name). Not confirmed yet; change it in `project.yml` before the iCloud container is created in M1.
+- **No entitlements yet.** iCloud, App Groups, Push and Background Modes need an Apple Developer team, and nothing in M0 uses them. They're added in M1 (iCloud, App Groups) and M7 (Push), with `DEVELOPMENT_TEAM` set in `project.yml`.
+- **Widget extension deferred to M7**, where widgets and the Live Activity are built. App, unit test and UI test targets exist now.
+- **iPhone only** (`TARGETED_DEVICE_FAMILY = 1`), so iPad runs the iPhone layout as the spec says.
+- **App target uses main-actor default isolation and approachable concurrency**, Apple's defaults for new Xcode 26+ projects. PolymathCore stays nonisolated by default, with `@MainActor` marked where needed.
+- **Mock mode** is the `--mock-api` launch argument. It swaps in `AppEnvironment.mock()`: `MockAPIClient`, an in-memory token store and a throwaway UserDefaults suite, so UI tests never touch the Keychain or real settings.
+- **Tests.** The `Polymath` scheme runs PolymathTests (hosted, Swift Testing: Keychain round trip and an opt-in live-server check through the app's ATS settings), PolymathUITests (XCTest: Settings against the mock API, including the `polymath://connect` link) and PolymathCoreTests on the simulator.
+- **CI runner** is the `xcode-27` image, matching local Xcode 27.3. The default `macos-26` image still defaults to Xcode 26.6.
+- **Strings.** The app and PolymathCore each have a String Catalog. PolymathCore looks its strings up with `bundle: .module`.
+
+## iOS (M0, PolymathCore)
+
+- **PolymathCore Swift package** (`ios/PolymathCore`) holds non-UI code: networking, settings state, and later the pure logic (FSRS, SessionPlanner, progress math). It builds and tests with `swift test`, and `scripts/test.sh` adds the framework paths that a Command Line Tools-only Mac needs. The app target links it as a local package.
 - **HTTP is allowed only on the local network.** `ServerAddress` requires HTTPS except for localhost, `.local` names and private, link-local and CGNAT/Tailscale IPv4 ranges. The app will set `NSAllowsLocalNetworking` to match. A missing scheme means `https://`.
 - **Token in the Keychain** as a device-only generic password (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`), so it isn't synced to other devices and background build checks can still read it. The server URL is in `UserDefaults`.
 - **Test connection checks the fields as typed**, without saving, so the user can test before committing a change.
