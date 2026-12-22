@@ -116,8 +116,26 @@ extension Source {
 
 extension Card {
     public var type: CardType { CardType(rawValue: typeRaw) ?? .basic }
-    public var state: CardState { CardState(rawValue: stateRaw) ?? .new }
-    public func isDue(at date: Date) -> Bool { !isSuspended && state != .new && (due ?? .distantFuture) <= date }
+    public var phase: CardPhase { CardPhase(rawValue: stateRaw) ?? .new }
+    public func isDue(at date: Date) -> Bool { !isSuspended && phase != .new && (due ?? .distantFuture) <= date }
+
+    /// The scheduling fields as a value, for the scheduler and planner.
+    public var schedulingState: CardState {
+        get {
+            CardState(phase: phase, step: step, stability: stability, difficulty: difficulty, due: due,
+                      lastReview: lastReview, reps: reps, lapses: lapses)
+        }
+        set {
+            stateRaw = newValue.phase.rawValue
+            step = newValue.step
+            stability = newValue.stability
+            difficulty = newValue.difficulty
+            due = newValue.due
+            lastReview = newValue.lastReview
+            reps = newValue.reps
+            lapses = newValue.lapses
+        }
+    }
 }
 
 extension Quiz {

@@ -92,6 +92,8 @@ public enum SchemaV1: VersionedSchema {
         public var lastOpenedAt: Date?
         /// Removed by a revision: hidden, with its history kept.
         public var isArchived: Bool = false
+        /// Inline "Check yourself" results, kept for adaptation and the tutor's "recent misses".
+        public var checkResults: [CheckRecord] = []
         public var module: Module?
         @Relationship(deleteRule: .cascade, inverse: \Card.lesson) public var cards: [Card]? = []
         @Relationship(deleteRule: .cascade, inverse: \Quiz.lesson) public var quiz: Quiz?
@@ -133,10 +135,12 @@ public enum SchemaV1: VersionedSchema {
         public var imageURL: String?
         public var isSuspended: Bool = false
         public var createdAt: Date = Date.now
-        // FSRS scheduling state
-        public var stateRaw: String = CardState.new.rawValue
-        public var stability: Double = 0
-        public var difficulty: Double = 0
+        // FSRS scheduling state (see CardState in PolymathCore). Stability and difficulty are nil until the
+        // first review.
+        public var stateRaw: String = CardPhase.new.rawValue
+        public var step: Int?
+        public var stability: Double?
+        public var difficulty: Double?
         public var due: Date?
         public var lastReview: Date?
         public var reps: Int = 0
@@ -155,6 +159,10 @@ public enum SchemaV1: VersionedSchema {
         public var elapsedDays: Double = 0
         public var scheduledDays: Double = 0
         public var durationMs: Int = 0
+        /// The card's phase before this review (new reviews count against the daily new-card cap).
+        public var phaseBeforeRaw: String = CardPhase.review.rawValue
+        /// Study day of the review ("yyyy-MM-dd"), for daily counts and stats.
+        public var dayKey: String = ""
         public var card: Card?
 
         public init() {}
@@ -182,6 +190,8 @@ public enum SchemaV1: VersionedSchema {
         public var answers: [AnswerRecord] = []
         public var takenAt: Date = Date.now
         public var passed: Bool = false
+        /// Objectives with a wrong answer, shown after a failed gate.
+        public var missedObjectiveIDs: [String] = []
         public var quiz: Quiz?
 
         public init() {}
@@ -225,8 +235,12 @@ public enum SchemaV1: VersionedSchema {
         public var dayKey: String = ""
         public var date: Date = Date.now
         public var minutes: Double = 0
+        /// Active minutes per course (Course.id as a string), for the stats.
+        public var courseMinutes: [String: Double] = [:]
         public var cardsReviewed: Int = 0
         public var lessonsCompleted: Int = 0
+        /// A full planned session was finished (the daily reminder skips days with one).
+        public var sessionsCompleted: Int = 0
 
         public init(dayKey: String = "", date: Date = .now) {
             self.dayKey = dayKey
@@ -262,6 +276,8 @@ public enum SchemaV1: VersionedSchema {
         public var newCardsPerDay: Int = 15
         public var sessionCapMinutes: Int = 25
         public var onboardingCompletedAt: Date?
+        /// The learner accepted a catch-up plan after a break; ends when the backlog is under control.
+        public var catchUpStartedAt: Date?
 
         public init() {}
     }

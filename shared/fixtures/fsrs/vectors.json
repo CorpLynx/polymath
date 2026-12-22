@@ -1,0 +1,2526 @@
+{
+ "generator": "py-fsrs 6.3.4",
+ "parameters": [
+  0.212,
+  1.2931,
+  2.3065,
+  8.2956,
+  6.4133,
+  0.8334,
+  3.0194,
+  0.001,
+  1.8722,
+  0.1666,
+  0.796,
+  1.4835,
+  0.0614,
+  0.2629,
+  1.6483,
+  0.6014,
+  1.8729,
+  0.5425,
+  0.0912,
+  0.0658,
+  0.1542
+ ],
+ "desiredRetention": 0.9,
+ "learningStepsSeconds": [
+  60,
+  600
+ ],
+ "relearningStepsSeconds": [
+  600
+ ],
+ "maximumIntervalDays": 36500,
+ "start": "2026-01-01T09:00:00+00:00",
+ "cases": [
+  {
+   "name": "all good",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 10.971048263078135,
+     "difficulty": 2.1043313908464483,
+     "dueSeconds": 950400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 950400,
+     "state": "review",
+     "step": null,
+     "stability": 46.316858440073425,
+     "difficulty": 2.0974554287524403,
+     "dueSeconds": 3974400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3974400,
+     "state": "review",
+     "step": null,
+     "stability": 162.99981577472244,
+     "difficulty": 2.0905863426205262,
+     "dueSeconds": 14083200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 14083200,
+     "state": "review",
+     "step": null,
+     "stability": 497.8765551245907,
+     "difficulty": 2.083724125574744,
+     "dueSeconds": 43027200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 43027200,
+     "state": "review",
+     "step": null,
+     "stability": 1347.918623024373,
+     "difficulty": 2.0768687707460076,
+     "dueSeconds": 116467200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 116467200,
+     "state": "review",
+     "step": null,
+     "stability": 3298.6456099035986,
+     "difficulty": 2.0700202712721,
+     "dueSeconds": 285033600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 285033600,
+     "state": "review",
+     "step": null,
+     "stability": 7414.533387817105,
+     "difficulty": 2.0631786202976663,
+     "dueSeconds": 640656000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 640656000,
+     "state": "review",
+     "step": null,
+     "stability": 15504.174194818168,
+     "difficulty": 2.056343810974207,
+     "dueSeconds": 1339545600
+    }
+   ]
+  },
+  {
+   "name": "all easy",
+   "steps": [
+    {
+     "rating": "easy",
+     "delaySeconds": 0,
+     "state": "review",
+     "step": null,
+     "stability": 8.2956,
+     "difficulty": 1.0,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 691200,
+     "state": "review",
+     "step": null,
+     "stability": 65.62422616189994,
+     "difficulty": 1.0,
+     "dueSeconds": 5702400
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 5702400,
+     "state": "review",
+     "step": null,
+     "stability": 396.7750233497581,
+     "difficulty": 1.0,
+     "dueSeconds": 34300800
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 34300800,
+     "state": "review",
+     "step": null,
+     "stability": 1874.9169554074524,
+     "difficulty": 1.0,
+     "dueSeconds": 162000000
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 162000000,
+     "state": "review",
+     "step": null,
+     "stability": 7265.432894791257,
+     "difficulty": 1.0,
+     "dueSeconds": 627696000
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 627696000,
+     "state": "review",
+     "step": null,
+     "stability": 23932.922499822544,
+     "difficulty": 1.0,
+     "dueSeconds": 2067811200
+    }
+   ]
+  },
+  {
+   "name": "all hard",
+   "steps": [
+    {
+     "rating": "hard",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 5.112170705601056,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 6.7404595108297,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 7.821393497998797,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 8.538967850205447,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 9.015327144165033,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 9.331556641838505,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 9.541484518688746,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 9.680844425980998,
+     "dueSeconds": 330
+    }
+   ]
+  },
+  {
+   "name": "first again then good",
+   "steps": [
+    {
+     "rating": "again",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 0,
+     "stability": 0.212,
+     "difficulty": 6.4133,
+     "dueSeconds": 60
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 60,
+     "state": "learning",
+     "step": 1,
+     "stability": 0.24668918777567272,
+     "difficulty": 6.402115069296838,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.2842063592758949,
+     "difficulty": 6.3909413235243795,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 2.1520782454047453,
+     "difficulty": 6.379778751497693,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 6.624321210928598,
+     "difficulty": 6.368627342043034,
+     "dueSeconds": 604800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 604800,
+     "state": "review",
+     "step": null,
+     "stability": 19.169022904158798,
+     "difficulty": 6.357487083997829,
+     "dueSeconds": 1641600
+    }
+   ]
+  },
+  {
+   "name": "lapse after reviews",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 10.971048263078135,
+     "difficulty": 2.1043313908464483,
+     "dueSeconds": 950400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 950400,
+     "state": "review",
+     "step": null,
+     "stability": 46.316858440073425,
+     "difficulty": 2.0974554287524403,
+     "dueSeconds": 3974400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 3974400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 2.9338452901880046,
+     "difficulty": 7.387715706030851,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.9338452901880046,
+     "difficulty": 7.375556359621658,
+     "dueSeconds": 259200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 259200,
+     "state": "review",
+     "step": null,
+     "stability": 7.799102228394648,
+     "difficulty": 7.363409172558875,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 691200,
+     "state": "review",
+     "step": null,
+     "stability": 18.84991601950064,
+     "difficulty": 7.351274132683154,
+     "dueSeconds": 1641600
+    }
+   ]
+  },
+  {
+   "name": "mixed",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 7.517359325415191,
+     "difficulty": 4.748284761594571,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 691200,
+     "state": "review",
+     "step": null,
+     "stability": 26.427128255446185,
+     "difficulty": 4.738764846129815,
+     "dueSeconds": 2246400
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 2246400,
+     "state": "review",
+     "step": null,
+     "stability": 122.0677726013272,
+     "difficulty": 2.965933600561408,
+     "dueSeconds": 10540800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 10540800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 4.162734263453206,
+     "difficulty": 7.673178575452888,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 1.3455542458406036,
+     "difficulty": 9.220417989433889,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 1.3864578309913898,
+     "difficulty": 9.206425940741292,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 1.9853978851033331,
+     "difficulty": 9.458416928209745,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 4.754755652962945,
+     "difficulty": 9.262673472685425,
+     "dueSeconds": 432000
+    }
+   ]
+  },
+  {
+   "name": "late reviews",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 259200,
+     "state": "review",
+     "step": null,
+     "stability": 13.835840133660218,
+     "difficulty": 2.1043313908464483,
+     "dueSeconds": 1209600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 2592000,
+     "state": "review",
+     "step": null,
+     "stability": 84.54885391109818,
+     "difficulty": 2.0974554287524403,
+     "dueSeconds": 7344000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 17280000,
+     "state": "review",
+     "step": null,
+     "stability": 420.8106803465024,
+     "difficulty": 2.0905863426205262,
+     "dueSeconds": 36374400
+    }
+   ]
+  },
+  {
+   "name": "early reviews same day",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.1043313908464483,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 7200,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 4.743715608383524,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 3600,
+     "state": "review",
+     "step": null,
+     "stability": 3.946054067969477,
+     "difficulty": 2.9725386768547852,
+     "dueSeconds": 345600
+    }
+   ]
+  },
+  {
+   "name": "random 0",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 600,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 4.752858488532557,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 4.743333999340863,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 172800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.5782360558540961,
+     "difficulty": 8.257398000208983,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.6298625720086521,
+     "difficulty": 8.244368971505612,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 2.0100381475372053,
+     "difficulty": 8.231352971830944,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 172800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.5161737791872049,
+     "difficulty": 9.40388611793746,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.566475485464337,
+     "difficulty": 9.389710601116361,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 86400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.20513232587733224,
+     "difficulty": 9.784630393851698,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.23921555375821774,
+     "difficulty": 9.770074132754683,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 86400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.10789040375559546,
+     "difficulty": 9.909653300229198,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.044349649287421855,
+     "difficulty": 9.955532023439734,
+     "dueSeconds": 600
+    }
+   ]
+  },
+  {
+   "name": "random 1",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 172800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.6077016626638644,
+     "difficulty": 7.392238132342694,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.6077016626638644,
+     "difficulty": 8.254074519842886,
+     "dueSeconds": 900
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 900,
+     "state": "review",
+     "step": null,
+     "stability": 0.6597976257475758,
+     "difficulty": 8.24104881461988,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 3.2712138720774293,
+     "difficulty": 7.638517664887921,
+     "dueSeconds": 259200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 259200,
+     "state": "review",
+     "step": null,
+     "stability": 7.83952809453401,
+     "difficulty": 7.6261075165198715,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 691200,
+     "state": "review",
+     "step": null,
+     "stability": 18.098551933775205,
+     "difficulty": 7.61370977830019,
+     "dueSeconds": 1555200
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 1555200,
+     "state": "review",
+     "step": null,
+     "stability": 56.12291949494848,
+     "difficulty": 6.801551156629283,
+     "dueSeconds": 4838400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 4838400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 2.9483762731666463,
+     "difficulty": 8.933919983933018,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.9483762731666463,
+     "difficulty": 8.920214433245922,
+     "dueSeconds": 259200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 259200,
+     "state": "review",
+     "step": null,
+     "stability": 5.741850654874682,
+     "difficulty": 8.906522588109514,
+     "dueSeconds": 518400
+    }
+   ]
+  },
+  {
+   "name": "random 2",
+   "steps": [
+    {
+     "rating": "hard",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 5.112170705601056,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 0.4514029154253082,
+     "difficulty": 8.378632117467106,
+     "dueSeconds": 60
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 60,
+     "state": "learning",
+     "step": 1,
+     "stability": 0.4997826535901225,
+     "difficulty": 8.365481854646477,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.549652909062286,
+     "difficulty": 8.352344742088668,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 1.3247279796577278,
+     "difficulty": 8.891438028360277,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 2.491802589567549,
+     "difficulty": 8.877774959628754,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 4.574817572461412,
+     "difficulty": 8.864125553965962,
+     "dueSeconds": 432000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 432000,
+     "state": "review",
+     "step": null,
+     "stability": 8.926229573217203,
+     "difficulty": 8.850489797708834,
+     "dueSeconds": 777600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 777600,
+     "state": "review",
+     "step": null,
+     "stability": 16.146896841144432,
+     "difficulty": 8.836867677207962,
+     "dueSeconds": 1382400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 1382400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 1.6982258234806382,
+     "difficulty": 9.60291468409489,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.5822900666270325,
+     "difficulty": 9.854709126138975,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.5822900666270325,
+     "difficulty": 9.888777516673168,
+     "dueSeconds": 900
+    }
+   ]
+  },
+  {
+   "name": "random 3",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 10.971048263078135,
+     "difficulty": 2.1043313908464483,
+     "dueSeconds": 950400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 950400,
+     "state": "review",
+     "step": null,
+     "stability": 46.316858440073425,
+     "difficulty": 2.0974554287524403,
+     "dueSeconds": 3974400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3974400,
+     "state": "review",
+     "step": null,
+     "stability": 162.99981577472244,
+     "difficulty": 2.0905863426205262,
+     "dueSeconds": 14083200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 14083200,
+     "state": "review",
+     "step": null,
+     "stability": 497.8765551245907,
+     "difficulty": 2.083724125574744,
+     "dueSeconds": 43027200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 43027200,
+     "state": "review",
+     "step": null,
+     "stability": 1347.918623024373,
+     "difficulty": 2.0768687707460076,
+     "dueSeconds": 116467200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 116467200,
+     "state": "review",
+     "step": null,
+     "stability": 3298.6456099035986,
+     "difficulty": 2.0700202712721,
+     "dueSeconds": 285033600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 285033600,
+     "state": "review",
+     "step": null,
+     "stability": 5773.940519540782,
+     "difficulty": 4.7209382883119,
+     "dueSeconds": 498873600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 498873600,
+     "state": "review",
+     "step": null,
+     "stability": 10388.26080605915,
+     "difficulty": 4.711445719320427,
+     "dueSeconds": 897523200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 897523200,
+     "state": "review",
+     "step": null,
+     "stability": 17927.51862850185,
+     "difficulty": 4.701962642897945,
+     "dueSeconds": 1548979200
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 1548979200,
+     "state": "review",
+     "step": null,
+     "stability": 40212.416296159376,
+     "difficulty": 2.916833815992117,
+     "dueSeconds": 3153600000
+    }
+   ]
+  },
+  {
+   "name": "random 4",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 18.534332441919037,
+     "difficulty": 1.0,
+     "dueSeconds": 1641600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 1641600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 2.0779360075566933,
+     "difficulty": 7.0269895692968385,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.080746275394328,
+     "difficulty": 7.0151909490243805,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 5.923730376221631,
+     "difficulty": 7.003404127372194,
+     "dueSeconds": 518400
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 518400,
+     "state": "review",
+     "step": null,
+     "stability": 11.679433839419492,
+     "difficulty": 7.995948387678838,
+     "dueSeconds": 1036800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1036800,
+     "state": "review",
+     "step": null,
+     "stability": 24.4754214507775,
+     "difficulty": 7.983180808587997,
+     "dueSeconds": 2073600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 2073600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 2.0625971810006054,
+     "difficulty": 9.322313615450213,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.0663938699541413,
+     "difficulty": 9.3082196711316,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 3.69668879932237,
+     "difficulty": 9.294139820757305,
+     "dueSeconds": 345600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 6.586104789639084,
+     "difficulty": 9.280074050233386,
+     "dueSeconds": 604800
+    }
+   ]
+  },
+  {
+   "name": "random 5",
+   "steps": [
+    {
+     "rating": "easy",
+     "delaySeconds": 0,
+     "state": "review",
+     "step": null,
+     "stability": 8.2956,
+     "difficulty": 1.0,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 691200,
+     "state": "review",
+     "step": null,
+     "stability": 38.90514998232684,
+     "difficulty": 1.0,
+     "dueSeconds": 3369600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3369600,
+     "state": "review",
+     "step": null,
+     "stability": 153.00006571733257,
+     "difficulty": 1.0,
+     "dueSeconds": 13219200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 13219200,
+     "state": "review",
+     "step": null,
+     "stability": 509.55021966881696,
+     "difficulty": 1.0,
+     "dueSeconds": 44064000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 44064000,
+     "state": "review",
+     "step": null,
+     "stability": 1481.9441697466843,
+     "difficulty": 1.0,
+     "dueSeconds": 128044800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 128044800,
+     "state": "review",
+     "step": null,
+     "stability": 3847.7642784554973,
+     "difficulty": 1.0,
+     "dueSeconds": 332467200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 332467200,
+     "state": "review",
+     "step": null,
+     "stability": 9087.754926764901,
+     "difficulty": 1.0,
+     "dueSeconds": 785203200
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 785203200,
+     "state": "review",
+     "step": null,
+     "stability": 29174.032684760976,
+     "difficulty": 1.0,
+     "dueSeconds": 2520633600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 2520633600,
+     "state": "review",
+     "step": null,
+     "stability": 57522.29704166924,
+     "difficulty": 1.0,
+     "dueSeconds": 3153600000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3153600000,
+     "state": "review",
+     "step": null,
+     "stability": 92995.00625402891,
+     "difficulty": 1.0,
+     "dueSeconds": 3153600000
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 3153600000,
+     "state": "relearning",
+     "step": 0,
+     "stability": 30.941314544604033,
+     "difficulty": 7.0269895692968385,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 30.941314544604033,
+     "difficulty": 7.0151909490243805,
+     "dueSeconds": 2678400
+    }
+   ]
+  },
+  {
+   "name": "random 6",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 3.946054067969477,
+     "difficulty": 1.0,
+     "dueSeconds": 345600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 21.024528834334458,
+     "difficulty": 1.0,
+     "dueSeconds": 1814400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1814400,
+     "state": "review",
+     "step": null,
+     "stability": 89.16363736705998,
+     "difficulty": 1.0,
+     "dueSeconds": 7689600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7689600,
+     "state": "review",
+     "step": null,
+     "stability": 316.21021393229444,
+     "difficulty": 1.0,
+     "dueSeconds": 27302400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 27302400,
+     "state": "review",
+     "step": null,
+     "stability": 968.848042193794,
+     "difficulty": 1.0,
+     "dueSeconds": 83721600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 83721600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 8.918671465278555,
+     "difficulty": 7.0269895692968385,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 8.918671465278555,
+     "difficulty": 7.0151909490243805,
+     "dueSeconds": 777600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 777600,
+     "state": "review",
+     "step": null,
+     "stability": 16.96809118196712,
+     "difficulty": 8.003773029157445,
+     "dueSeconds": 1468800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 1468800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 1.750936920932017,
+     "difficulty": 9.329082138324292,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.5991574206780466,
+     "difficulty": 9.764702230405492,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.6511272966391192,
+     "difficulty": 9.750165897471923,
+     "dueSeconds": 86400
+    }
+   ]
+  },
+  {
+   "name": "random 7",
+   "steps": [
+    {
+     "rating": "hard",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 5.112170705601056,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 6.7404595108297,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 330,
+     "state": "learning",
+     "step": 1,
+     "stability": 1.3358997622047517,
+     "difficulty": 6.728947420615708,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 1.3771622371865915,
+     "difficulty": 6.717446842491931,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 86400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.38465976209442126,
+     "difficulty": 8.906275467785408,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.4303936565181635,
+     "difficulty": 8.89259756161446,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 1.3971078092992664,
+     "difficulty": 8.878933333349684,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 3.6040416819428387,
+     "difficulty": 8.489553464358652,
+     "dueSeconds": 345600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 7.841847379614503,
+     "difficulty": 8.476292280191132,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 691200,
+     "state": "review",
+     "step": null,
+     "stability": 15.515984078317004,
+     "difficulty": 8.463044357207778,
+     "dueSeconds": 1382400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1382400,
+     "state": "review",
+     "step": null,
+     "stability": 29.24400718015159,
+     "difficulty": 8.449809682147407,
+     "dueSeconds": 2505600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 2505600,
+     "state": "review",
+     "step": null,
+     "stability": 52.00353232723475,
+     "difficulty": 8.436588241762097,
+     "dueSeconds": 4492800
+    }
+   ]
+  },
+  {
+   "name": "random 8",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 3.946054067969477,
+     "difficulty": 1.0,
+     "dueSeconds": 345600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 35.93232945789445,
+     "difficulty": 1.0,
+     "dueSeconds": 3110400
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 3110400,
+     "state": "review",
+     "step": null,
+     "stability": 100.12531744845852,
+     "difficulty": 4.010608969296839,
+     "dueSeconds": 8640000
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 8640000,
+     "state": "review",
+     "step": null,
+     "stability": 205.28905788618997,
+     "difficulty": 6.00919149749405,
+     "dueSeconds": 17712000
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 17712000,
+     "state": "review",
+     "step": null,
+     "stability": 341.8798173469027,
+     "difficulty": 7.335943713657172,
+     "dueSeconds": 29548800
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 29548800,
+     "state": "review",
+     "step": null,
+     "stability": 495.47003812499645,
+     "difficulty": 8.216703661399526,
+     "dueSeconds": 42768000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 42768000,
+     "state": "review",
+     "step": null,
+     "stability": 759.5230201019682,
+     "difficulty": 8.203715327034963,
+     "dueSeconds": 65664000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 65664000,
+     "state": "review",
+     "step": null,
+     "stability": 1138.6789260791716,
+     "difficulty": 8.190739981004766,
+     "dueSeconds": 98409600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 98409600,
+     "state": "review",
+     "step": null,
+     "stability": 1672.361526212706,
+     "difficulty": 8.177777610320598,
+     "dueSeconds": 144460800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 144460800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 9.284464302159183,
+     "difficulty": 9.386276260921466,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 9.284464302159183,
+     "difficulty": 9.372118353957383,
+     "dueSeconds": 777600
+    }
+   ]
+  },
+  {
+   "name": "random 9",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 18.534332441919037,
+     "difficulty": 1.0,
+     "dueSeconds": 1641600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1641600,
+     "state": "review",
+     "step": null,
+     "stability": 81.02438490608164,
+     "difficulty": 1.0,
+     "dueSeconds": 6998400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 6998400,
+     "state": "review",
+     "step": null,
+     "stability": 290.8921286898533,
+     "difficulty": 1.0,
+     "dueSeconds": 25142400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 25142400,
+     "state": "review",
+     "step": null,
+     "stability": 900.1316524199219,
+     "difficulty": 1.0,
+     "dueSeconds": 77760000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 77760000,
+     "state": "review",
+     "step": null,
+     "stability": 2461.38007793146,
+     "difficulty": 1.0,
+     "dueSeconds": 212630400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 212630400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 11.879321008226135,
+     "difficulty": 7.0269895692968385,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 18.245771845859483,
+     "difficulty": 6.018776394938751,
+     "dueSeconds": 1555200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1555200,
+     "state": "review",
+     "step": null,
+     "stability": 48.138896214806856,
+     "difficulty": 6.007985987840651,
+     "dueSeconds": 4147200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 4147200,
+     "state": "review",
+     "step": null,
+     "stability": 115.89831030615616,
+     "difficulty": 5.997206371149648,
+     "dueSeconds": 10022400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 10022400,
+     "state": "review",
+     "step": null,
+     "stability": 257.50553547991717,
+     "difficulty": 5.986437534075337,
+     "dueSeconds": 22291200
+    }
+   ]
+  },
+  {
+   "name": "random 10",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 172800,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.6077016626638644,
+     "difficulty": 7.392238132342694,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.6597976257475758,
+     "difficulty": 7.38007426350719,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 86400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.23203410502358982,
+     "difficulty": 9.124076595206658,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.09069349833779562,
+     "difficulty": 9.697318302420419,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.09069349833779562,
+     "difficulty": 9.784294153476404,
+     "dueSeconds": 900
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 900,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.09069349833779562,
+     "difficulty": 9.842032776482027,
+     "dueSeconds": 900
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 900,
+     "state": "review",
+     "step": null,
+     "stability": 0.11159758518382991,
+     "difficulty": 9.827419113002382,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 86400,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.0592830682868478,
+     "difficulty": 9.928502205290751,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.025348337200377595,
+     "difficulty": 9.96172753036091,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.025348337200377595,
+     "difficulty": 9.959821320453324,
+     "dueSeconds": 900
+    }
+   ]
+  },
+  {
+   "name": "random 11",
+   "steps": [
+    {
+     "rating": "again",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 0,
+     "stability": 0.212,
+     "difficulty": 6.4133,
+     "dueSeconds": 60
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 60,
+     "state": "learning",
+     "step": 1,
+     "stability": 0.24668918777567272,
+     "difficulty": 6.402115069296838,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "learning",
+     "step": 0,
+     "stability": 0.09603383636195935,
+     "difficulty": 8.802628058192235,
+     "dueSeconds": 60
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 60,
+     "state": "learning",
+     "step": 1,
+     "stability": 0.11772478736294154,
+     "difficulty": 8.789053799430881,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.142394088425543,
+     "difficulty": 8.775493114928288,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 0.5579071726550751,
+     "difficulty": 9.17234363696539,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 1.4504686077772762,
+     "difficulty": 9.158399662625262,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 2.4759717285679383,
+     "difficulty": 9.144469632259474,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 172800,
+     "state": "review",
+     "step": null,
+     "stability": 4.296248005053304,
+     "difficulty": 9.130553531924052,
+     "dueSeconds": 345600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 345600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.8332965678488808,
+     "difficulty": 9.699447227476256,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 0.8861314155346748,
+     "difficulty": 9.684976149545617,
+     "dueSeconds": 86400
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 2.192564535878563,
+     "difficulty": 9.564938228132032,
+     "dueSeconds": 172800
+    }
+   ]
+  },
+  {
+   "name": "random gaps 0",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 16.17726320265468,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 1382400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 3600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 4.782299157793511,
+     "difficulty": 7.392238132342694,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 1.5317725532667268,
+     "difficulty": 9.128074776178583,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1814400,
+     "state": "review",
+     "step": null,
+     "stability": 6.883895860775464,
+     "difficulty": 9.114175070699241,
+     "dueSeconds": 604800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 10.245292449908428,
+     "difficulty": 9.10028926492538,
+     "dueSeconds": 864000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 30,
+     "state": "review",
+     "step": null,
+     "stability": 10.245292449908428,
+     "difficulty": 9.086417344957292,
+     "dueSeconds": 864000
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 23.994823624651918,
+     "difficulty": 9.378749629927764,
+     "dueSeconds": 2073600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 345600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 1.7873432178974085,
+     "difficulty": 9.78102759715661,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 3600,
+     "state": "review",
+     "step": null,
+     "stability": 3.1096003992581513,
+     "difficulty": 9.69308559353716,
+     "dueSeconds": 259200
+    }
+   ]
+  },
+  {
+   "name": "random gaps 1",
+   "steps": [
+    {
+     "rating": "easy",
+     "delaySeconds": 0,
+     "state": "review",
+     "step": null,
+     "stability": 8.2956,
+     "difficulty": 1.0,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 8.2956,
+     "difficulty": 1.0,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 26.194800905837976,
+     "difficulty": 1.0,
+     "dueSeconds": 2246400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 199.90316084246058,
+     "difficulty": 1.0,
+     "dueSeconds": 17280000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 439.737072968989,
+     "difficulty": 1.0,
+     "dueSeconds": 38016000
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 579.3440038455007,
+     "difficulty": 4.010608969296839,
+     "dueSeconds": 50025600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 737.7235554469559,
+     "difficulty": 4.00182672962438,
+     "dueSeconds": 63763200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 737.7235554469559,
+     "difficulty": 3.993053272191594,
+     "dueSeconds": 63763200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 892.566832794748,
+     "difficulty": 3.984288588216241,
+     "dueSeconds": 77155200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 892.566832794748,
+     "difficulty": 3.975532668924863,
+     "dueSeconds": 77155200
+    }
+   ]
+  },
+  {
+   "name": "random gaps 2",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 5.321129419241061,
+     "difficulty": 4.748284761594571,
+     "dueSeconds": 432000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 59.18464298044877,
+     "difficulty": 4.738764846129815,
+     "dueSeconds": 5097600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1814400,
+     "state": "review",
+     "step": null,
+     "stability": 103.69928108286413,
+     "difficulty": 4.729254450580523,
+     "dueSeconds": 8985600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 3600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 27.12784794021618,
+     "difficulty": 8.252770148272392,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 3600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 7.751294788754355,
+     "difficulty": 9.410925798196965,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 30,
+     "state": "review",
+     "step": null,
+     "stability": 7.751294788754355,
+     "difficulty": 9.396743241695606,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 7.751294788754355,
+     "difficulty": 9.382574867750748,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 30,
+     "state": "review",
+     "step": null,
+     "stability": 7.751294788754355,
+     "difficulty": 9.368420662179835,
+     "dueSeconds": 691200
+    }
+   ]
+  },
+  {
+   "name": "random gaps 3",
+   "steps": [
+    {
+     "rating": "hard",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 0,
+     "stability": 1.2931,
+     "difficulty": 5.112170705601056,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 1814400,
+     "state": "learning",
+     "step": 0,
+     "stability": 10.562619719473604,
+     "difficulty": 6.7404595108297,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 30,
+     "state": "learning",
+     "step": 0,
+     "stability": 10.562619719473604,
+     "difficulty": 7.821393497998797,
+     "dueSeconds": 330
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "learning",
+     "step": 1,
+     "stability": 12.166261211599023,
+     "difficulty": 7.808800473797637,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 89.33624776914367,
+     "difficulty": 7.061832071335567,
+     "dueSeconds": 7689600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1814400,
+     "state": "review",
+     "step": null,
+     "stability": 116.79317642532473,
+     "difficulty": 7.0499986085610695,
+     "dueSeconds": 10108800
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 209.62596658020252,
+     "difficulty": 7.0381769792493465,
+     "dueSeconds": 18144000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 209.62596658020252,
+     "difficulty": 7.026367171566935,
+     "dueSeconds": 18144000
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 210.8990378231296,
+     "difficulty": 7.014569173692207,
+     "dueSeconds": 18230400
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 52.65360737998528,
+     "difficulty": 9.003937557619086,
+     "dueSeconds": 600
+    }
+   ]
+  },
+  {
+   "name": "random gaps 4",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 30,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 0.7750839828558984,
+     "difficulty": 7.392238132342694,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 345600,
+     "state": "review",
+     "step": null,
+     "stability": 8.342494964617691,
+     "difficulty": 6.5060740071714935,
+     "dueSeconds": 691200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 10.673139908482923,
+     "difficulty": 6.49479630246116,
+     "dueSeconds": 950400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 65.52108936352174,
+     "difficulty": 6.483529875455537,
+     "dueSeconds": 5702400
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 1814400,
+     "state": "review",
+     "step": null,
+     "stability": 97.5265604570197,
+     "difficulty": 6.47227471487692,
+     "dueSeconds": 8467200
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 25.616291784811747,
+     "difficulty": 8.82568905660882,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 345600,
+     "state": "relearning",
+     "step": 0,
+     "stability": 27.82965202298118,
+     "difficulty": 9.205666042183811,
+     "dueSeconds": 900
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 87.36261153153362,
+     "difficulty": 8.925465018740914,
+     "dueSeconds": 7516800
+    }
+   ]
+  },
+  {
+   "name": "random gaps 5",
+   "steps": [
+    {
+     "rating": "good",
+     "delaySeconds": 0,
+     "state": "learning",
+     "step": 1,
+     "stability": 2.3065,
+     "difficulty": 2.118103970459016,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 2.3065,
+     "difficulty": 2.111214235785395,
+     "dueSeconds": 172800
+    },
+    {
+     "rating": "easy",
+     "delaySeconds": 86400,
+     "state": "review",
+     "step": null,
+     "stability": 11.694759792644803,
+     "difficulty": 1.0,
+     "dueSeconds": 1036800
+    },
+    {
+     "rating": "hard",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 87.99656185677183,
+     "difficulty": 4.010608969296839,
+     "dueSeconds": 7603200
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 87.99656185677183,
+     "difficulty": 4.00182672962438,
+     "dueSeconds": 7603200
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 7776000,
+     "state": "relearning",
+     "step": 0,
+     "stability": 3.6313234656015054,
+     "difficulty": 8.013669602902612,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 7776000,
+     "state": "review",
+     "step": null,
+     "stability": 24.484064788462454,
+     "difficulty": 8.000884302596546,
+     "dueSeconds": 2073600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 600,
+     "state": "review",
+     "step": null,
+     "stability": 24.484064788462454,
+     "difficulty": 7.988111787590788,
+     "dueSeconds": 2073600
+    },
+    {
+     "rating": "again",
+     "delaySeconds": 30,
+     "state": "relearning",
+     "step": 0,
+     "stability": 7.043242238232371,
+     "difficulty": 9.323934394717774,
+     "dueSeconds": 600
+    },
+    {
+     "rating": "good",
+     "delaySeconds": 3600,
+     "state": "review",
+     "step": null,
+     "stability": 7.043242238232371,
+     "difficulty": 9.309838829619894,
+     "dueSeconds": 604800
+    }
+   ]
+  }
+ ]
+}

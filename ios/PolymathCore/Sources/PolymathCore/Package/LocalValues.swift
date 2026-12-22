@@ -44,7 +44,19 @@ public struct TextAnchor: Codable, Hashable, Sendable {
     }
 }
 
-public enum CardState: String, Codable, Sendable { case new, learning, review, relearning }
+/// One answered "Check yourself" question in a lesson.
+public struct CheckRecord: Codable, Hashable, Sendable {
+    public var objectiveID: String
+    public var correct: Bool
+    public var answeredAt: Date
+
+    public init(objectiveID: String, correct: Bool, answeredAt: Date) {
+        self.objectiveID = objectiveID
+        self.correct = correct
+        self.answeredAt = answeredAt
+    }
+}
+
 public enum TutorRole: String, Codable, Sendable { case user, assistant }
 public enum FeedbackReason: String, Codable, Sendable, CaseIterable { case wrong, unclear, tooEasy, tooHard }
 public enum HighlightColor: String, Codable, Sendable, CaseIterable { case yellow, green, blue, pink }
