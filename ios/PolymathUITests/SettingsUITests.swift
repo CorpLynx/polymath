@@ -1,18 +1,19 @@
 import XCTest
 
 /// Settings against the mock API (`--mock-api`): pm_demo connects, other tokens are rejected.
+@MainActor
 final class SettingsUITests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUp() {
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--mock-api"]
+        app.launchArguments = ["--mock-api", "--in-memory-store", "--skip-onboarding"]
         app.launch()
     }
 
     private func openSettings() {
-        app.buttons["toolbar.settings"].firstMatch.tap()
+        app.navigationBars["Today"].buttons["toolbar.settings"].tap()  // Today and Courses both have one
         XCTAssertTrue(app.textFields["settings.serverURL"].waitForExistence(timeout: 5))
     }
 
@@ -20,7 +21,7 @@ final class SettingsUITests: XCTestCase {
         let field = app.textFields["settings.serverURL"]
         field.tap()
         field.typeText(url)
-        let tokenField = app.secureTextFields["settings.token"]
+        let tokenField = app.textFields["settings.token"]
         tokenField.tap()
         tokenField.typeText(token)
     }
@@ -74,7 +75,11 @@ final class SettingsUITests: XCTestCase {
         openSettings()
         fill(url: "Polymath.Example.com/", token: "pm_demo")
         app.buttons["settings.save"].tap()
-        XCTAssertTrue(app.buttons["toolbar.settings"].firstMatch.waitForExistence(timeout: 5))
+        // Wait for the sheet to finish closing before tapping the toolbar behind it. (This also fails if iOS
+        // shows its "Save Password?" prompt over the app, which the token field must never trigger.)
+        let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"),
+                                               object: app.navigationBars["Today"].buttons["toolbar.settings"])
+        XCTAssertEqual(XCTWaiter().wait(for: [closed], timeout: 10), .completed)
         openSettings()
         XCTAssertEqual(app.textFields["settings.serverURL"].value as? String, "https://polymath.example.com")
     }

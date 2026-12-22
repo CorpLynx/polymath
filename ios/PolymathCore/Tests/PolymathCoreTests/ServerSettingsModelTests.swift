@@ -112,6 +112,14 @@ private func model(_ client: FakeClient = FakeClient(), token: String? = nil,
         #expect(m.connection == .failed(.missingToken))
     }
 
+    @Test func pastedConnectLinkSplitsIntoFields() {
+        let (m, _, _) = model()
+        m.applyPastedConnectLink("  polymath://connect?server=https%3A%2F%2Fa.test&token=pm_abc \n")
+        #expect(m.serverURLText == "https://a.test" && m.tokenText == "pm_abc")
+        m.applyPastedConnectLink("https://other.test")  // ordinary addresses are left alone
+        #expect(m.serverURLText == "https://a.test")
+    }
+
     @Test func appliesConnectLinkFromQRCode() throws {
         let (m, _, _) = model()
         let url = try #require(URL(string: "polymath://connect?server=http%3A%2F%2F192.168.254.39%3A8000&token=pm_x-y_z"))

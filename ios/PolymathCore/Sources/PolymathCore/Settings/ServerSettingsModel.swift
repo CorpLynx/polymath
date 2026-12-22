@@ -113,6 +113,13 @@ public final class ServerSettingsModel {
         }
     }
 
+    /// When a whole `polymath://connect` link is pasted into the address field, splits it into URL and token.
+    public func applyPastedConnectLink(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.hasPrefix("polymath://"), let url = URL(string: trimmed) else { return }
+        apply(connectLink: url)
+    }
+
     /// Fills the fields from a `polymath://connect?server=…&token=…` link (the admin CLI's QR code).
     @discardableResult
     public func apply(connectLink url: URL) -> Bool {

@@ -1,9 +1,11 @@
 import PolymathCore
+import PolymathData
 import SwiftUI
 
 struct SettingsView: View {
     @Bindable var model: ServerSettingsModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(Store.self) private var store
     @FocusState private var focusedField: Field?
 
     private enum Field { case url, token }
@@ -13,6 +15,7 @@ struct SettingsView: View {
             Form {
                 serverSection
                 connectionSection
+                StudySettingsSection(profile: store.profile(), store: store)
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -52,14 +55,12 @@ struct SettingsView: View {
                 .submitLabel(.next)
                 .focused($focusedField, equals: .url)
                 .onSubmit { focusedField = .token }
+                .onChange(of: model.serverURLText) { _, text in model.applyPastedConnectLink(text) }
                 .accessibilityIdentifier("settings.serverURL")
-            SecureField("Access token", text: $model.tokenText)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.go)
-                .focused($focusedField, equals: .token)
-                .onSubmit { Task { await model.testConnection() } }
-                .accessibilityIdentifier("settings.token")
+            TokenField(token: $model.tokenText, identifier: "settings.token") {
+                Task { await model.testConnection() }
+            }
+            .focused($focusedField, equals: .token)
         } header: {
             Text("Server")
         } footer: {
@@ -127,6 +128,7 @@ private struct ConnectionStatusRow: View {
 
 #Preview("Empty") {
     SettingsView(model: AppEnvironment.mock().makeServerSettings())
+        .previewEnvironment()
 }
 
 #Preview("Connected") {
@@ -135,6 +137,7 @@ private struct ConnectionStatusRow: View {
     model.tokenText = MockAPIClient.validToken
     return SettingsView(model: model)
         .task { await model.testConnection() }
+        .previewEnvironment()
 }
 
 #Preview("Wrong token, large text") {
@@ -145,4 +148,5 @@ private struct ConnectionStatusRow: View {
         .task { await model.testConnection() }
         .dynamicTypeSize(.accessibility2)
         .preferredColorScheme(.dark)
+        .previewEnvironment()
 }

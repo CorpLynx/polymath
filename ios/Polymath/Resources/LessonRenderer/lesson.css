@@ -1,0 +1,139 @@
+/* Lesson styles. Sizes follow the system's Dynamic Type through -apple-system-body; colors follow light and
+ * dark mode. --accent comes from the course's accent hue. */
+:root {
+  color-scheme: light dark;
+  --accent: #1f7a99;
+  --accent-dark: #6fc6e3;
+  --text: #1c1c1e;
+  --secondary: #5c5c61;
+  --surface: rgba(118, 118, 128, 0.10);
+  --border: rgba(60, 60, 67, 0.18);
+  --right: #1d7a3a;
+  --wrong: #b3261e;
+  --note: #2f6fb3;
+  --tip: #1d7a3a;
+  --warning: #9a5b00;
+  --safety: #b3261e;
+  --radius: 20px;
+  --chip-radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: var(--accent-dark);
+    --text: #f2f2f7;
+    --secondary: #aeaeb2;
+    --surface: rgba(118, 118, 128, 0.22);
+    --border: rgba(84, 84, 88, 0.6);
+    --right: #4ccf7a;
+    --wrong: #ff7a70;
+    --note: #74b1f5;
+    --tip: #4ccf7a;
+    --warning: #ffb547;
+    --safety: #ff7a70;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 8px 20px 32px;
+  font: -apple-system-body;
+  line-height: 1.55;
+  color: var(--text);
+  background: transparent;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body.serif { font-family: ui-serif, "New York", Georgia, serif; }
+main { max-width: 680px; margin: 0 auto; }
+
+p, ul, ol, table, .block, .math-display { margin: 0 0 1em; }
+h2 { font: -apple-system-title2; font-weight: 700; margin: 1.6em 0 0.5em; line-height: 1.25; }
+h3 { font: -apple-system-headline; margin: 1.3em 0 0.4em; }
+main > p:first-child { color: var(--secondary); font: -apple-system-subheadline; }
+a { color: var(--accent); }
+strong { font-weight: 650; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: var(--surface); padding: 0.1em 0.3em; border-radius: 6px; }
+pre { background: var(--surface); padding: 12px 14px; border-radius: var(--chip-radius); overflow-x: auto; }
+pre code { background: none; padding: 0; }
+li { margin: 0.25em 0; }
+
+.table-scroll { overflow-x: auto; margin: 0 0 1em; }
+table { border-collapse: collapse; min-width: 100%; font: -apple-system-subheadline; margin: 0; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 650; }
+
+.math-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.katex { font-size: 1.08em; }
+
+/* Visually a superscript number; the padding and matching negative margin give it a ~44pt tap target
+ * without pushing the surrounding text apart. */
+button.cite {
+  border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer;
+  padding: 12px 6px; margin: -12px -5px -12px -4px; vertical-align: baseline; line-height: 0;
+}
+button.cite sup { font-weight: 650; font-size: 0.72em; }
+
+.block { border-radius: var(--radius); background: var(--surface); padding: 16px; }
+.block-label { font: -apple-system-caption1; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; color: var(--secondary); margin-bottom: 6px; }
+.prompt { margin-bottom: 12px; }
+
+.check .options { display: grid; gap: 8px; }
+button.option, button.action, .short input {
+  font: -apple-system-body; color: var(--text); border-radius: var(--chip-radius);
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); padding: 11px 14px; text-align: left; min-height: 44px;
+}
+button.action { margin-top: 10px; background: var(--accent); color: #fff; border: 0; font-weight: 600; text-align: center; }
+@media (prefers-color-scheme: dark) { button.action { color: #000; } }
+button.option.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+button.option.right { border-color: var(--right); box-shadow: inset 0 0 0 1px var(--right); }
+button.option.wrong { border-color: var(--wrong); box-shadow: inset 0 0 0 1px var(--wrong); }
+button:disabled { opacity: 1; }
+button.action:disabled { opacity: 0.45; }
+.short { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.short input { flex: 1 1 12em; }
+.short button.action { margin-top: 0; }
+.result { font-weight: 650; margin-top: 12px; }
+.check.correct .result { color: var(--right); }
+.check.incorrect .result { color: var(--wrong); }
+.explanation { margin-top: 8px; color: var(--secondary); }
+
+button.video {
+  display: flex; gap: 14px; align-items: center; width: 100%; border: 0; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+}
+.video .play {
+  flex: none; width: 48px; height: 48px; border-radius: 24px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 18px; padding-left: 3px;
+}
+@media (prefers-color-scheme: dark) { .video .play { color: #000; } }
+.video-text { display: flex; flex-direction: column; gap: 2px; }
+.video .caption { font-weight: 600; }
+.video .meta { font: -apple-system-footnote; color: var(--secondary); }
+
+.callout { border-left: 4px solid var(--note); }
+.callout.tip { border-left-color: var(--tip); }
+.callout.warning { border-left-color: var(--warning); }
+.callout.safety { border-left-color: var(--safety); }
+.callout.safety .block-label { color: var(--safety); }
+details.callout summary { cursor: pointer; list-style-position: inside; }
+
+.exercise .hints { padding-left: 1.3em; margin: 0; }
+.exercise .hints li { color: var(--secondary); }
+.exercise .solution { margin-top: 12px; }
+.exercise .solution summary { color: var(--accent); font-weight: 600; cursor: pointer; padding: 8px 0; }
+
+figure.block { padding: 0; overflow: hidden; background: none; }
+figure img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+figcaption { font: -apple-system-footnote; color: var(--secondary); padding: 8px 4px 0; }
+figcaption .credit { display: block; }
+
+.gloss .pairs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; }
+.gloss .pair { display: inline-flex; flex-direction: column; }
+.gloss .w { font-weight: 600; }
+.gloss .g { font: -apple-system-footnote; color: var(--secondary); }
+.gloss .translation { font-style: italic; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button.option, button.action { transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+}

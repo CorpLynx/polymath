@@ -63,17 +63,6 @@
                ReferencedContainer = "container:Polymath.xcodeproj">
             </BuildableReference>
          </TestableReference>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "PolymathCoreTests"
-               BuildableName = "PolymathCoreTests"
-               BlueprintName = "PolymathCoreTests"
-               ReferencedContainer = "container:PolymathCore">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

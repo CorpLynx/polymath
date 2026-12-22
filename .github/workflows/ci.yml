@@ -39,10 +39,12 @@ jobs:
           brew install xcodegen
           xcodegen generate
           git diff --exit-code -- Polymath.xcodeproj
-      - name: PolymathCore on macOS
+      - name: PolymathCore and PolymathData on macOS (logic, SwiftData, CloudKit rules, package decoding)
         run: swift test
         working-directory: ios/PolymathCore
-      - name: App, core and UI tests on the simulator
+      - name: Lesson renderer renders every sample lesson
+        run: node LessonRendererTests/render.test.js
+      - name: App and UI tests on the simulator
         run: >-
           xcodebuild test -project Polymath.xcodeproj -scheme Polymath
           -destination 'platform=iOS Simulator,name=iPhone 17'

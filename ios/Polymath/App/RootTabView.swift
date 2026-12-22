@@ -1,22 +1,28 @@
 import PolymathCore
+import PolymathData
 import SwiftUI
-
-enum AppTab: Hashable {
-    case today, courses, study, build
-}
 
 struct RootTabView: View {
     @Environment(ServerSettingsModel.self) private var serverSettings
-    @State private var tab: AppTab = .today
+    @Environment(ServerStatus.self) private var serverStatus
+    @Environment(Store.self) private var store
+    @Environment(Router.self) private var router
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showSettings = false
+    @State private var showOnboarding = false
 
     var body: some View {
-        TabView(selection: $tab) {
+        @Bindable var router = router
+        TabView(selection: $router.tab) {
             Tab("Today", systemImage: "sun.max", value: AppTab.today) {
-                TodayView(showSettings: $showSettings, openBuild: { tab = .build })
+                NavigationStack(path: $router.todayPath) {
+                    TodayView(showSettings: $showSettings)
+                }
             }
             Tab("Courses", systemImage: "square.grid.2x2", value: AppTab.courses) {
-                CoursesView(showSettings: $showSettings, openBuild: { tab = .build })
+                NavigationStack(path: $router.coursesPath) {
+                    CoursesView(showSettings: $showSettings)
+                }
             }
             Tab("Study", systemImage: "rectangle.stack", value: AppTab.study) {
                 StudyView()
@@ -26,14 +32,37 @@ struct RootTabView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if let message = store.lastError ?? serverStatus.bannerMessage {
+                BannerView(message: message).transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
         .sheet(isPresented: $showSettings) {
             SettingsView(model: serverSettings)
         }
+        .fullScreenCover(isPresented: $showOnboarding) {
+            OnboardingView { choice in
+                showOnboarding = false
+                switch choice {
+                case .buildCourse: router.tab = .build
+                case .exploreSample(let id): router.showCourse(id)
+                }
+            }
+        }
+        .onAppear {
+            if store.profile().onboardingCompletedAt == nil { showOnboarding = true }
+        }
         .onOpenURL { url in
             // polymath://connect?server=…&token=… from the admin CLI's QR code opens Settings pre-filled.
-            if serverSettings.apply(connectLink: url) {
+            if !showOnboarding, serverSettings.apply(connectLink: url) {
                 showSettings = true
             }
+        }
+        .task(id: scenePhase) {
+            if scenePhase == .active { await serverStatus.check() }
+        }
+        .onChange(of: showSettings) { _, open in
+            if !open { Task { await serverStatus.check() } }
         }
     }
 }
@@ -50,7 +79,38 @@ struct SettingsToolbarButton: ToolbarContent {
     }
 }
 
+extension View {
+    /// The screens every tab's stack can show. With a namespace, course pages zoom out of their card.
+    func routeDestinations(tab: AppTab, zoom: Namespace.ID? = nil) -> some View {
+        navigationDestination(for: Route.self) { route in
+            switch route {
+            case .course(let id): CoursePageView(courseID: id, tab: tab).zoomTransition(id: id, in: zoom)
+            case .lesson(let id): LessonView(lessonID: id, tab: tab)
+            }
+        }
+    }
+
+    /// The card-to-page zoom, replaced by the standard push when Reduce Motion is on.
+    func zoomTransition(id: UUID, in namespace: Namespace.ID?) -> some View {
+        modifier(ZoomTransition(id: id, namespace: namespace))
+    }
+}
+
+private struct ZoomTransition: ViewModifier {
+    let id: UUID
+    let namespace: Namespace.ID?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        if let namespace, !reduceMotion {
+            content.navigationTransition(.zoom(sourceID: id, in: namespace))
+        } else {
+            content
+        }
+    }
+}
+
 #Preview {
     RootTabView()
-        .environment(AppEnvironment.mock().makeServerSettings())
+        .previewEnvironment()
 }

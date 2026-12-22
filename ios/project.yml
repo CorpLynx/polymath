@@ -32,8 +32,21 @@ targets:
     platform: iOS
     sources:
       - path: Polymath
+        excludes:
+          - "Resources/LessonRenderer/**"
+      # Folder reference: keeps vendor/katex/fonts/ next to katex.min.css inside the bundle.
+      - path: Polymath/Resources/LessonRenderer
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: PolymathCore
+        product: PolymathCore
+      - package: PolymathCore
+        product: PolymathData
+    entitlements:
+      path: Polymath/Polymath.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.corplynx.polymath]
     info:
       path: Polymath/Info.plist
       properties:
@@ -55,6 +68,10 @@ targets:
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Polymath connects to your course server when it runs on your local network.
         ITSAppUsesNonExemptEncryption: false
+        # Store location and sync. An empty container ID keeps data on the device; set it to
+        # iCloud.com.corplynx.polymath (and add the iCloud capability) once a paid developer team exists.
+        PolymathAppGroup: group.com.corplynx.polymath
+        PolymathCloudKitContainer: ""
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath
@@ -75,6 +92,9 @@ targets:
     dependencies:
       - target: Polymath
       - package: PolymathCore
+        product: PolymathCore
+      - package: PolymathCore
+        product: PolymathData
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath.tests
@@ -108,4 +128,5 @@ schemes:
       targets:
         - PolymathTests
         - PolymathUITests
-        - package: PolymathCore/PolymathCoreTests
+      # PolymathCoreTests and PolymathDataTests run natively with `swift test` (locally and in CI). They read
+      # the repo's SampleCourse.json, which the simulator isn't allowed to open from a protected folder.

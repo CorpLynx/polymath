@@ -1,0 +1,423 @@
+import PolymathCore
+import PolymathData
+import SwiftData
+import SwiftUI
+
+struct CoursePageView: View {
+    let courseID: UUID
+    let tab: AppTab
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        if let course = store.course(id: courseID) {
+            CoursePageContent(course: course, tab: tab)
+        } else {
+            ContentUnavailableView("Course not found", systemImage: "questionmark.folder",
+                                   description: Text("It may have been deleted on another device."))
+        }
+    }
+}
+
+private enum CourseSegment: String, CaseIterable, Identifiable {
+    case path, library, cards
+    var id: Self { self }
+    var title: LocalizedStringKey {
+        switch self {
+        case .path: "Path"
+        case .library: "Library"
+        case .cards: "Cards"
+        }
+    }
+}
+
+private struct CoursePageContent: View {
+    let course: Course
+    let tab: AppTab
+    @Environment(Router.self) private var router
+    @State private var segment: CourseSegment = .path
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.xl) {
+                header
+                Picker("View", selection: $segment) {
+                    ForEach(CourseSegment.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("course.segment")
+                switch segment {
+                case .path: CoursePathView(course: course, tab: tab)
+                case .library: CourseLibraryView(course: course)
+                case .cards: CourseCardsView(course: course)
+                }
+            }
+            .padding()
+        }
+        .navigationTitle(course.title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var header: some View {
+        GlassCard(cornerRadius: Radius.sheet, tint: course.accent.opacity(0.12)) {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                HStack(alignment: .center, spacing: Spacing.l) {
+                    ProgressRing(progress: course.progress, accent: course.accent, font: .title2)
+                        .frame(width: 104, height: 104)
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        Text(course.title).font(.title2.bold())
+                        Text("\(course.level.title) · \(course.dailyMinutes) min a day")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        Text("Mastery \(ProgressMath.percent(course.mastery))%")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                Text(course.goal).font(.body)
+                if let target = course.resumeTarget {
+                    Button {
+                        router.openLesson(target.lesson.id, in: tab)
+                    } label: {
+                        Label(target.lesson.progress > 0 ? "Continue: \(target.lesson.title)" : "Start: \(target.lesson.title)",
+                              systemImage: "play.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(course.accentFill)
+                    .controlSize(.large)
+                    .accessibilityIdentifier("course.continue")
+                }
+            }
+        }
+    }
+}
+
+extension Level {
+    var title: String {
+        switch self {
+        case .beginner: String(localized: "Beginner")
+        case .intermediate: String(localized: "Intermediate")
+        case .advanced: String(localized: "Advanced")
+        }
+    }
+}
+
+// MARK: - Path
+
+private struct CoursePathView: View {
+    let course: Course
+    let tab: AppTab
+    @State private var expanded: Set<UUID> = []
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            let modules = course.orderedModules
+            ForEach(Array(modules.enumerated()), id: \.element.id) { index, module in
+                ModuleNode(module: module, accent: course.accent, isLast: index == modules.count - 1,
+                           isExpanded: binding(for: module), tab: tab)
+            }
+        }
+        .onAppear {
+            // Open the module the learner is working on.
+            if expanded.isEmpty, let current = course.orderedModules.first(where: { $0.state.isOpen && $0.state != .mastered }) {
+                expanded = [current.id]
+            }
+        }
+    }
+
+    private func binding(for module: Module) -> Binding<Bool> {
+        Binding(get: { expanded.contains(module.id) },
+                set: { if $0 { expanded.insert(module.id) } else { expanded.remove(module.id) } })
+    }
+}
+
+private struct ModuleNode: View {
+    let module: Module
+    let accent: Color
+    let isLast: Bool
+    @Binding var isExpanded: Bool
+    let tab: AppTab
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Spacing.m) {
+            VStack(spacing: 0) {
+                Image(systemName: module.state.symbolName)
+                    .font(.title3)
+                    .foregroundStyle(module.state == .locked ? Color.secondary : accent)
+                    .frame(width: 32, height: 32)
+                    .background(.background, in: Circle())
+                if !isLast {
+                    Rectangle().fill(accent.opacity(0.25)).frame(width: 3).frame(maxHeight: .infinity)
+                }
+            }
+            .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Button {
+                    withAnimation(reduceMotion ? nil : .snappy) { isExpanded.toggle() }
+                } label: {
+                    HStack(alignment: .firstTextBaseline) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Module \(module.order)").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                            Text(module.title).font(.headline).multilineTextAlignment(.leading)
+                            Text("\(module.state.title) · \(module.orderedLessons.count) lessons · \(module.totalMinutes) min")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.down")
+                            .rotationEffect(.degrees(isExpanded ? 0 : -90))
+                            .foregroundStyle(.secondary)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(isExpanded ? "Hides the lessons" : "Shows the lessons")
+                .accessibilityIdentifier("module.\(module.order)")
+
+                if isExpanded {
+                    Text(module.summary).font(.subheadline).foregroundStyle(.secondary)
+                    if module.contentStatus == .pending {
+                        Label("These lessons are written when you're halfway through the module before.",
+                              systemImage: "hourglass")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    VStack(spacing: Spacing.s) {
+                        ForEach(module.orderedLessons) { lesson in
+                            LessonRow(lesson: lesson, accent: accent, isOpen: module.state.isOpen && lesson.hasContent)
+                        }
+                        GateRow(module: module)
+                    }
+                }
+            }
+            .padding(.bottom, Spacing.xl)
+        }
+    }
+}
+
+private struct LessonRow: View {
+    let lesson: Lesson
+    let accent: Color
+    let isOpen: Bool
+
+    var body: some View {
+        let content = HStack(spacing: Spacing.m) {
+            Image(systemName: lesson.isComplete ? "checkmark.circle.fill" : lesson.kind.symbolName)
+                .foregroundStyle(lesson.isComplete ? accent : .secondary)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(lesson.title).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                Text("\(lesson.kind.title) · \(lesson.estMinutes) min").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            if lesson.progress > 0 && !lesson.isComplete {
+                ProgressRing(progress: lesson.progress, lineWidth: 3, accent: accent) { EmptyView() }
+                    .frame(width: 20, height: 20)
+            }
+            if !isOpen { Image(systemName: "lock").font(.caption).foregroundStyle(.secondary) }
+        }
+        .padding(Spacing.m)
+        .glassSurface(cornerRadius: Radius.chip)
+
+        if isOpen {
+            NavigationLink(value: Route.lesson(lesson.id)) { content }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(lesson.title), \(lesson.kind.title), \(lesson.estMinutes) minutes\(lesson.isComplete ? ", completed" : "")")
+                .accessibilityIdentifier("lesson.row.\(lesson.title)")
+        } else {
+            content
+                .opacity(0.6)
+                .accessibilityElement(children: .combine)
+                .accessibilityValue("Locked")
+        }
+    }
+}
+
+private struct GateRow: View {
+    let module: Module
+
+    var body: some View {
+        HStack(spacing: Spacing.m) {
+            Image(systemName: module.gatePassedAt != nil ? "checkmark.seal.fill" : "flag.checkered")
+                .frame(width: 24).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Gate quiz").font(.subheadline.weight(.medium))
+                if let quiz = module.gateQuiz {
+                    Text("\(quiz.questionCount ?? quiz.questions.count) questions · pass with 80%")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("Written with the module's lessons").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+        }
+        .padding(Spacing.m)
+        .glassSurface(cornerRadius: Radius.chip)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Library
+
+private struct CourseLibraryView: View {
+    let course: Course
+    @State private var openURL: IdentifiedURL?
+    @State private var video: VideoRequest?
+
+    private enum Group: Int, CaseIterable {
+        case core, readings, simulations, videos, papers, files
+        var title: LocalizedStringKey {
+            switch self {
+            case .core: "Core text"
+            case .readings: "Readings"
+            case .simulations: "Simulations"
+            case .videos: "Videos"
+            case .papers: "Papers"
+            case .files: "Your files"
+            }
+        }
+    }
+
+    private func group(_ source: Source) -> Group {
+        if source.isCore { return .core }
+        switch source.kind {
+        case .video: return .videos
+        case .paper: return .papers
+        case .userFile: return .files
+        case .simulation: return .simulations
+        default: return .readings
+        }
+    }
+
+    /// Locators this course's lessons use for a source, in course order.
+    private func locatorsUsed(_ source: Source) -> [String] {
+        var seen: [String] = []
+        for ref in course.allLessons.flatMap(\.sourceRefs) where ref.sourceID == source.packageID && !ref.locator.isEmpty {
+            if !seen.contains(ref.locator) { seen.append(ref.locator) }
+        }
+        return seen
+    }
+
+    var body: some View {
+        let grouped = Dictionary(grouping: course.orderedSources, by: group)
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            ForEach(Group.allCases.filter { grouped[$0] != nil }, id: \.self) { g in
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    Text(g.title).font(.headline).accessibilityAddTraits(.isHeader)
+                    ForEach(grouped[g] ?? []) { source in
+                        Button { open(source) } label: { SourceRow(source: source, locators: locatorsUsed(source)) }
+                            .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+        .sheet(item: $openURL) { SafariView(url: $0.url).ignoresSafeArea() }
+        .sheet(item: $video) { VideoPlayerSheet(request: $0) }
+    }
+
+    private func open(_ source: Source) {
+        if source.provider == .youtube, let url = source.url.flatMap(URL.init(string:)),
+           let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "v" })?.value {
+            video = VideoRequest(youtubeID: id, start: 0, end: nil, caption: source.title)
+        } else if let url = source.url(for: nil) {
+            openURL = IdentifiedURL(url: url)
+        }
+    }
+}
+
+struct SourceRow: View {
+    let source: Source
+    var locators: [String] = []
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Spacing.m) {
+            Image(systemName: symbol).foregroundStyle(.secondary).frame(width: 24).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(source.title).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                HStack(spacing: Spacing.s) {
+                    Text(source.provider.displayName).font(.caption).foregroundStyle(.secondary)
+                    AccessBadge(access: source.access)
+                }
+                if !locators.isEmpty {
+                    Text("Used: \(locators.joined(separator: ", "))").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.secondary).accessibilityHidden(true)
+        }
+        .padding(Spacing.m)
+        .glassSurface(cornerRadius: Radius.chip)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var symbol: String {
+        switch source.kind {
+        case .textbook, .book: "book.closed"
+        case .video: "play.rectangle"
+        case .paper: "doc.text"
+        case .simulation: "atom"
+        case .userFile: "doc"
+        case .article, .course: "newspaper"
+        }
+    }
+}
+
+// MARK: - Cards
+
+private struct CourseCardsView: View {
+    let course: Course
+
+    var body: some View {
+        let cards = course.allCards.sorted { $0.createdAt < $1.createdAt }
+        let unlocked = course.allLessons.filter(\.isComplete).flatMap { $0.cards ?? [] }
+        let due = cards.filter { $0.isDue(at: .now) }.count
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            GlassCard {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text("\(cards.count) cards").font(.headline)
+                    Text("\(due) due · \(unlocked.count) from finished lessons").font(.subheadline).foregroundStyle(.secondary)
+                    Text("New cards join your reviews after you finish their lesson.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            ForEach(course.allLessons.filter { !($0.cards ?? []).isEmpty }) { lesson in
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    Text(lesson.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    ForEach((lesson.cards ?? []).sorted { ($0.packageID ?? "") < ($1.packageID ?? "") }) { card in
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
+                            Text(card.displayFront).font(.subheadline)
+                            Text(card.back).font(.footnote).foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(Spacing.m)
+                        .glassSurface(cornerRadius: Radius.chip)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+        }
+    }
+}
+
+extension Card {
+    /// Cloze deletions shown as blanks: "The {{c1::atomic number}} is…" -> "The [...] is…".
+    var displayFront: String {
+        front.replacing(/\{\{c\d+::(.*?)(::.*?)?\}\}/) { _ in "[…]" }
+    }
+}
+
+struct IdentifiedURL: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
+}
+
+#Preview("Course page") {
+    NavigationStack { CoursePageView(courseID: PreviewData.course.id, tab: .courses) }
+        .previewEnvironment()
+}
+
+#Preview("Course page, dark, large text") {
+    NavigationStack { CoursePageView(courseID: PreviewData.course.id, tab: .courses) }
+        .previewEnvironment()
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility2)
+}
