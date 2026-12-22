@@ -5,11 +5,13 @@ import SwiftUI
 struct LessonView: View {
     let lessonID: UUID
     let tab: AppTab
+    /// Set inside the session player: the bottom bar offers "Continue session" instead of "Next lesson".
+    var onSessionContinue: (() -> Void)?
     @Environment(Store.self) private var store
 
     var body: some View {
         if let lesson = store.lesson(id: lessonID) {
-            LessonContent(lesson: lesson, tab: tab)
+            LessonContent(lesson: lesson, tab: tab, onSessionContinue: onSessionContinue)
         } else {
             ContentUnavailableView("Lesson not found", systemImage: "questionmark.text.page",
                                    description: Text("It may have been removed from the course."))
@@ -23,19 +25,31 @@ private struct CitationTarget: Identifiable {
     var id: String { source.packageID + "@" + locator }
 }
 
+/// A pending "Add note" or "Make a card" from selected text.
+private struct SelectionDraft: Identifiable {
+    let action: SelectionAction
+    let anchor: TextAnchor
+    let id = UUID()
+}
+
 private struct LessonContent: View {
     let lesson: Lesson
     let tab: AppTab
+    let onSessionContinue: (() -> Void)?
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
+    @Environment(ActivityTracker.self) private var activity
     @State private var phase: Phase = .loading
     @State private var pendingSave: Task<Void, Never>?
     @State private var latestFraction: Double?
     @State private var citation: CitationTarget?
     @State private var video: VideoRequest?
     @State private var link: IdentifiedURL?
+    @State private var draft: SelectionDraft?
+    @State private var tappedHighlight: Highlight?
     @State private var completedFeedback = false
     @State private var attempt = 0
+    @State private var page = LessonPageController()
 
     enum Phase: Equatable { case loading, ready, failed(String) }
 
@@ -45,7 +59,7 @@ private struct LessonContent: View {
     var body: some View {
         ZStack {
             if let markdown = lesson.bodyMarkdown {
-                LessonWebView(payload: payload(markdown), onEvent: handle)
+                LessonWebView(payload: payload(markdown), controller: page, onEvent: handle)
                     .id(attempt)
                     .opacity(phase == .ready ? 1 : 0)
                     .ignoresSafeArea(edges: .bottom)
@@ -81,27 +95,68 @@ private struct LessonContent: View {
         }
         .safeAreaInset(edge: .bottom) { bottomBar }
         .sensoryFeedback(.success, trigger: completedFeedback)
-        .onAppear { store.didOpen(lesson) }
+        .onAppear {
+            store.didOpen(lesson)
+            activity.interaction(course: lesson.course?.id)
+        }
         .onDisappear(perform: flush)
         .sheet(item: $citation) { CitationSheet(target: $0) }
         .sheet(item: $video) { request in
-            VideoPlayerSheet(request: request) { fraction in store.saveWatchProgress(lesson, fraction: fraction) }
+            VideoPlayerSheet(request: request) { fraction in
+                activity.interaction(course: lesson.course?.id)
+                store.saveWatchProgress(lesson, fraction: fraction)
+            }
         }
         .sheet(item: $link) { SafariView(url: $0.url).ignoresSafeArea() }
+        .sheet(item: $draft) { draft in
+            switch draft.action {
+            case .note:
+                NoteEditor(quote: draft.anchor.quote, note: "") { text in
+                    store.addHighlight(lesson: lesson, anchor: draft.anchor, note: text)
+                    refreshHighlights()
+                }
+            case .card, .highlight:
+                CardEditor(lesson: lesson, front: "", back: draft.anchor.quote)
+            }
+        }
+        .sheet(item: $tappedHighlight) { h in
+            NoteEditor(quote: h.anchor?.quote ?? "", note: h.note ?? "", onDelete: {
+                store.deleteHighlight(h)
+                refreshHighlights()
+            }) { text in
+                h.note = text.isEmpty ? nil : text
+                store.save()
+                refreshHighlights()
+            }
+        }
         .onChange(of: lesson.isComplete) { _, done in if done { completedFeedback.toggle() } }
     }
+
+    private var marks: [HighlightMark] {
+        store.highlights(lessonID: lesson.id).compactMap { h in
+            h.anchor.map { HighlightMark(id: h.id, anchor: $0, color: h.colorRaw, hasNote: !(h.note ?? "").isEmpty) }
+        }
+    }
+
+    private func refreshHighlights() { page.setHighlights(marks) }
 
     private func payload(_ markdown: String) -> LessonPayload {
         let sources = Dictionary(uniqueKeysWithValues: (lesson.course?.sources ?? []).map { ($0.packageID, $0.title) })
         return LessonPayload(markdown: markdown, position: lesson.position, language: lesson.course?.language ?? "en",
-                             accentHue: lesson.course?.accentHue ?? 0.6, serif: false, sources: sources)
+                             accentHue: lesson.course?.accentHue ?? 0.6, serif: false, sources: sources,
+                             highlights: marks)
     }
 
     private func handle(_ event: LessonEvent) {
         switch event {
         case .ready:
             withAnimation(.easeOut(duration: 0.15)) { phase = .ready }
+            if let id = router.focusHighlight {
+                router.focusHighlight = nil
+                page.scrollToHighlight(id)
+            }
         case .scroll(let fraction):
+            activity.interaction(course: lesson.course?.id)
             latestFraction = fraction
             guard pendingSave == nil else { return }
             pendingSave = Task {
@@ -115,10 +170,22 @@ private struct LessonContent: View {
             }
         case .video(let request):
             video = request
-        case .check:
-            break  // feeds objective mastery with the study engine (M2)
+        case .check(let objectiveID, let correct):
+            activity.interaction(course: lesson.course?.id)
+            store.recordCheck(lesson, objectiveID: objectiveID, correct: correct)
         case .link(let url):
             link = IdentifiedURL(url: url)
+        case .selection(let action, let anchor):
+            activity.interaction(course: lesson.course?.id)
+            page.clearSelection()
+            if action == .highlight {
+                store.addHighlight(lesson: lesson, anchor: anchor)
+                refreshHighlights()
+            } else {
+                draft = SelectionDraft(action: action, anchor: anchor)
+            }
+        case .highlightTapped(let id):
+            tappedHighlight = store.highlights(lessonID: lesson.id).first { $0.id == id }
         case .failed(let reason):
             phase = .failed(reason)
         }
@@ -151,13 +218,26 @@ private struct LessonContent: View {
                         .accessibilityHint("Marks the lesson as not finished")
                         .accessibilityIdentifier("lesson.completed")
                 } else {
-                    Button("Mark complete", systemImage: "checkmark") { store.markComplete(lesson) }
-                        .buttonStyle(.glass)
-                        .disabled(!lesson.hasContent)
-                        .accessibilityIdentifier("lesson.markComplete")
+                    Button("Mark complete", systemImage: "checkmark") {
+                        activity.interaction(course: lesson.course?.id)
+                        store.markComplete(lesson)
+                    }
+                    .buttonStyle(.glass)
+                    .disabled(!lesson.hasContent)
+                    .accessibilityIdentifier("lesson.markComplete")
                 }
                 Spacer()
-                if let next = lesson.nextInCourse {
+                if let onSessionContinue {
+                    Button {
+                        flush()
+                        onSessionContinue()
+                    } label: {
+                        Label("Continue session", systemImage: "arrow.right")
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(lesson.course?.accentFill)
+                    .accessibilityIdentifier("lesson.continueSession")
+                } else if let next = lesson.nextInCourse {
                     Button {
                         flush()
                         router.openLesson(next.id, in: tab)
@@ -232,6 +312,55 @@ private struct CitationSheet: View {
         }
         .presentationDetents([.medium, .large])
         .sheet(item: $openURL) { SafariView(url: $0.url).ignoresSafeArea() }
+    }
+}
+
+/// A note on highlighted text (new or existing).
+struct NoteEditor: View {
+    let quote: String
+    @State var note: String
+    var onDelete: (() -> Void)?
+    let onSave: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    init(quote: String, note: String, onDelete: (() -> Void)? = nil, onSave: @escaping (String) -> Void) {
+        self.quote = quote
+        _note = State(initialValue: note)
+        self.onDelete = onDelete
+        self.onSave = onSave
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Highlighted") { Text(quote).font(.callout).foregroundStyle(.secondary) }
+                Section("Note") {
+                    TextField("Your note", text: $note, axis: .vertical).lineLimit(3...8)
+                        .accessibilityIdentifier("note.text")
+                }
+                if let onDelete {
+                    Section {
+                        Button("Remove highlight", role: .destructive) {
+                            onDelete()
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .navigationTitle(onDelete == nil ? "Add note" : "Highlight")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel", systemImage: "xmark", role: .cancel) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", systemImage: "checkmark", role: .confirm) {
+                        onSave(note.trimmingCharacters(in: .whitespacesAndNewlines))
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("note.save")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 

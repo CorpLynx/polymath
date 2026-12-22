@@ -8,20 +8,21 @@ An iPhone app that turns any subject into a structured course with spaced review
 
 ## Status
 
-M0 (Foundations) is done. M1 (Data, Courses and Lesson) is done except iCloud sync, which needs a paid Apple Developer team.
+M0 and M2 are done. M1 is done except iCloud sync, which waits for the Apple Developer team to become active.
 
-| M1 item | State |
+| M2 item | State |
 | --- | --- |
-| SwiftData models with CloudKit sync on; a second device sees the same courses | Models follow CloudKit's rules (tested). Sync is off until a paid team exists, so the two-device check hasn't run |
-| Bundled Intro Chemistry package imports on first launch | Done |
-| Courses grid with animated rings and correct percentages; Course page with Path, Library and Cards | Done |
-| Lesson view renders Markdown, KaTeX and mhchem offline; position and resume point restore after relaunch | Done (UI test relaunches the app and checks) |
-| Design tokens, GlassCard, ProgressRing, zoom transition; Reduce Motion and Reduce Transparency | Done |
-| Onboarding, LearnerProfile, study-day boundary, loading, empty and error states | Done; QR scanning in onboarding isn't built yet (paste the link instead) |
-| Store in an App Group container with a VersionedSchema | Done; the App Group falls back to Application Support until provisioning exists |
-| Mock server mode and the schema contract test in CI | Done |
+| FSRS scheduler passes reference test vectors | Done: a port of py-fsrs 6.3.4 matches all 26 reference cases (262 reviews) |
+| Review UI with flip, typed answers and interval previews | Done |
+| Lesson quizzes and gate quizzes with the pass rule; failed gates show missed objectives | Done |
+| SessionPlanner tests cover budget limits, interleaving and gate timing | Done |
+| Today with Start session, Continue, streaks and a daily reminder | Done |
+| Study stats: forecast chart, retention and heatmap | Done, plus minutes per course |
+| Highlights, notes and Make a card from selected text | Done (cards are written by hand until the AI endpoint exists in M3) |
+| Several-courses budget split | Done |
+| Active-time tracking, streak freezes and the catch-up plan | Done |
 
-Performance targets (launch, lesson open time) haven't been measured yet.
+Not measured yet: the performance targets, including rating a card to the next one in under 100 ms.
 
 ## Layout
 
@@ -81,6 +82,6 @@ TEST_RUNNER_POLYMATH_IT_URL=http://192.168.254.39:8000 TEST_RUNNER_POLYMATH_IT_T
 cd PolymathCore && scripts/test.sh
 ```
 
-Package tests: `cd ios/PolymathCore && swift test`. Renderer test: `node ios/LessonRendererTests/render.test.js`.
+Package tests: `cd ios/PolymathCore && swift test` (FSRS vectors: `/tmp/fsrsref/bin/python shared/fixtures/fsrs/generate.py`, see the file for setup). Renderer test: `node ios/LessonRendererTests/render.test.js`.
 
 Launch with `--mock-api` (Scheme > Run > Arguments) to run against the built-in mock server: the token `pm_demo` connects, anything else is rejected, and a host containing `unreachable` fails as if the server were down.

@@ -4,6 +4,42 @@ import SwiftData
 
 /// The study engine's writes: reviews, quizzes and gates, study time, streaks, cards and highlights.
 extension Store {
+    // MARK: Lookups
+
+    public func card(id: UUID) -> Card? {
+        var d = FetchDescriptor<Card>(predicate: #Predicate { $0.id == id })
+        d.fetchLimit = 1
+        return try? context.fetch(d).first
+    }
+
+    public func quiz(id: UUID) -> Quiz? {
+        var d = FetchDescriptor<Quiz>(predicate: #Predicate { $0.id == id })
+        d.fetchLimit = 1
+        return try? context.fetch(d).first
+    }
+
+    /// Every lesson and gate quiz in active and completed courses, in course order.
+    public func allQuizzes() -> [Quiz] {
+        let courses = (try? context.fetch(FetchDescriptor<Course>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
+        return courses.filter { $0.status == .active || $0.status == .completed }.flatMap { course in
+            course.orderedModules.flatMap { m in m.orderedLessons.compactMap(\.quiz) + (m.gateQuiz.map { [$0] } ?? []) }
+        }
+    }
+
+    public func reviewLogs(since date: Date) -> [ReviewLogDTO] {
+        let logs = (try? context.fetch(FetchDescriptor<ReviewLog>(predicate: #Predicate { $0.reviewedAt >= date }))) ?? []
+        return logs.map {
+            ReviewLogDTO(rating: Rating(rawValue: $0.rating) ?? .good, reviewedAt: $0.reviewedAt,
+                         elapsedDays: Int($0.elapsedDays), scheduledDays: $0.scheduledDays,
+                         phaseBefore: CardPhase(rawValue: $0.phaseBeforeRaw) ?? .review, durationMs: $0.durationMs)
+        }
+    }
+
+    public func studyDays(since dayKey: String) -> [StudyDay] {
+        (try? context.fetch(FetchDescriptor<StudyDay>(predicate: #Predicate { $0.dayKey >= dayKey },
+                                                     sortBy: [SortDescriptor(\.dayKey)]))) ?? []
+    }
+
     // MARK: Snapshot
 
     public func activeCourses() -> [Course] {

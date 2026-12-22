@@ -134,6 +134,15 @@ figcaption .credit { display: block; }
 .gloss .g { font: -apple-system-footnote; color: var(--secondary); }
 .gloss .translation { font-style: italic; }
 
+mark.hl { color: inherit; border-radius: 3px; padding: 0 1px; background: rgba(255, 214, 10, 0.45); }
+mark.hl.green { background: rgba(52, 199, 89, 0.35); }
+mark.hl.blue { background: rgba(10, 132, 255, 0.30); }
+mark.hl.pink { background: rgba(255, 55, 95, 0.30); }
+mark.hl.noted { text-decoration: underline dotted; text-underline-offset: 3px; }
+@media (prefers-color-scheme: dark) {
+  mark.hl { background: rgba(255, 214, 10, 0.35); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   button.option, button.action { transition: box-shadow 0.15s ease, border-color 0.15s ease; }
 }

@@ -7,6 +7,7 @@ struct RootTabView: View {
     @Environment(ServerStatus.self) private var serverStatus
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
+    @Environment(ActivityTracker.self) private var activity
     @Environment(\.scenePhase) private var scenePhase
     @State private var showSettings = false
     @State private var showOnboarding = false
@@ -56,10 +57,19 @@ struct RootTabView: View {
             // polymath://connect?server=…&token=… from the admin CLI's QR code opens Settings pre-filled.
             if !showOnboarding, serverSettings.apply(connectLink: url) {
                 showSettings = true
+            } else if url.scheme == "polymath", url.host() == "session" {
+                router.tab = .today  // reminder notifications open Today, where Start session is
             }
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { activity.didEnterBackground() }
+            if phase == .background { Task { await NotificationService.reschedule(store: store) } }
+        }
         .task(id: scenePhase) {
-            if scenePhase == .active { await serverStatus.check() }
+            guard scenePhase == .active else { return }
+            store.mergeDuplicateStudyDays()
+            await NotificationService.reschedule(store: store)
+            await serverStatus.check()
         }
         .onChange(of: showSettings) { _, open in
             if !open { Task { await serverStatus.check() } }

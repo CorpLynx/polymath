@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "title": "Beginner Latin",
+    "subject": "Latin",
+    "goal": "Read simple Latin sentences, and start reading Caesar in the original.",
+    "level": "beginner",
+    "dailyMinutes": 15,
+    "estimatedHours": 0.8,
+    "symbolName": "building.columns",
+    "accentHue": 0.08,
+    "language": "la"
+  },
+  "modules": [
+    {
+      "id": "lat-m1",
+      "order": 1,
+      "title": "First words: the first declension and sum",
+      "summary": "How endings show who does what, the first declension's subject and object forms, and the verb 'to be', ending with Caesar's first sentence.",
+      "objectives": [
+        {
+          "id": "lat-m1-o1",
+          "text": "Form the nominative and accusative, singular and plural, of first-declension nouns, and use them as subject and object.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "lat-m1-o2",
+          "text": "Give every present-tense form of sum with its meaning.",
+          "bloomLevel": "remember"
+        },
+        {
+          "id": "lat-m1-o3",
+          "text": "Translate short sentences built from first-declension nouns, portat or vident, and sum.",
+          "bloomLevel": "apply"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lat-m1-l1",
+          "kind": "read",
+          "title": "Nouns of the first declension",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "lat-m1-o1",
+            "lat-m1-o3"
+          ],
+          "bodyMarkdown": "Objective: form and recognize first-declension nouns as subjects and objects, singular and plural.\n\n## Endings do the work\n\nEnglish shows who does what mostly by word order: \"the girl sees the island\" and \"the island sees the girl\" mean different things. Latin shows it with **endings**. The ending on a noun tells you its job in the sentence, so Latin word order is much freer. Most sentences still put the verb last, but you can't rely on position to find the subject [[cite:dooge-latin @ Lessons IV and VII]].\n\nEach job a noun can do is called a **case**. This lesson uses two of them:\n\n- The **nominative** marks the subject: the person or thing doing the action, or the thing being described.\n- The **accusative** marks the direct object: the person or thing the action is done to.\n\nNouns that share a set of endings form a **declension**. The **first declension** is the easiest place to start. Its nouns end in *-a* in the nominative singular, and nearly all of them are feminine: *puella* (girl), *aqua* (water), *terra* (land), *īnsula* (island), *via* (road), *fēmina* (woman).\n\n## The endings\n\nHere are the nominative and accusative of *puella*, with the stem *puell-* and the ending separated:\n\n| Case | Singular | Plural |\n| --- | --- | --- |\n| Nominative (subject) | puell**a** | puell**ae** |\n| Accusative (object) | puell**am** | puell**ās** |\n\nTo decline any first-declension noun, take off the *-a* to find the stem, then add the ending. *Via* has the stem *vi-*, so its accusative plural is *viās*. The full declension has three more cases (genitive, dative and ablative), which come in the next module.\n\nThe marks over some vowels, like the *ā* in *puellās*, are **macrons**. They show a long vowel. Romans didn't write them, and this course doesn't mark your answers wrong for leaving them out, but saying the long vowels correctly helps you hear the difference between forms.\n\n```check\ntype: shortAnswer\nprompt: What is the accusative plural of fēmina (woman)?\nanswer: \"fēminās\"\nexplanation: Take off -a to get the stem fēmin-, then add the accusative plural ending -ās.\nobjective: lat-m1-o1\n```\n\n## Subject or object?\n\nBecause the ending tells you the job, these two sentences mean the same thing:\n\n```gloss\ntext: Puella aquam portat.\ngloss: girl water carries\ntranslation: The girl carries water.\n```\n\n```gloss\ntext: Aquam puella portat.\ngloss: water girl carries\ntranslation: The girl carries water.\n```\n\n*Puella* ends in *-a*, so it's the subject. *Aquam* ends in *-am*, so it's the object. The verb *portat* means \"carries\". Its ending *-t* tells you the subject is one person or thing; with a plural subject it becomes *portant*: *Puellae aquam portant*, \"the girls carry water.\"\n\nWatch for one trap. In the nominative, the plural ending *-ae* looks like a singular form of other cases you'll meet later. For now, if a first-declension noun ends in *-ae* and the verb ends in *-nt*, the noun is a plural subject.\n\n```check\ntype: mcq\nprompt: In \"Viās fēmina videt\", who is doing the seeing?\noptions: [\"The roads\", \"The woman\", \"Both\"]\nanswer: \"The woman\"\nexplanation: Fēmina ends in -a, the nominative singular, so it's the subject. Viās is accusative plural, the object. \"The woman sees the roads.\"\nobjective: lat-m1-o1\n```\n\n## Reading the sentence\n\nA good habit for every Latin sentence:\n\n1. **Find the verb**, usually last. Its ending tells you whether the subject is singular (*-t*) or plural (*-nt*).\n2. **Find the subject**: a nominative that matches the verb in number.\n3. **Find the object**: an accusative.\n4. **Put it into natural English**, subject first.\n\nTry it on *Fēminae īnsulam vident*. The verb *vident* (they see) is plural. *Fēminae* is nominative plural, so the women are the subject. *Īnsulam* is accusative singular, the object. So: \"The women see the island.\"\n\n```exercise\nprompt: Translate \"Puellae viam vident.\"\nhints:\n  - The verb vident ends in -nt, so the subject is plural.\n  - Puellae is nominative plural; viam is accusative singular.\nsolution: \"The girls see the road.\"\n```\n\n```exercise\nprompt: Put into Latin \"The woman carries the water.\" Use fēmina, aqua and portat.\nhints:\n  - The woman is the subject, so she's nominative singular.\n  - The water is the object, so it needs the accusative singular ending -am.\nsolution: \"Fēmina aquam portat.\"\n```\n\n## Key ideas\n\n- Latin endings, not word order, show each noun's job.\n- Nominative is the subject; accusative is the direct object.\n- First declension: *-a* and *-ae* for the subject, *-am* and *-ās* for the object.\n- Find the verb first, then match its number to a nominative subject.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "dooge-latin",
+              "locator": "Lessons IV and VII"
+            }
+          ],
+          "quiz": {
+            "id": "lat-m1-l1-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "lat-m1-l1-q1",
+                "type": "shortAnswer",
+                "prompt": "What is the accusative singular of terra?",
+                "options": null,
+                "answer": "terram",
+                "explanation": "Stem terr- plus the accusative singular ending -am.",
+                "objectiveId": "lat-m1-o1",
+                "difficulty": "easy"
+              },
+              {
+                "id": "lat-m1-l1-q2",
+                "type": "mcq",
+                "prompt": "Which form is a plural subject?",
+                "options": [
+                  "puella",
+                  "puellam",
+                  "puellae",
+                  "puellās"
+                ],
+                "answer": "puellae",
+                "explanation": "-ae is the nominative plural ending.",
+                "objectiveId": "lat-m1-o1",
+                "difficulty": "easy"
+              },
+              {
+                "id": "lat-m1-l1-q3",
+                "type": "mcq",
+                "prompt": "What does 'Fēminae aquam portant' mean?",
+                "options": [
+                  "The woman carries water.",
+                  "The women carry water.",
+                  "The water carries the women.",
+                  "The women carry the waters."
+                ],
+                "answer": "The women carry water.",
+                "explanation": "Fēminae and portant are plural; aquam is a singular object.",
+                "objectiveId": "lat-m1-o3",
+                "difficulty": "medium"
+              },
+              {
+                "id": "lat-m1-l1-q4",
+                "type": "shortAnswer",
+                "prompt": "Translate into English: Puella īnsulam videt.",
+                "options": null,
+                "answer": "The girl sees the island",
+                "explanation": "Puella is the subject, īnsulam the object, videt 'sees'.",
+                "objectiveId": "lat-m1-o3",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "lat-m1-l1-c1",
+              "type": "typed",
+              "front": "puella",
+              "back": "girl",
+              "tags": [
+                "vocab"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c2",
+              "type": "typed",
+              "front": "girl (Latin)",
+              "back": "puella",
+              "tags": [
+                "vocab",
+                "reverse"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c3",
+              "type": "typed",
+              "front": "aqua",
+              "back": "water",
+              "tags": [
+                "vocab"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c4",
+              "type": "typed",
+              "front": "water (Latin)",
+              "back": "aqua",
+              "tags": [
+                "vocab",
+                "reverse"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c5",
+              "type": "typed",
+              "front": "īnsula",
+              "back": "island",
+              "tags": [
+                "vocab"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c6",
+              "type": "typed",
+              "front": "island (Latin)",
+              "back": "īnsula",
+              "tags": [
+                "vocab",
+                "reverse"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c7",
+              "type": "typed",
+              "front": "puella: accusative singular",
+              "back": "puellam",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c8",
+              "type": "typed",
+              "front": "puella: nominative plural",
+              "back": "puellae",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c9",
+              "type": "typed",
+              "front": "puella: accusative plural",
+              "back": "puellās",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l1-c10",
+              "type": "basic",
+              "front": "Which case marks the subject, and which the direct object?",
+              "back": "Nominative for the subject, accusative for the direct object.",
+              "tags": [
+                "grammar"
+              ],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        },
+        {
+          "id": "lat-m1-l2",
+          "kind": "practice",
+          "title": "Sum, esse: to be",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "lat-m1-o2",
+            "lat-m1-o3"
+          ],
+          "bodyMarkdown": "Objective: use every present-tense form of sum, \"to be\", and translate Caesar's first sentence.\n\n## The most common verb\n\n*Sum* means \"I am\", and its infinitive *esse* means \"to be\". It's the most common verb in Latin, and like \"to be\" in English it's irregular, so its forms are learned by heart [[cite:dooge-latin @ §494]].\n\n| Person | Singular | Plural |\n| --- | --- | --- |\n| 1st | sum (I am) | sumus (we are) |\n| 2nd | es (you are) | estis (you all are) |\n| 3rd | est (he, she, it is; there is) | sunt (they are; there are) |\n\nLatin usually leaves out subject pronouns, because the verb's ending already says who the subject is. *Sum* alone means \"I am\", and *sunt* alone can mean \"they are\" or \"there are\".\n\n```check\ntype: shortAnswer\nprompt: How do you say \"we are\" in Latin?\nanswer: \"sumus\"\nexplanation: Sumus is the first person plural of sum.\nobjective: lat-m1-o2\n```\n\n## Sum links, it doesn't act\n\n*Sum* doesn't do anything to an object. It links the subject to a description, and that description is in the **nominative** too, not the accusative. An adjective describing a first-declension noun takes the same ending: *-a* for one, *-ae* for several.\n\n```gloss\ntext: Īnsula est magna.\ngloss: island is big\ntranslation: The island is big.\n```\n\n```gloss\ntext: Puellae sunt laetae.\ngloss: girls are happy\ntranslation: The girls are happy.\n```\n\nNotice that *est* and *sunt* match their subjects in number: one island, *est*; several girls, *sunt*. You'll also see *est* in the middle of a sentence rather than at the end. *Sum* is the most common exception to \"verb last\".\n\n```check\ntype: mcq\nprompt: Which word completes \"Viae ___ longae\" (the roads are long)?\noptions: [\"est\", \"sunt\", \"sum\", \"estis\"]\nanswer: \"sunt\"\nexplanation: Viae is plural and third person, so the verb is sunt.\nobjective: lat-m1-o2\n```\n\n## There is, there are\n\nAt the start of a sentence, *est* and *sunt* often mean \"there is\" and \"there are\". *Est via* is \"there is a road\", and *sunt īnsulae* is \"there are islands\". Read the whole sentence before choosing: if a nominative comes first and a description follows, *est* is \"is\"; if *est* or *sunt* comes first and introduces something, it's usually \"there is\" or \"there are\".\n\n```check\ntype: mcq\nprompt: What does \"Sunt fēminae in īnsulā\" mean? (in īnsulā means \"on the island\")\noptions: [\"The women are an island.\", \"There are women on the island.\", \"The island has a woman.\", \"We are women on the island.\"]\nanswer: \"There are women on the island.\"\nexplanation: Sunt comes first and introduces fēminae, so it means \"there are\".\nobjective: lat-m1-o3\n```\n\n## Your first real Latin\n\nJulius Caesar opened his account of the Gallic War, written in the 50s BC, with a sentence nearly every Latin student reads early on [[cite:caesar-bg @ 1.1]]:\n\n```gloss\ntext: Gallia est omnis dīvīsa in partēs trēs\ngloss: Gaul is all divided into parts three\ntranslation: All Gaul is divided into three parts\n```\n\nYou already know enough to see its shape. *Gallia* ends in *-a*: a first-declension noun in the nominative, the subject. *Est* is \"is\". *Omnis* (all) and *dīvīsa* (divided) describe Gallia. *In partēs trēs* is a phrase you'll meet properly later: *in* with the accusative means \"into\", and *partēs trēs* is \"three parts\" in a different declension.\n\nThe rest of the sentence names who lived in each part: the Belgae, the Aquitani, and a people \"who in their own language are called Celts, in ours Gauls\". You can read the whole first chapter in Latin at the Latin Library [[cite:caesar-bg @ 1.1]].\n\n```exercise\nprompt: Translate \"Gallia est magna, et īnsulae sunt parvae.\" (et means \"and\"; parvae means \"small\")\nhints:\n  - Split it at et into two short sentences.\n  - Gallia is the subject of est; īnsulae is the subject of sunt.\n  - Magna and parvae describe their subjects, so they're nominative too.\nsolution: \"Gaul is big, and the islands are small.\"\n```\n\n```exercise\nprompt: Put into Latin \"You (one person) are happy.\" Use laeta for \"happy\".\nhints:\n  - To say \"you are\" to one person, use the 2nd person singular of sum.\n  - Latin doesn't need a separate word for \"you\".\nsolution: Laeta es. Es laeta is right too.\n```\n\n## Key ideas\n\n- *Sum, es, est, sumus, estis, sunt*: I am, you are, he/she/it is, we are, you all are, they are.\n- The verb's ending makes a subject pronoun unnecessary.\n- *Sum* links the subject to a description in the nominative, and agrees with the subject in number.\n- Caesar: *Gallia est omnis dīvīsa in partēs trēs*, \"All Gaul is divided into three parts.\"\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "dooge-latin",
+              "locator": "§494"
+            },
+            {
+              "sourceId": "caesar-bg",
+              "locator": "1.1"
+            },
+            {
+              "sourceId": "wikisource-bg",
+              "locator": ""
+            }
+          ],
+          "quiz": {
+            "id": "lat-m1-l2-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "lat-m1-l2-q1",
+                "type": "shortAnswer",
+                "prompt": "How do you say 'they are'?",
+                "options": null,
+                "answer": "sunt",
+                "explanation": "Sunt is the third person plural of sum.",
+                "objectiveId": "lat-m1-o2",
+                "difficulty": "easy"
+              },
+              {
+                "id": "lat-m1-l2-q2",
+                "type": "ordering",
+                "prompt": "Put the singular forms of sum in order: I am, you are, he is.",
+                "options": [
+                  "est",
+                  "sum",
+                  "es"
+                ],
+                "answer": [
+                  "sum",
+                  "es",
+                  "est"
+                ],
+                "explanation": "Sum, es, est.",
+                "objectiveId": "lat-m1-o2",
+                "difficulty": "medium"
+              },
+              {
+                "id": "lat-m1-l2-q3",
+                "type": "mcq",
+                "prompt": "What does 'Gallia est omnis dīvīsa in partēs trēs' mean?",
+                "options": [
+                  "Gaul divides everything into three parts.",
+                  "All Gaul is divided into three parts.",
+                  "Three parts of Gaul are divided.",
+                  "Gaul is in three parts of everything."
+                ],
+                "answer": "All Gaul is divided into three parts.",
+                "explanation": "Gallia is the subject; omnis and dīvīsa describe it.",
+                "objectiveId": "lat-m1-o3",
+                "difficulty": "medium"
+              },
+              {
+                "id": "lat-m1-l2-q4",
+                "type": "shortAnswer",
+                "prompt": "Translate into English: Via est longa.",
+                "options": null,
+                "answer": "The road is long",
+                "explanation": "Via is the subject, est 'is', and longa describes the road.",
+                "objectiveId": "lat-m1-o3",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "lat-m1-l2-c1",
+              "type": "typed",
+              "front": "sum: I am",
+              "back": "sum",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c2",
+              "type": "typed",
+              "front": "sum: you are (one person)",
+              "back": "es",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c3",
+              "type": "typed",
+              "front": "sum: he, she, it is",
+              "back": "est",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c4",
+              "type": "typed",
+              "front": "sum: we are",
+              "back": "sumus",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c5",
+              "type": "typed",
+              "front": "sum: you all are",
+              "back": "estis",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c6",
+              "type": "typed",
+              "front": "sum: they are",
+              "back": "sunt",
+              "tags": [
+                "forms"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c7",
+              "type": "typed",
+              "front": "laeta",
+              "back": "happy",
+              "tags": [
+                "vocab"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c8",
+              "type": "typed",
+              "front": "happy (Latin, feminine)",
+              "back": "laeta",
+              "tags": [
+                "vocab",
+                "reverse"
+              ],
+              "imageUrl": null
+            },
+            {
+              "id": "lat-m1-l2-c9",
+              "type": "cloze",
+              "front": "Gallia est omnis {{c1::dīvīsa}} in partēs trēs.",
+              "back": "All Gaul is divided into three parts. (Caesar, Gallic War 1.1)",
+              "tags": [
+                "text"
+              ],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        }
+      ],
+      "gateQuiz": {
+        "id": "lat-m1-gate",
+        "kind": "gate",
+        "passThreshold": 0.8,
+        "questionCount": 8,
+        "questions": [
+          {
+            "id": "lat-m1-g01",
+            "type": "shortAnswer",
+            "prompt": "Accusative plural of via?",
+            "options": null,
+            "answer": "viās",
+            "explanation": "Stem vi- plus -ās.",
+            "objectiveId": "lat-m1-o1",
+            "difficulty": "easy"
+          },
+          {
+            "id": "lat-m1-g02",
+            "type": "shortAnswer",
+            "prompt": "Nominative plural of aqua?",
+            "options": null,
+            "answer": "aquae",
+            "explanation": "Stem aqu- plus -ae.",
+            "objectiveId": "lat-m1-o1",
+            "difficulty": "easy"
+          },
+          {
+            "id": "lat-m1-g03",
+            "type": "mcq",
+            "prompt": "In 'Īnsulās puella videt', which word is the subject?",
+            "options": [
+              "Īnsulās",
+              "puella",
+              "videt"
+            ],
+            "answer": "puella",
+            "explanation": "Puella is nominative singular, matching the singular verb videt.",
+            "objectiveId": "lat-m1-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g04",
+            "type": "mcq",
+            "prompt": "Which form is the direct object of one girl?",
+            "options": [
+              "puella",
+              "puellam",
+              "puellae",
+              "puellās"
+            ],
+            "answer": "puellam",
+            "explanation": "Accusative singular.",
+            "objectiveId": "lat-m1-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g05",
+            "type": "shortAnswer",
+            "prompt": "Accusative singular of fēmina?",
+            "options": null,
+            "answer": "fēminam",
+            "explanation": "Stem fēmin- plus -am.",
+            "objectiveId": "lat-m1-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g06",
+            "type": "multiSelect",
+            "prompt": "Select every accusative form.",
+            "options": [
+              "terram",
+              "terrae",
+              "terrās",
+              "terra"
+            ],
+            "answer": [
+              "terram",
+              "terrās"
+            ],
+            "explanation": "-am and -ās are the accusative endings.",
+            "objectiveId": "lat-m1-o1",
+            "difficulty": "hard"
+          },
+          {
+            "id": "lat-m1-g07",
+            "type": "shortAnswer",
+            "prompt": "How do you say 'we are'?",
+            "options": null,
+            "answer": "sumus",
+            "explanation": "First person plural of sum.",
+            "objectiveId": "lat-m1-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "lat-m1-g08",
+            "type": "shortAnswer",
+            "prompt": "How do you say 'you all are'?",
+            "options": null,
+            "answer": "estis",
+            "explanation": "Second person plural of sum.",
+            "objectiveId": "lat-m1-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "lat-m1-g09",
+            "type": "mcq",
+            "prompt": "What does 'es' mean?",
+            "options": [
+              "I am",
+              "you are",
+              "he is",
+              "they are"
+            ],
+            "answer": "you are",
+            "explanation": "Es is the second person singular.",
+            "objectiveId": "lat-m1-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "lat-m1-g10",
+            "type": "ordering",
+            "prompt": "Put the plural forms of sum in order: we, you all, they.",
+            "options": [
+              "sunt",
+              "sumus",
+              "estis"
+            ],
+            "answer": [
+              "sumus",
+              "estis",
+              "sunt"
+            ],
+            "explanation": "Sumus, estis, sunt.",
+            "objectiveId": "lat-m1-o2",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g11",
+            "type": "mcq",
+            "prompt": "Which verb completes 'Puellae ___ laetae'?",
+            "options": [
+              "est",
+              "sunt",
+              "sum",
+              "es"
+            ],
+            "answer": "sunt",
+            "explanation": "Puellae is plural, so sunt.",
+            "objectiveId": "lat-m1-o2",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g12",
+            "type": "shortAnswer",
+            "prompt": "Translate into English: Īnsula est magna.",
+            "options": null,
+            "answer": "The island is big",
+            "explanation": "Īnsula is the subject; magna describes it.",
+            "objectiveId": "lat-m1-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g13",
+            "type": "mcq",
+            "prompt": "What does 'Puellae viam vident' mean?",
+            "options": [
+              "The girl sees the road.",
+              "The girls see the road.",
+              "The girls see the roads.",
+              "The road sees the girls."
+            ],
+            "answer": "The girls see the road.",
+            "explanation": "Puellae and vident are plural; viam is a singular object.",
+            "objectiveId": "lat-m1-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g14",
+            "type": "workedProblem",
+            "prompt": "Put into Latin: The woman carries water.",
+            "options": null,
+            "answer": "Fēmina aquam portat.",
+            "explanation": "Subject fēmina, object aquam, verb portat. Aquam fēmina portat is right too: the endings, not the order, show who does what.",
+            "objectiveId": "lat-m1-o3",
+            "difficulty": "hard"
+          },
+          {
+            "id": "lat-m1-g15",
+            "type": "mcq",
+            "prompt": "Which sentence means 'the roads are long'?",
+            "options": [
+              "Via est longa.",
+              "Viae sunt longae.",
+              "Viās sunt longae.",
+              "Viae est longa."
+            ],
+            "answer": "Viae sunt longae.",
+            "explanation": "Plural subject viae, plural verb sunt, plural adjective longae.",
+            "objectiveId": "lat-m1-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "lat-m1-g16",
+            "type": "workedProblem",
+            "prompt": "Translate Caesar's first sentence, Gallia est omnis dīvīsa in partēs trēs, and name its subject.",
+            "options": null,
+            "answer": "All Gaul is divided into three parts. The subject is Gallia.",
+            "explanation": "Gallia is nominative singular; est omnis dīvīsa is 'is all divided'; in partēs trēs is 'into three parts'.",
+            "objectiveId": "lat-m1-o3",
+            "difficulty": "hard"
+          }
+        ]
+      },
+      "contentStatus": "ready"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dooge-latin",
+      "kind": "textbook",
+      "title": "Latin for Beginners",
+      "authors": [
+        "Benjamin L. D'Ooge"
+      ],
+      "url": "https://www.gutenberg.org/ebooks/18251",
+      "provider": "gutenberg",
+      "access": "freeFullText",
+      "license": "Public domain in the USA",
+      "sections": [
+        "Lessons IV and VII",
+        "§494"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "A classic first-year Latin course (1909), free on Project Gutenberg. This course follows its order: first declension, then sum.",
+      "isCore": true
+    },
+    {
+      "id": "caesar-bg",
+      "kind": "book",
+      "title": "Commentarii de Bello Gallico, Book I (Latin text)",
+      "authors": [
+        "Julius Caesar"
+      ],
+      "url": "https://www.thelatinlibrary.com/caesar/gall1.shtml",
+      "provider": "web",
+      "access": "freeFullText",
+      "license": "Public domain",
+      "sections": [
+        "1.1"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "Caesar's own account of the Gallic War. Its first sentence is the course's first real Latin.",
+      "isCore": false
+    },
+    {
+      "id": "wikisource-bg",
+      "kind": "book",
+      "title": "Commentarii de bello Gallico, Liber I (Vicifons)",
+      "authors": [
+        "Julius Caesar"
+      ],
+      "url": "https://la.wikisource.org/wiki/Commentarii_de_bello_Gallico/Liber_I",
+      "provider": "wikipedia",
+      "access": "freeFullText",
+      "license": "Public domain",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "The same Latin text on Latin Wikisource, with each chapter on its own line.",
+      "isCore": false
+    }
+  ],
+  "placement": null,
+  "buildReport": {
+    "warnings": [],
+    "rejectedSources": [],
+    "tokens": {
+      "in": 0,
+      "out": 0
+    },
+    "stages": []
+  }
+}

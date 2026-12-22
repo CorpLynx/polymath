@@ -10,6 +10,7 @@ struct PolymathApp: App {
     @State private var serverSettings: ServerSettingsModel
     @State private var router = Router()
     @State private var serverStatus: ServerStatus
+    @State private var activity = ActivityTracker()
 
     init() {
         let environment = AppEnvironment.fromLaunchArguments()
@@ -29,6 +30,7 @@ struct PolymathApp: App {
                     RootTabView()
                         .environment(store)
                         .modelContainer(store.container)
+                        .onAppear { activity.attach(store) }
                 case .failed(let message):
                     StoreFailureView(message: message)
                 }
@@ -37,6 +39,7 @@ struct PolymathApp: App {
             .environment(serverSettings)
             .environment(serverStatus)
             .environment(router)
+            .environment(activity)
             .preferredColorScheme(Self.forcedColorScheme)
         }
     }
@@ -70,6 +73,7 @@ enum LaunchResult {
             if arguments.contains("--skip-onboarding") {
                 store.completeOnboarding(dailyGoalMinutes: 20, reminderMinuteOfDay: nil)
             }
+            TestSeeds.apply(arguments, store: store)
             return .ready(store)
         } catch {
             return .failed(String(localized: "Polymath couldn't open its data on this iPhone. Restart the app; if this keeps happening, reinstall it from TestFlight."))

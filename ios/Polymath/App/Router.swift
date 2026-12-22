@@ -17,6 +17,8 @@ final class Router {
     var tab: AppTab = .today
     var todayPath: [Route] = []
     var coursesPath: [Route] = []
+    /// A highlight the next lesson to open should scroll to (from Notes).
+    var focusHighlight: UUID?
 
     func path(for tab: AppTab) -> [Route] {
         switch tab {

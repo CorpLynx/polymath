@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from app.lessonformat import validate_lesson
-from tools.build_sample_course import OUTPUT, build, render
+from tools.build_sample_course import FIXTURES, OUTPUT, RESOURCES, SAMPLES, build, render
 
 
 def test_sample_course_has_no_errors_or_warnings() -> None:
@@ -69,3 +69,17 @@ def test_every_ready_lesson_is_long_enough_for_its_kind() -> None:
                 )
                 floor = 150 if lesson.kind == "watch" else 600
                 assert report.word_count >= floor, (lesson.id, report.word_count)
+
+
+def test_latin_sample_covers_the_language_archetype() -> None:
+    package, report = build(FIXTURES / "beginner-latin")
+    assert report.errors == [] and report.warnings == []
+    assert (RESOURCES / SAMPLES["beginner-latin"]).read_text() == render(package)
+    assert package.course.language == "la"
+    assert [m.content_status for m in package.modules] == ["ready"]
+    cards = [c for lesson in package.modules[0].lessons for c in lesson.cards]
+    assert sum(c.type == "typed" for c in cards) >= 10
+    assert any("reverse" in c.tags for c in cards), "vocabulary has reverse cards"
+    bodies = "\n".join(lesson.body_markdown or "" for lesson in package.modules[0].lessons)
+    assert "```gloss" in bodies and "Gallia est omnis" in bodies
+    assert "```exercise" in bodies

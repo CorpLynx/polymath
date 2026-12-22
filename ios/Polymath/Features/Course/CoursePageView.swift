@@ -35,6 +35,7 @@ private struct CoursePageContent: View {
     let tab: AppTab
     @Environment(Router.self) private var router
     @State private var segment: CourseSegment = .path
+    @State private var showNotes = false
 
     var body: some View {
         ScrollView {
@@ -55,6 +56,13 @@ private struct CoursePageContent: View {
         }
         .navigationTitle(course.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Notes", systemImage: "note.text") { showNotes = true }
+                    .accessibilityIdentifier("course.notes")
+            }
+        }
+        .sheet(isPresented: $showNotes) { NotesView(course: course, tab: tab) }
     }
 
     private var header: some View {
@@ -234,24 +242,48 @@ private struct LessonRow: View {
 
 private struct GateRow: View {
     let module: Module
+    @Environment(Store.self) private var store
+    @State private var open: Quiz?
+
+    private var retakeAt: Date? { store.gateRetakeTime(module).flatMap { $0 > .now ? $0 : nil } }
+
+    private var isOpen: Bool {
+        module.state.isOpen && module.gatePassedAt == nil && module.gateQuiz != nil
+            && !module.orderedLessons.isEmpty && module.orderedLessons.allSatisfy(\.isComplete) && retakeAt == nil
+    }
 
     var body: some View {
+        Button { open = module.gateQuiz } label: { row }
+            .buttonStyle(.plain)
+            .disabled(!isOpen)
+            .accessibilityIdentifier("module.\(module.order).gate")
+            .sheet(item: $open) { QuizSheet(quiz: $0) }
+    }
+
+    private var row: some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: module.gatePassedAt != nil ? "checkmark.seal.fill" : "flag.checkered")
                 .frame(width: 24).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Gate quiz").font(.subheadline.weight(.medium))
-                if let quiz = module.gateQuiz {
-                    Text("\(quiz.questionCount ?? quiz.questions.count) questions · pass with 80%")
+                if module.gatePassedAt != nil {
+                    Text("Passed").font(.caption).foregroundStyle(.secondary)
+                } else if let retakeAt {
+                    Text("Retake from \(retakeAt.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(.secondary)
+                } else if let quiz = module.gateQuiz {
+                    Text(isOpen ? "\(quiz.questionCount ?? quiz.questions.count) questions · pass with 80%"
+                                : "Opens when every lesson above is done")
                         .font(.caption).foregroundStyle(.secondary)
                 } else {
                     Text("Written with the module's lessons").font(.caption).foregroundStyle(.secondary)
                 }
             }
             Spacer()
+            if isOpen { Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary) }
         }
         .padding(Spacing.m)
         .glassSurface(cornerRadius: Radius.chip)
+        .opacity(isOpen || module.gatePassedAt != nil ? 1 : 0.7)
         .accessibilityElement(children: .combine)
     }
 }
@@ -365,6 +397,8 @@ struct SourceRow: View {
 
 private struct CourseCardsView: View {
     let course: Course
+    @State private var reviewing = false
+    @State private var adding = false
 
     var body: some View {
         let cards = course.allCards.sorted { $0.createdAt < $1.createdAt }
@@ -377,8 +411,19 @@ private struct CourseCardsView: View {
                     Text("\(due) due · \(unlocked.count) from finished lessons").font(.subheadline).foregroundStyle(.secondary)
                     Text("New cards join your reviews after you finish their lesson.")
                         .font(.footnote).foregroundStyle(.secondary)
+                    HStack {
+                        Button("Review") { reviewing = true }
+                            .buttonStyle(.glassProminent)
+                            .tint(course.accentFill)
+                            .disabled(due == 0)
+                            .accessibilityIdentifier("course.review")
+                        Button("Add card", systemImage: "plus") { adding = true }.buttonStyle(.glass)
+                    }
+                    .padding(.top, Spacing.xs)
                 }
             }
+            .sheet(isPresented: $reviewing) { ReviewQueueView(courseID: course.id) }
+            .sheet(isPresented: $adding) { CardEditor(lesson: course.nextLesson ?? course.allLessons.first) }
             ForEach(course.allLessons.filter { !($0.cards ?? []).isEmpty }) { lesson in
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text(lesson.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)

@@ -92,6 +92,20 @@ func makeStore() throws -> (Store, ModelContainer) {
                 == "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism")
     }
 
+    @Test func importsTheLatinFixtureWithTypedCards() throws {
+        let (_, container) = try makeStore()
+        let url = sampleCourseURL.deletingLastPathComponent().appending(path: "SampleLatin.json")
+        let course = try LivePackageImporter().importPackage(try CoursePackage.decode(from: Data(contentsOf: url)),
+                                                             into: container.mainContext)
+        #expect(course.language == "la" && course.allLessons.count == 2)
+        let typed = course.allCards.filter { $0.type == .typed }
+        #expect(typed.count >= 10)
+        // Typed answers ignore macrons: "puellas" is right for "puellās".
+        let form = try #require(typed.first { $0.back == "puellās" })
+        #expect(AnswerChecker.matches("puellas", form.back))
+        #expect(course.allLessons[1].bodyMarkdown?.contains("```gloss") == true)
+    }
+
     @Test func importsOnlyOnce() throws {
         let (store, container) = try makeStore()
         let first = try store.importSampleCourseIfNeeded(from: sampleCourseURL)

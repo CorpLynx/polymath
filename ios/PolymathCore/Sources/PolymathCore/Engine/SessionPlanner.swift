@@ -153,6 +153,8 @@ public enum SessionTimes {
     public static let reviewShare = 0.6
     /// A lesson goes in when at least this share of it fits; the rest can be finished next time.
     public static let lessonFitShare = 0.75
+    /// Room kept for new cards and lesson quizzes from finished lessons, at most this share of the session.
+    public static let reserveShare = 0.3
 }
 
 /// Decides what one session contains. Deterministic and pure: the same snapshot and time give the same plan.
@@ -181,13 +183,20 @@ public struct SessionPlanner: Sendable {
 
         // A catch-up plan holds new lessons and new cards until the backlog is under control.
         if !catchUp {
+            // Keep room for new cards and lesson quizzes from finished lessons (at most 30% of the session), so a
+            // long lesson can't push them out day after day and stop reviews from ever starting.
+            let pendingNew = TimeInterval(newCards(snapshot).count) * SessionTimes.newCard
+            let pendingQuizzes = lessonQuizzes(snapshot).reduce(0) { $0 + $1.time }
+            let reserve = min(pendingNew + pendingQuizzes, budget * SessionTimes.reserveShare)
+
             // 2. One lesson: courses behind their target date first, then courses under their share of today's
             //    goal, then the course studied longest ago.
             for course in lessonOrder(snapshot, now: now) {
                 guard let lesson = nextLesson(in: course) else { continue }
-                if remaining >= TimeInterval(lesson.estMinutes) * 60 * SessionTimes.lessonFitShare {
+                let minutes = TimeInterval(lesson.estMinutes) * 60
+                if remaining - reserve >= minutes * SessionTimes.lessonFitShare {
                     items.append(.lesson(lessonID: lesson.id, courseID: course.id))
-                    remaining -= TimeInterval(lesson.estMinutes) * 60
+                    remaining = max(remaining - minutes, reserve)
                 }
                 break
             }
@@ -200,17 +209,9 @@ public struct SessionPlanner: Sendable {
         }
 
         // 4. Lesson quizzes for completed lessons not yet quizzed, then gates whose module is finished.
-        for course in snapshot.courses {
-            for module in course.modules where module.state.isOpen {
-                for lesson in module.lessons where lesson.isComplete && !lesson.quizTaken {
-                    guard let quiz = lesson.quizID else { continue }
-                    let time = TimeInterval(lesson.quizQuestionCount) * SessionTimes.lessonQuizQuestion
-                    if remaining >= time {
-                        items.append(.lessonQuiz(quizID: quiz, lessonID: lesson.id, courseID: course.id))
-                        remaining -= time
-                    }
-                }
-            }
+        for pending in lessonQuizzes(snapshot) where remaining >= pending.time {
+            items.append(pending.item)
+            remaining -= pending.time
         }
         for course in snapshot.courses {
             for module in course.modules where Self.gateIsOpen(module, now: now) {
@@ -266,6 +267,18 @@ public struct SessionPlanner: Sendable {
         return interleave(due, by: \.courseID, courseOrder: s.courses.map(\.id)) { a, b in
             let (da, db) = (a.state.due ?? now, b.state.due ?? now)
             return da != db ? da < db : a.id.uuidString < b.id.uuidString
+        }
+    }
+
+    func lessonQuizzes(_ s: StudySnapshot) -> [(item: SessionItem, time: TimeInterval)] {
+        s.courses.flatMap { course in
+            course.modules.filter(\.state.isOpen).flatMap { module in
+                module.lessons.compactMap { lesson -> (SessionItem, TimeInterval)? in
+                    guard lesson.isComplete, !lesson.quizTaken, let quiz = lesson.quizID else { return nil }
+                    return (.lessonQuiz(quizID: quiz, lessonID: lesson.id, courseID: course.id),
+                            TimeInterval(lesson.quizQuestionCount) * SessionTimes.lessonQuizQuestion)
+                }
+            }
         }
     }
 

@@ -48,6 +48,40 @@ Bundled web assets for the offline lesson renderer, in `ios/Polymath/Resources/L
 | KaTeX, including its fonts and the mhchem extension | 0.19.1 | Math and chemistry notation | MIT |
 | js-yaml | 5.6.1 | YAML inside lesson blocks | MIT |
 
+## Ported code
+
+| Source | Used for | License |
+| --- | --- | --- |
+| py-fsrs 6.3.4 (Open Spaced Repetition) | `ios/PolymathCore/Sources/PolymathCore/Engine/FSRS.swift` is a Swift port of its scheduler | MIT |
+
+py-fsrs license:
+
+```
+MIT License
+
+Copyright (c) 2022 Open Spaced Repetition
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+The FSRS test vectors were generated with py-fsrs 6.3.4 (`shared/fixtures/fsrs/generate.py`), used only to produce the fixture.
+
 ## Course content
 
 The bundled sample course links to and cites these sources without copying them. Lesson text is original.
@@ -63,3 +97,5 @@ The bundled sample course links to and cites these sources without copying them.
 | Tool | Purpose | License |
 | --- | --- | --- |
 | XcodeGen | Generates `ios/Polymath.xcodeproj` from `ios/project.yml` | MIT |
+| *Latin for Beginners*, Benjamin L. D'Ooge (Project Gutenberg) | Latin test fixture's core text, linked | Public domain in the USA |
+| Caesar, *De Bello Gallico* I (The Latin Library, Latin Wikisource) | Latin test fixture: first sentence quoted, text linked | Public domain |

@@ -1,19 +1,6 @@
 import SwiftUI
 
-// Tab roots that become real screens later: Study in M2, Build in M3.
-
-struct StudyView: View {
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView(
-                "Reviews start soon",
-                systemImage: "rectangle.stack",
-                description: Text("Flashcard reviews, quizzes and your study stats will live here.")
-            )
-            .navigationTitle("Study")
-        }
-    }
-}
+// Tab roots that become real screens later: Build in M3.
 
 struct BuildView: View {
     var body: some View {

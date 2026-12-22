@@ -108,6 +108,23 @@ import Testing
         #expect(p2.last == .gateQuiz(quizID: id(101), moduleID: id(100), courseID: id(1)))
     }
 
+    @Test func newCardsAndQuizStillFitBesideALongLesson() {
+        // A 20-minute session, a finished lesson with 9 new cards and a 4-question quiz, and a 20-minute next lesson.
+        let c = course(1, lessons: [lesson(10, done: true, quiz: true), lesson(11, minutes: 20)])
+        let cards = (0..<9).map { newCard($0 + 100, course: c.id, order: $0) }
+        let plan = planner.plan(budgetMinutes: 20, now: now, snapshot: .init(courses: [c], cards: cards, calendar: utc))
+        #expect(count(plan, "lesson") == 1, "15 of the lesson's 20 minutes fit after the 5-minute reserve")
+        #expect(count(plan, "new") == 9)
+        #expect(count(plan, "lessonQuiz") == 1)
+        // The reserve is capped at 30%: with 200 new cards waiting, a 15-minute lesson still gets in.
+        let many = (0..<200).map { newCard($0 + 1000, course: c.id, order: $0) }
+        var withShort = c
+        withShort.modules[0].lessons[1].estMinutes = 15
+        let p2 = planner.plan(budgetMinutes: 20, now: now, snapshot: .init(courses: [withShort], cards: many, newCardsPerDay: 200, calendar: utc))
+        #expect(count(p2, "lesson") == 1)
+        #expect(count(p2, "new") == 18, "the 6-minute reserve: 18 cards at 20 s")
+    }
+
     @Test func failedGateWaits24Hours() {
         var c = course(1, lessons: [lesson(10, done: true)])
         c.modules[0].gateRetakeAvailableAt = now.addingTimeInterval(3600)

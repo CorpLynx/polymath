@@ -26,13 +26,16 @@ for (const f of ["vendor/markdown-it/markdown-it.min.js", "vendor/js-yaml/js-yam
   vm.runInThisContext(fs.readFileSync(path.join(R, f), "utf8"), { filename: f });
 }
 
-const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "Polymath", "Resources", "SampleCourse.json"), "utf8"));
-const sources = Object.fromEntries(pkg.sources.map((s) => [s.id, { title: s.title }]));
+const load = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "Polymath", "Resources", file), "utf8"));
+const packages = [load("SampleCourse.json"), load("SampleLatin.json")];
+const pkg = packages[0];
+let sources = Object.fromEntries(pkg.sources.map((s) => [s.id, { title: s.title }]));
 const render = (markdown) => { window.Polymath.render({ markdown, sources }); return html; };
 let failures = 0, rendered = 0;
 const check = (name, fn) => { try { fn(); } catch (e) { failures++; console.error(`FAIL ${name}: ${e.message}`); } };
 
-for (const m of pkg.modules) for (const l of m.lessons) {
+for (const p of packages) for (const m of p.modules) for (const l of m.lessons) {
+  sources = Object.fromEntries(p.sources.map((s) => [s.id, { title: s.title }]));
   if (!l.bodyMarkdown) continue;
   rendered++;
   const out = render(l.bodyMarkdown);
@@ -44,7 +47,7 @@ for (const m of pkg.modules) for (const l of m.lessons) {
     assert.strictEqual(count(out, /class="math-display"/g), count(md, /^\$\$/gm) / 2, "display math blocks");
   });
   check(`${l.id} blocks`, () => {
-    for (const kind of ["check", "video", "exercise", "callout"]) {
+    for (const kind of ["check", "video", "exercise", "callout", "gloss"]) {
       const fences = count(md, new RegExp("^```" + kind + "\\s*$", "gm"));
       const blocks = count(out, new RegExp(`class="block ${kind}`, "g"));
       assert.strictEqual(blocks, fences, `${kind}: ${fences} fences, ${blocks} rendered`);
@@ -58,6 +61,12 @@ for (const m of pkg.modules) for (const l of m.lessons) {
   check(`${l.id} tables`, () => assert.strictEqual(count(out, /<table>/g), count(md, /^\| --- /gm)));
 }
 
+sources = Object.fromEntries(pkg.sources.map((s) => [s.id, { title: s.title }]));  // back to Intro Chemistry
+check("gloss pairs line up word by word", () => {
+  const out = render("```gloss\ntext: Gallia est omnis\ngloss: Gaul is all\ntranslation: All Gaul\n```");
+  assert.strictEqual((out.match(/class="pair"/g) || []).length, 3);
+  assert(out.includes('<span class="w" lang="">Gallia</span><span class="g">Gaul</span>'), out);
+});
 check("raw HTML is escaped", () => {
   const out = render('Objective: x\n\n<script>alert(1)</script>\n\n```check\ntype: mcq\nprompt: "<img src=x onerror=alert(1)>"\noptions: ["<b>a</b>", "b"]\nanswer: "<b>a</b>"\nexplanation: e\nobjective: o\n```');
   assert(!out.includes("<script>") && !out.includes("<img src=x") && !out.includes("<b>a</b>"));

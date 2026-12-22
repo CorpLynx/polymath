@@ -1,0 +1,132 @@
+# Source for ios/Polymath/Resources/SampleLatin.json: a one-module fixture for the language archetype (typed
+# cards with reverse vocabulary cards, gloss blocks, a translation exercise from a real text).
+# Rebuild: cd backend && uv run python -m tools.build_sample_course
+# URLs checked 2026-12-22 (HTTP 200). D'Ooge locators checked against the Gutenberg text: Lesson IV is the
+# nominative subject, Lesson VII the first declension, §494 the conjugation of sum.
+
+course:
+  title: "Beginner Latin"
+  subject: "Latin"
+  goal: "Read simple Latin sentences, and start reading Caesar in the original."
+  level: beginner
+  daily_minutes: 15
+  estimated_hours: 0.8
+  symbol_name: "building.columns"
+  accent_hue: 0.08
+  language: "la"
+
+sources:
+  - id: dooge-latin
+    kind: textbook
+    title: "Latin for Beginners"
+    authors: ["Benjamin L. D'Ooge"]
+    url: "https://www.gutenberg.org/ebooks/18251"
+    provider: gutenberg
+    access: freeFullText
+    license: "Public domain in the USA"
+    is_core: true
+    ai_summary: "A classic first-year Latin course (1909), free on Project Gutenberg. This course follows its order: first declension, then sum."
+    sections: ["Lessons IV and VII", "§494"]
+  - id: caesar-bg
+    kind: book
+    title: "Commentarii de Bello Gallico, Book I (Latin text)"
+    authors: ["Julius Caesar"]
+    url: "https://www.thelatinlibrary.com/caesar/gall1.shtml"
+    provider: web
+    access: freeFullText
+    license: "Public domain"
+    sections: ["1.1"]
+    ai_summary: "Caesar's own account of the Gallic War. Its first sentence is the course's first real Latin."
+  - id: wikisource-bg
+    kind: book
+    title: "Commentarii de bello Gallico, Liber I (Vicifons)"
+    authors: ["Julius Caesar"]
+    url: "https://la.wikisource.org/wiki/Commentarii_de_bello_Gallico/Liber_I"
+    provider: wikipedia
+    access: freeFullText
+    license: "Public domain"
+    ai_summary: "The same Latin text on Latin Wikisource, with each chapter on its own line."
+
+modules:
+  - id: lat-m1
+    order: 1
+    title: "First words: the first declension and sum"
+    summary: "How endings show who does what, the first declension's subject and object forms, and the verb 'to be', ending with Caesar's first sentence."
+    content_status: ready
+    objectives:
+      - {id: lat-m1-o1, bloom_level: apply, text: "Form the nominative and accusative, singular and plural, of first-declension nouns, and use them as subject and object."}
+      - {id: lat-m1-o2, bloom_level: remember, text: "Give every present-tense form of sum with its meaning."}
+      - {id: lat-m1-o3, bloom_level: apply, text: "Translate short sentences built from first-declension nouns, portat or vident, and sum."}
+    lessons:
+      - id: lat-m1-l1
+        kind: read
+        title: "Nouns of the first declension"
+        est_minutes: 20
+        objective_ids: [lat-m1-o1, lat-m1-o3]
+        source_refs: [{source_id: dooge-latin, locator: "Lessons IV and VII"}]
+        quiz:
+          id: lat-m1-l1-quiz
+          kind: lesson
+          questions:
+            - {id: lat-m1-l1-q1, type: shortAnswer, objective_id: lat-m1-o1, difficulty: easy, prompt: "What is the accusative singular of terra?", answer: "terram", explanation: "Stem terr- plus the accusative singular ending -am."}
+            - {id: lat-m1-l1-q2, type: mcq, objective_id: lat-m1-o1, difficulty: easy, prompt: "Which form is a plural subject?", options: ["puella", "puellam", "puellae", "puellās"], answer: "puellae", explanation: "-ae is the nominative plural ending."}
+            - {id: lat-m1-l1-q3, type: mcq, objective_id: lat-m1-o3, difficulty: medium, prompt: "What does 'Fēminae aquam portant' mean?", options: ["The woman carries water.", "The women carry water.", "The water carries the women.", "The women carry the waters."], answer: "The women carry water.", explanation: "Fēminae and portant are plural; aquam is a singular object."}
+            - {id: lat-m1-l1-q4, type: shortAnswer, objective_id: lat-m1-o3, difficulty: medium, prompt: "Translate into English: Puella īnsulam videt.", answer: "The girl sees the island", explanation: "Puella is the subject, īnsulam the object, videt 'sees'."}
+        cards:
+          - {id: lat-m1-l1-c1, type: typed, front: "puella", back: "girl", tags: [vocab]}
+          - {id: lat-m1-l1-c2, type: typed, front: "girl (Latin)", back: "puella", tags: [vocab, reverse]}
+          - {id: lat-m1-l1-c3, type: typed, front: "aqua", back: "water", tags: [vocab]}
+          - {id: lat-m1-l1-c4, type: typed, front: "water (Latin)", back: "aqua", tags: [vocab, reverse]}
+          - {id: lat-m1-l1-c5, type: typed, front: "īnsula", back: "island", tags: [vocab]}
+          - {id: lat-m1-l1-c6, type: typed, front: "island (Latin)", back: "īnsula", tags: [vocab, reverse]}
+          - {id: lat-m1-l1-c7, type: typed, front: "puella: accusative singular", back: "puellam", tags: [forms]}
+          - {id: lat-m1-l1-c8, type: typed, front: "puella: nominative plural", back: "puellae", tags: [forms]}
+          - {id: lat-m1-l1-c9, type: typed, front: "puella: accusative plural", back: "puellās", tags: [forms]}
+          - {id: lat-m1-l1-c10, type: basic, front: "Which case marks the subject, and which the direct object?", back: "Nominative for the subject, accusative for the direct object.", tags: [grammar]}
+
+      - id: lat-m1-l2
+        kind: practice
+        title: "Sum, esse: to be"
+        est_minutes: 20
+        objective_ids: [lat-m1-o2, lat-m1-o3]
+        source_refs: [{source_id: dooge-latin, locator: "§494"}, {source_id: caesar-bg, locator: "1.1"}, {source_id: wikisource-bg, locator: ""}]
+        quiz:
+          id: lat-m1-l2-quiz
+          kind: lesson
+          questions:
+            - {id: lat-m1-l2-q1, type: shortAnswer, objective_id: lat-m1-o2, difficulty: easy, prompt: "How do you say 'they are'?", answer: "sunt", explanation: "Sunt is the third person plural of sum."}
+            - {id: lat-m1-l2-q2, type: ordering, objective_id: lat-m1-o2, difficulty: medium, prompt: "Put the singular forms of sum in order: I am, you are, he is.", options: ["est", "sum", "es"], answer: ["sum", "es", "est"], explanation: "Sum, es, est."}
+            - {id: lat-m1-l2-q3, type: mcq, objective_id: lat-m1-o3, difficulty: medium, prompt: "What does 'Gallia est omnis dīvīsa in partēs trēs' mean?", options: ["Gaul divides everything into three parts.", "All Gaul is divided into three parts.", "Three parts of Gaul are divided.", "Gaul is in three parts of everything."], answer: "All Gaul is divided into three parts.", explanation: "Gallia is the subject; omnis and dīvīsa describe it."}
+            - {id: lat-m1-l2-q4, type: shortAnswer, objective_id: lat-m1-o3, difficulty: medium, prompt: "Translate into English: Via est longa.", answer: "The road is long", explanation: "Via is the subject, est 'is', and longa describes the road."}
+        cards:
+          - {id: lat-m1-l2-c1, type: typed, front: "sum: I am", back: "sum", tags: [forms]}
+          - {id: lat-m1-l2-c2, type: typed, front: "sum: you are (one person)", back: "es", tags: [forms]}
+          - {id: lat-m1-l2-c3, type: typed, front: "sum: he, she, it is", back: "est", tags: [forms]}
+          - {id: lat-m1-l2-c4, type: typed, front: "sum: we are", back: "sumus", tags: [forms]}
+          - {id: lat-m1-l2-c5, type: typed, front: "sum: you all are", back: "estis", tags: [forms]}
+          - {id: lat-m1-l2-c6, type: typed, front: "sum: they are", back: "sunt", tags: [forms]}
+          - {id: lat-m1-l2-c7, type: typed, front: "laeta", back: "happy", tags: [vocab]}
+          - {id: lat-m1-l2-c8, type: typed, front: "happy (Latin, feminine)", back: "laeta", tags: [vocab, reverse]}
+          - {id: lat-m1-l2-c9, type: cloze, front: "Gallia est omnis {{c1::dīvīsa}} in partēs trēs.", back: "All Gaul is divided into three parts. (Caesar, Gallic War 1.1)", tags: [text]}
+    gate_quiz:
+      id: lat-m1-gate
+      kind: gate
+      pass_threshold: 0.8
+      question_count: 8
+      questions:
+        - {id: lat-m1-g01, type: shortAnswer, objective_id: lat-m1-o1, difficulty: easy, prompt: "Accusative plural of via?", answer: "viās", explanation: "Stem vi- plus -ās."}
+        - {id: lat-m1-g02, type: shortAnswer, objective_id: lat-m1-o1, difficulty: easy, prompt: "Nominative plural of aqua?", answer: "aquae", explanation: "Stem aqu- plus -ae."}
+        - {id: lat-m1-g03, type: mcq, objective_id: lat-m1-o1, difficulty: medium, prompt: "In 'Īnsulās puella videt', which word is the subject?", options: ["Īnsulās", "puella", "videt"], answer: "puella", explanation: "Puella is nominative singular, matching the singular verb videt."}
+        - {id: lat-m1-g04, type: mcq, objective_id: lat-m1-o1, difficulty: medium, prompt: "Which form is the direct object of one girl?", options: ["puella", "puellam", "puellae", "puellās"], answer: "puellam", explanation: "Accusative singular."}
+        - {id: lat-m1-g05, type: shortAnswer, objective_id: lat-m1-o1, difficulty: medium, prompt: "Accusative singular of fēmina?", answer: "fēminam", explanation: "Stem fēmin- plus -am."}
+        - {id: lat-m1-g06, type: multiSelect, objective_id: lat-m1-o1, difficulty: hard, prompt: "Select every accusative form.", options: ["terram", "terrae", "terrās", "terra"], answer: ["terram", "terrās"], explanation: "-am and -ās are the accusative endings."}
+        - {id: lat-m1-g07, type: shortAnswer, objective_id: lat-m1-o2, difficulty: easy, prompt: "How do you say 'we are'?", answer: "sumus", explanation: "First person plural of sum."}
+        - {id: lat-m1-g08, type: shortAnswer, objective_id: lat-m1-o2, difficulty: easy, prompt: "How do you say 'you all are'?", answer: "estis", explanation: "Second person plural of sum."}
+        - {id: lat-m1-g09, type: mcq, objective_id: lat-m1-o2, difficulty: easy, prompt: "What does 'es' mean?", options: ["I am", "you are", "he is", "they are"], answer: "you are", explanation: "Es is the second person singular."}
+        - {id: lat-m1-g10, type: ordering, objective_id: lat-m1-o2, difficulty: medium, prompt: "Put the plural forms of sum in order: we, you all, they.", options: ["sunt", "sumus", "estis"], answer: ["sumus", "estis", "sunt"], explanation: "Sumus, estis, sunt."}
+        - {id: lat-m1-g11, type: mcq, objective_id: lat-m1-o2, difficulty: medium, prompt: "Which verb completes 'Puellae ___ laetae'?", options: ["est", "sunt", "sum", "es"], answer: "sunt", explanation: "Puellae is plural, so sunt."}
+        - {id: lat-m1-g12, type: shortAnswer, objective_id: lat-m1-o3, difficulty: medium, prompt: "Translate into English: Īnsula est magna.", answer: "The island is big", explanation: "Īnsula is the subject; magna describes it."}
+        - {id: lat-m1-g13, type: mcq, objective_id: lat-m1-o3, difficulty: medium, prompt: "What does 'Puellae viam vident' mean?", options: ["The girl sees the road.", "The girls see the road.", "The girls see the roads.", "The road sees the girls."], answer: "The girls see the road.", explanation: "Puellae and vident are plural; viam is a singular object."}
+        - {id: lat-m1-g14, type: workedProblem, objective_id: lat-m1-o3, difficulty: hard, prompt: "Put into Latin: The woman carries water.", answer: "Fēmina aquam portat.", explanation: "Subject fēmina, object aquam, verb portat. Aquam fēmina portat is right too: the endings, not the order, show who does what."}
+        - {id: lat-m1-g15, type: mcq, objective_id: lat-m1-o3, difficulty: medium, prompt: "Which sentence means 'the roads are long'?", options: ["Via est longa.", "Viae sunt longae.", "Viās sunt longae.", "Viae est longa."], answer: "Viae sunt longae.", explanation: "Plural subject viae, plural verb sunt, plural adjective longae."}
+        - {id: lat-m1-g16, type: workedProblem, objective_id: lat-m1-o3, difficulty: hard, prompt: "Translate Caesar's first sentence, Gallia est omnis dīvīsa in partēs trēs, and name its subject.", answer: "All Gaul is divided into three parts. The subject is Gallia.", explanation: "Gallia is nominative singular; est omnis dīvīsa is 'is all divided'; in partēs trēs is 'into three parts'."}

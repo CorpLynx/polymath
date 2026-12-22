@@ -302,8 +302,77 @@
     if (room > 0 && f > 0) el.scrollTop = Math.round(room * Math.min(1, f));
   }
 
+  // ---- highlights ---------------------------------------------------------------------------------------
+  // Anchors are character offsets into the lesson's text plus the quoted text, so a highlight can be found
+  // again even if the lesson's text shifts slightly.
+  const lessonRoot = () => document.getElementById("lesson");
+
+  function offsetOf(node, offset) {
+    const r = document.createRange();
+    r.setStart(lessonRoot(), 0);
+    r.setEnd(node, offset);
+    return r.toString().length;
+  }
+
+  function currentSelection() {
+    const s = window.getSelection();
+    if (!s || !s.rangeCount || s.isCollapsed) return null;
+    const r = s.getRangeAt(0);
+    if (!lessonRoot().contains(r.commonAncestorContainer)) return null;
+    const quote = r.toString();
+    if (!quote.trim()) return null;
+    return { start: offsetOf(r.startContainer, r.startOffset), end: offsetOf(r.endContainer, r.endOffset), quote };
+  }
+
+  function textNodes() {
+    const out = [];
+    const walker = document.createTreeWalker(lessonRoot(), NodeFilter.SHOW_TEXT);
+    let pos = 0, n;
+    while ((n = walker.nextNode())) { out.push({ node: n, start: pos, end: pos + n.data.length }); pos += n.data.length; }
+    return { nodes: out, text: out.map((t) => t.node.data).join("") };
+  }
+
+  function applyHighlights(list) {
+    lessonRoot().querySelectorAll("mark.hl").forEach((m) => m.replaceWith(...m.childNodes));
+    lessonRoot().normalize();
+    for (const h of list || []) {
+      let { nodes, text } = textNodes();
+      let start = h.start, end = h.end;
+      if (text.slice(start, end) !== h.quote) {
+        const found = text.indexOf(h.quote);
+        if (found < 0) continue;  // the text changed too much; the highlight stays in Notes
+        start = found; end = found + h.quote.length;
+      }
+      for (const t of nodes) {
+        if (t.end <= start || t.start >= end) continue;
+        if (t.node.parentElement && t.node.parentElement.closest(".katex, button, input")) continue;
+        let node = t.node;
+        const a = Math.max(0, start - t.start), b = Math.min(node.data.length, end - t.start);
+        if (b < node.data.length) node.splitText(b);
+        if (a > 0) node = node.splitText(a);
+        const mark = document.createElement("mark");
+        mark.className = "hl " + (["yellow", "green", "blue", "pink"].includes(h.color) ? h.color : "yellow") + (h.note ? " noted" : "");
+        mark.dataset.id = h.id;
+        node.replaceWith(mark);
+        mark.appendChild(node);
+      }
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const mark = event.target.closest("mark.hl");
+    if (mark && !window.getSelection().toString()) post({ type: "highlight", id: mark.dataset.id });
+  });
+
   // ---- entry point --------------------------------------------------------------------------------------
   window.Polymath = {
+    selection: currentSelection,
+    applyHighlights,
+    scrollToHighlight(id) {
+      const m = document.querySelector(`mark.hl[data-id="${CSS.escape(id)}"]`);
+      if (m) m.scrollIntoView({ block: "center" });
+      return !!m;
+    },
     render(payload) {
       labels = payload.labels || {};
       sources = payload.sources || {};
@@ -320,6 +389,7 @@
         post({ type: "error", message: String(e && e.message || e) });
         return 0;
       }
+      if (payload.highlights && payload.highlights.length) applyHighlights(payload.highlights);  // fresh innerHTML has none
       return new Promise((resolve) => {
         const finish = () => requestAnimationFrame(() => {
           restore(Number(payload.position) || 0);

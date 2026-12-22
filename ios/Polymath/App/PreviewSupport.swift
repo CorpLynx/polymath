@@ -37,5 +37,6 @@ extension View {
             .environment(settings)
             .environment(ServerStatus(credentials: { nil }, makeClient: env.makeAPIClient))
             .environment(Router())
+            .environment(ActivityTracker())
     }
 }
