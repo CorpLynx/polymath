@@ -22,6 +22,7 @@
 		5282DDFE8C29F8412F80C7C0 /* KeychainTokenStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7680A98A26AF204EA99362D /* KeychainTokenStoreTests.swift */; };
 		53362C5C14D9035FDEBA50A2 /* TokenField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3913DE756705CABDD82CB93B /* TokenField.swift */; };
 		5701E6FA5627AF2AF045EABF /* TestSeeds.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18052B17F3CDF4269D6037B /* TestSeeds.swift */; };
+		5D3BE783D0D6AC9FA3F7A95D /* SampleLatin.json in Resources */ = {isa = PBXBuildFile; fileRef = 7071DF3C8F34FFAC9AC98037 /* SampleLatin.json */; };
 		621FF3FF7A5059FCA4127519 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592A152F9B5C61DAC0019ABB /* StudyView.swift */; };
 		6C9EFE6FAEA5260591B8FDA1 /* PreviewSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6078DC971ABC27B4D9FF116E /* PreviewSupport.swift */; };
 		713F4D5C5781306D0A4790F9 /* SampleCourse.json in Resources */ = {isa = PBXBuildFile; fileRef = 9579BA753A61DF73F67D3CC5 /* SampleCourse.json */; };
@@ -93,6 +94,7 @@
 		6D234F7F60DCD80E9C0B98A8 /* FlashcardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardView.swift; sourceTree = "<group>"; };
 		6E3FDFCF5E696AB6C0E2C1B8 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 		6F09DA847B1A9CEC70827E48 /* CourseCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseCard.swift; sourceTree = "<group>"; };
+		7071DF3C8F34FFAC9AC98037 /* SampleLatin.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = SampleLatin.json; sourceTree = "<group>"; };
 		729F0A0FCB7F70EAFA74163C /* LessonRenderer */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LessonRenderer; path = Polymath/Resources/LessonRenderer; sourceTree = SOURCE_ROOT; };
 		901FB4CE7F123C79E0EEE078 /* PolymathCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PolymathCore; path = PolymathCore; sourceTree = SOURCE_ROOT; };
 		930F1C125F3886B45EEFB839 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
@@ -325,6 +327,7 @@
 				729F0A0FCB7F70EAFA74163C /* LessonRenderer */,
 				0AE4AD7FCB0521C001F0A3B1 /* Localizable.xcstrings */,
 				9579BA753A61DF73F67D3CC5 /* SampleCourse.json */,
+				7071DF3C8F34FFAC9AC98037 /* SampleLatin.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -449,6 +452,7 @@
 				EECE7EFBF97987A57CA60386 /* LessonRenderer in Resources */,
 				4BFB578AE08199EA7E8AB838 /* Localizable.xcstrings in Resources */,
 				713F4D5C5781306D0A4790F9 /* SampleCourse.json in Resources */,
+				5D3BE783D0D6AC9FA3F7A95D /* SampleLatin.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
