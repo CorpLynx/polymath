@@ -6,7 +6,7 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 
 | Decision | Choice | Status |
 | --- | --- | --- |
-| App name and bundle ID | Polymath, `com.corplynx.polymath` (CloudKit `iCloud.com.corplynx.polymath`, App Group `group.com.corplynx.polymath`) | Default; confirm before the first Xcode build, because the CloudKit container can't be renamed |
+| App name and bundle ID | Polymath, `com.corplynx.polymath` (CloudKit `iCloud.com.corplynx.polymath`, App Group `group.com.corplynx.polymath`) | Decided (confirmed by the owner) |
 | Where the backend runs | `dev-vm` on Proxmox (192.168.254.39) under Podman for development; the compose file is plain Compose, so a VPS, Fly.io or Railway still works | Decided for development |
 | Monthly AI spending limit | Unset until M3 | Open, needed by M3 |
 | Placement quiz | Offered, optional (spec default) | Default |
@@ -38,7 +38,7 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 ## iOS (M0)
 
 - **XcodeGen.** `ios/project.yml` generates `Polymath.xcodeproj`, and both are committed, so the project opens without XcodeGen installed. CI regenerates it and fails on any difference. A YAML spec diffs and merges cleanly, where a hand-edited `project.pbxproj` doesn't. XcodeGen is a build-time tool (MIT), not a package in the app.
-- **Bundle ID `com.corplynx.polymath`** (spec default with your GitHub name). Not confirmed yet; change it in `project.yml` before the iCloud container is created in M1.
+- **Bundle ID `com.corplynx.polymath`** is final. The iCloud container (`iCloud.com.corplynx.polymath`) and App Group (`group.com.corplynx.polymath`) are named after it.
 - **No entitlements yet.** iCloud, App Groups, Push and Background Modes need an Apple Developer team, and nothing in M0 uses them. They're added in M1 (iCloud, App Groups) and M7 (Push), with `DEVELOPMENT_TEAM` set in `project.yml`.
 - **Widget extension deferred to M7**, where widgets and the Live Activity are built. App, unit test and UI test targets exist now.
 - **iPhone only** (`TARGETED_DEVICE_FAMILY = 1`), so iPad runs the iPhone layout as the spec says.
