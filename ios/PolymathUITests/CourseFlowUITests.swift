@@ -3,6 +3,8 @@ import XCTest
 /// M1 flows against the bundled sample course, with the mock API.
 @MainActor
 final class CourseFlowUITests: XCTestCase {
+    /// The first WKWebView launch is slow on CI simulators.
+    private let webTimeout: TimeInterval = 30
     override func setUp() async throws {
         continueAfterFailure = false
     }
@@ -100,8 +102,8 @@ final class CourseFlowUITests: XCTestCase {
         app.buttons["course.continue"].tap()
 
         let web = app.webViews.firstMatch
-        XCTAssertTrue(web.waitForExistence(timeout: 10))
-        XCTAssertTrue(web.staticTexts["Matter is anything with mass"].waitForExistence(timeout: 10), "lesson text rendered")
+        XCTAssertTrue(web.waitForExistence(timeout: webTimeout))
+        XCTAssertTrue(web.staticTexts["Matter is anything with mass"].waitForExistence(timeout: webTimeout), "lesson text rendered")
         snapshot(app, "lesson-top")
         for _ in 0..<4 { web.swipeUp(velocity: .fast) }
         sleep(3)  // positions save at most every 2 seconds
@@ -116,15 +118,18 @@ final class CourseFlowUITests: XCTestCase {
         let resume = app.buttons["course.resume"]
         XCTAssertTrue(resume.waitForExistence(timeout: 10))
         resume.tap()
-        let heading = app.webViews.firstMatch.staticTexts["Matter is anything with mass"]
-        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 10))
+        let web2 = app.webViews.firstMatch
+        XCTAssertTrue(web2.waitForExistence(timeout: webTimeout))
+        // Wait until the lesson has rendered (the page stays hidden until then).
+        let rendered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count > 3"), object: web2.staticTexts)
+        XCTAssertEqual(XCTWaiter().wait(for: [rendered], timeout: webTimeout), .completed)
         XCTAssertEqual(app.progressIndicators["Lesson progress"].value as? String, saved)
-        // Restored partway down: the first section's heading has scrolled off the top.
-        let deadline = Date.now.addingTimeInterval(5)
-        while heading.exists && heading.frame.maxY > app.webViews.firstMatch.frame.minY && Date.now < deadline {
-            usleep(200_000)
-        }
-        XCTAssertLessThan(heading.frame.maxY, app.webViews.firstMatch.frame.minY + 1, "position restored")
+        // Restored partway down: the first section's heading is above the visible area (or out of the tree).
+        let heading = web2.staticTexts["Matter is anything with mass"]
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            !heading.exists || heading.frame.maxY < web2.frame.minY + 1
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [restored], timeout: 10), .completed, "position restored")
         snapshot(app, "lesson-resumed")
     }
 
@@ -136,7 +141,7 @@ final class CourseFlowUITests: XCTestCase {
         app.buttons["lesson.markComplete"].tap()
         XCTAssertTrue(app.buttons["lesson.completed"].waitForExistence(timeout: 5))
         app.buttons["lesson.next"].tap()
-        XCTAssertTrue(app.webViews.firstMatch.staticTexts["Inside the atom"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.webViews.firstMatch.staticTexts["Inside the atom"].waitForExistence(timeout: webTimeout))
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["course.continue"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["course.continue"].label.contains("Atomic structure and isotopes"))
@@ -147,7 +152,7 @@ final class CourseFlowUITests: XCTestCase {
         openSampleCourse(app)
         app.buttons["course.continue"].tap()
         let web = app.webViews.firstMatch
-        XCTAssertTrue(web.staticTexts["Matter is anything with mass"].waitForExistence(timeout: 10))
+        XCTAssertTrue(web.staticTexts["Matter is anything with mass"].waitForExistence(timeout: webTimeout))
         let option = web.buttons["A homogeneous mixture"].firstMatch
         var swipes = 0
         while !(option.exists && option.isHittable && option.frame.maxY < app.progressIndicators["Lesson progress"].frame.minY - 20),
@@ -167,7 +172,7 @@ final class CourseFlowUITests: XCTestCase {
         app.buttons["lesson.row.Why the periodic table is shaped that way"].tap()
         let web = app.webViews.firstMatch
         let video = web.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Play video'")).firstMatch
-        XCTAssertTrue(video.waitForExistence(timeout: 10))
+        XCTAssertTrue(video.waitForExistence(timeout: webTimeout))
         video.tap()
         XCTAssertTrue(app.navigationBars["Video"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Plays 0:00–11:21"].exists)
@@ -186,7 +191,7 @@ final class CourseFlowUITests: XCTestCase {
         let app = launch(["--in-memory-store", "--skip-onboarding"], appearance: "dark")
         openSampleCourse(app)
         app.buttons["lesson.row.Atomic structure and isotopes"].tap()
-        XCTAssertTrue(app.webViews.firstMatch.staticTexts["Average atomic mass"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.webViews.firstMatch.staticTexts["Average atomic mass"].waitForExistence(timeout: webTimeout))
         snapshot(app, "lesson-math-dark-top")
         for _ in 0..<3 { app.webViews.firstMatch.swipeUp(velocity: .slow) }
         snapshot(app, "lesson-math-dark")
