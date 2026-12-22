@@ -1,0 +1,816 @@
+{
+  "$defs": {
+    "BuildReport": {
+      "properties": {
+        "rejectedSources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RejectedSource"
+          },
+          "title": "Rejectedsources",
+          "type": "array"
+        },
+        "stages": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/StageRecord"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "tokens": {
+          "$ref": "#/$defs/TokenUsage",
+          "default": {
+            "in": 0,
+            "out": 0
+          }
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "title": "BuildReport",
+      "type": "object"
+    },
+    "Card": {
+      "properties": {
+        "back": {
+          "title": "Back",
+          "type": "string"
+        },
+        "front": {
+          "title": "Front",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "imageUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Imageurl"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "basic",
+            "cloze",
+            "typed",
+            "image"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "front",
+        "back"
+      ],
+      "title": "Card",
+      "type": "object"
+    },
+    "CourseInfo": {
+      "properties": {
+        "accentHue": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Accenthue",
+          "type": "number"
+        },
+        "dailyMinutes": {
+          "minimum": 1,
+          "title": "Dailyminutes",
+          "type": "integer"
+        },
+        "estimatedHours": {
+          "exclusiveMinimum": 0,
+          "title": "Estimatedhours",
+          "type": "number"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "title": "Language",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "symbolName": {
+          "title": "Symbolname",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "subject",
+        "goal",
+        "level",
+        "dailyMinutes",
+        "estimatedHours",
+        "symbolName",
+        "accentHue"
+      ],
+      "title": "CourseInfo",
+      "type": "object"
+    },
+    "Lesson": {
+      "properties": {
+        "bodyMarkdown": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bodymarkdown"
+        },
+        "cards": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Card"
+          },
+          "title": "Cards",
+          "type": "array"
+        },
+        "estMinutes": {
+          "minimum": 1,
+          "title": "Estminutes",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "isAIWritten": {
+          "default": true,
+          "title": "Isaiwritten",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "read",
+            "watch",
+            "practice",
+            "project",
+            "critique"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "objectiveIds": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Objectiveids",
+          "type": "array"
+        },
+        "quiz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quiz"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RubricCriterion"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric"
+        },
+        "sourceRefs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sourcerefs",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "estMinutes"
+      ],
+      "title": "Lesson",
+      "type": "object"
+    },
+    "Module": {
+      "properties": {
+        "contentStatus": {
+          "enum": [
+            "ready",
+            "pending"
+          ],
+          "title": "Contentstatus",
+          "type": "string"
+        },
+        "gateQuiz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quiz"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "lessons": {
+          "items": {
+            "$ref": "#/$defs/Lesson"
+          },
+          "title": "Lessons",
+          "type": "array"
+        },
+        "objectives": {
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "title": "Objectives",
+          "type": "array"
+        },
+        "order": {
+          "minimum": 1,
+          "title": "Order",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "order",
+        "title",
+        "summary",
+        "objectives",
+        "lessons",
+        "contentStatus"
+      ],
+      "title": "Module",
+      "type": "object"
+    },
+    "Objective": {
+      "properties": {
+        "bloomLevel": {
+          "enum": [
+            "remember",
+            "understand",
+            "apply",
+            "analyze",
+            "evaluate",
+            "create"
+          ],
+          "title": "Bloomlevel",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "bloomLevel"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "PlacementResult": {
+      "properties": {
+        "knownObjectiveIds": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Knownobjectiveids",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "title": "PlacementResult",
+      "type": "object"
+    },
+    "Quiz": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "placement",
+            "lesson",
+            "gate"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "passThreshold": {
+          "default": 0.8,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Passthreshold",
+          "type": "number"
+        },
+        "questionCount": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Questioncount"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/QuizQuestion"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "questions"
+      ],
+      "title": "Quiz",
+      "type": "object"
+    },
+    "QuizQuestion": {
+      "properties": {
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Answer"
+        },
+        "difficulty": {
+          "default": "medium",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "objectiveId": {
+          "title": "Objectiveid",
+          "type": "string"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Options"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "mcq",
+            "multiSelect",
+            "shortAnswer",
+            "ordering",
+            "workedProblem"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "answer",
+        "explanation",
+        "objectiveId"
+      ],
+      "title": "QuizQuestion",
+      "type": "object"
+    },
+    "RejectedSource": {
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "title",
+        "reason"
+      ],
+      "title": "RejectedSource",
+      "type": "object"
+    },
+    "RubricCriterion": {
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "objectiveId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objectiveid"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "title": "RubricCriterion",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "access": {
+          "enum": [
+            "freeFullText",
+            "borrow",
+            "buy",
+            "userOwned"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "aiSummary": {
+          "default": "",
+          "title": "Aisummary",
+          "type": "string"
+        },
+        "authors": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Authors",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "isCore": {
+          "default": false,
+          "title": "Iscore",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "textbook",
+            "book",
+            "article",
+            "video",
+            "paper",
+            "course",
+            "userFile",
+            "simulation"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "provider": {
+          "enum": [
+            "openstax",
+            "libretexts",
+            "openlibrary",
+            "gutenberg",
+            "arxiv",
+            "youtube",
+            "web",
+            "user",
+            "phet",
+            "mitocw",
+            "perseus",
+            "wikipedia",
+            "googlebooks"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "sectionUrls": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Sectionurls",
+          "type": "object"
+        },
+        "sections": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "provider",
+        "access"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "locator": {
+          "default": "",
+          "title": "Locator",
+          "type": "string"
+        },
+        "sourceId": {
+          "title": "Sourceid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceId"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "StageRecord": {
+      "description": "Which prompt version and model produced a stage's output, for debugging and quality tracking.",
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "promptVersion": {
+          "title": "Promptversion",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "promptVersion",
+        "provider",
+        "model"
+      ],
+      "title": "StageRecord",
+      "type": "object"
+    },
+    "TokenUsage": {
+      "properties": {
+        "in": {
+          "default": 0,
+          "title": "In",
+          "type": "integer"
+        },
+        "out": {
+          "default": 0,
+          "title": "Out",
+          "type": "integer"
+        }
+      },
+      "title": "TokenUsage",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/CorpLynx/polymath/shared/course.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "buildReport": {
+      "$ref": "#/$defs/BuildReport",
+      "default": {
+        "rejectedSources": [],
+        "stages": [],
+        "tokens": {
+          "in": 0,
+          "out": 0
+        },
+        "warnings": []
+      }
+    },
+    "course": {
+      "$ref": "#/$defs/CourseInfo"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/Module"
+      },
+      "title": "Modules",
+      "type": "array"
+    },
+    "placement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlacementResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "course",
+    "modules",
+    "sources"
+  ],
+  "title": "CoursePackage",
+  "type": "object"
+}

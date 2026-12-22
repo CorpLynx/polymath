@@ -1,7 +1,84 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Access token" : {
 
+    },
+    "AI: %@" : {
+
+    },
+    "Build" : {
+
+    },
+    "Build a course" : {
+
+    },
+    "Build a course to get a daily session here." : {
+
+    },
+    "Building courses isn't available in this version yet." : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cards from your lessons show up here for review." : {
+
+    },
+    "Connected" : {
+
+    },
+    "Connected. The server has no AI provider configured yet." : {
+
+    },
+    "Couldn't save" : {
+
+    },
+    "Course builder" : {
+
+    },
+    "Courses" : {
+
+    },
+    "Courses you build appear here with their progress." : {
+
+    },
+    "Create a token on the server with `python -m app.admin create-token`. It's stored in the Keychain." : {
+
+    },
+    "No cards yet" : {
+
+    },
+    "No courses yet" : {
+
+    },
+    "Nothing to study yet" : {
+
+    },
+    "OK" : {
+
+    },
+    "Save" : {
+
+    },
+    "Server" : {
+
+    },
+    "Server address" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Study" : {
+
+    },
+    "Test connection" : {
+
+    },
+    "Today" : {
+
+    }
   },
   "version" : "1.0"
 }

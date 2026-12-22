@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     redis_url: str = "redis://redis:6379/0"
 
     default_provider: str = "anthropic"
+    # Mock mode: serve the FakeProvider (no keys, no cost) and make it the default. For UI work and demos.
+    mock_mode: bool = False
     anthropic_api_key: SecretStr | None = None
     gemini_api_key: SecretStr | None = None
     openai_api_key: SecretStr | None = None

@@ -19,7 +19,11 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy app tests
+      - run: uv run mypy app tests tools
+      - name: shared/course.schema.json matches the Pydantic models
+        run: uv run python -m app.contract check
+      - name: SampleCourse.json matches its source and passes every check
+        run: uv run python -m tools.build_sample_course --check
       - run: uv run pytest
 
   ios:

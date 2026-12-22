@@ -1,7 +1,66 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Enter the server address and token." : {
 
+    },
+    "Enter the server address." : {
+
+    },
+    "Paste the access token from create-token." : {
+
+    },
+    "Remove anything after ? or # from the address." : {
+
+    },
+    "That doesn't look like a web address." : {
+
+    },
+    "The address must start with https://." : {
+
+    },
+    "The server answered with an unexpected status (%lld). Is this a Polymath server?" : {
+
+    },
+    "The server couldn't be reached." : {
+
+    },
+    "The server didn't answer in time." : {
+
+    },
+    "The server name couldn't be found." : {
+
+    },
+    "The server refused the connection." : {
+
+    },
+    "The server rejected this token. It may be mistyped or revoked." : {
+
+    },
+    "The server's answer wasn't understood. Is this a Polymath server?" : {
+
+    },
+    "The server's HTTPS certificate isn't trusted." : {
+
+    },
+    "The token couldn't be saved to the Keychain." : {
+
+    },
+    "This address needs HTTPS." : {
+
+    },
+    "This iPhone is offline." : {
+
+    },
+    "This server needs a newer version of Polymath. Update from TestFlight." : {
+
+    },
+    "Too many attempts. Wait a moment and try again." : {
+
+    },
+    "Use https:// for servers outside your local network." : {
+
+    }
   },
   "version" : "1.0"
 }

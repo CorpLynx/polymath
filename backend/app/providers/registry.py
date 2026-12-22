@@ -10,6 +10,7 @@ import yaml
 from app.config import Settings
 from app.providers.anthropic import AnthropicProvider
 from app.providers.base import LLMProvider
+from app.providers.fake import FakeProvider
 from app.schemas.providers import MODEL_ROLES, ModelRole, ProviderInfo
 
 
@@ -20,6 +21,8 @@ class ProviderRegistry:
 
     @classmethod
     def from_settings(cls, settings: Settings) -> ProviderRegistry:
+        if settings.mock_mode:
+            return cls({"fake": FakeProvider()}, "fake")
         config = _load_config(settings.providers_config)
         providers: dict[str, LLMProvider] = {}
         if settings.anthropic_api_key is not None and "anthropic" in config:

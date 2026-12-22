@@ -28,6 +28,21 @@ services:
       retries: 5
       start_period: 20s
 
+  # Mock mode: `docker compose --profile mock up` also starts this API on port 8001 with the FakeProvider,
+  # so UI work needs no API key and costs nothing. Same database and queue as the real API.
+  api-mock:
+    <<: *app
+    profiles: [mock]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://polymath:${POSTGRES_PASSWORD:-polymath}@postgres:5432/polymath
+      REDIS_URL: redis://redis:6379/0
+      MOCK_MODE: "true"
+    ports:
+      - "${MOCK_API_PORT:-8001}:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
   worker:
     <<: *app
     command: ["arq", "app.worker.WorkerSettings"]

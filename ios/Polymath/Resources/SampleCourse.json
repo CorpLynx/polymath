@@ -1,0 +1,2232 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "title": "Intro Chemistry",
+    "subject": "Chemistry",
+    "goal": "Understand the basics of chemistry well enough to follow a first-year college course.",
+    "level": "beginner",
+    "dailyMinutes": 20,
+    "estimatedHours": 4.0,
+    "symbolName": "flask",
+    "accentHue": 0.55,
+    "language": "en"
+  },
+  "modules": [
+    {
+      "id": "chem-m1",
+      "order": 1,
+      "title": "Atoms and the periodic table",
+      "summary": "What matter is made of, what's inside an atom, and why the periodic table is laid out the way it is.",
+      "objectives": [
+        {
+          "id": "chem-m1-o1",
+          "text": "Classify a sample of matter as an element, a compound, a homogeneous mixture or a heterogeneous mixture.",
+          "bloomLevel": "understand"
+        },
+        {
+          "id": "chem-m1-o2",
+          "text": "Describe the charge, relative mass and location of protons, neutrons and electrons.",
+          "bloomLevel": "remember"
+        },
+        {
+          "id": "chem-m1-o3",
+          "text": "Calculate the numbers of protons, neutrons and electrons in an atom or ion from its symbol, mass number and charge.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m1-o4",
+          "text": "Calculate an element's average atomic mass from the masses and abundances of its isotopes.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m1-o5",
+          "text": "Use an element's position in the periodic table to find its valence electrons and predict which elements behave alike.",
+          "bloomLevel": "understand"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "chem-m1-l1",
+          "kind": "read",
+          "title": "What matter is made of",
+          "estMinutes": 15,
+          "objectiveIds": [
+            "chem-m1-o1"
+          ],
+          "bodyMarkdown": "Objective: sort any sample of matter into elements, compounds and mixtures, and say what all of them are built from.\n\n## Matter is anything with mass\n\nChemistry is the study of matter and how it changes. Matter is anything that has mass and takes up space: the air you breathe, the water in a glass, the steel in a spoon and the cells in your hand. Light and heat are not matter. They are forms of energy, although they matter a great deal to chemists because energy moves whenever matter changes [[cite:openstax-chem2e @ §1.2]].\n\nMatter usually shows up in one of three familiar phases. A **solid** keeps its own shape and volume. A **liquid** keeps its volume but takes the shape of its container. A **gas** spreads out to fill whatever container it is in. The same substance can move between phases: ice melts into liquid water, and water boils into steam. Changing phase does not change *what* the substance is, only how its particles are arranged and how freely they move.\n\n## Pure substances and mixtures\n\nThe most useful first question about any sample is whether it is a **pure substance** or a **mixture**.\n\nA pure substance has a fixed composition. Every sample of it, from anywhere, is made of the same particles in the same proportions. Table salt, distilled water and pure gold are pure substances.\n\nA mixture contains two or more substances that keep their own identities and can be present in varying amounts. Salt water is a mixture: you can dissolve a little salt or a lot, and you can get the salt back by letting the water evaporate. Mixtures come in two kinds:\n\n- A **homogeneous mixture** looks the same throughout, even under a microscope. Salt water, air and brass are homogeneous. Chemists also call these *solutions*.\n- A **heterogeneous mixture** has visibly different parts. Granite, a salad and sand stirred into water are heterogeneous.\n\nBecause the parts of a mixture keep their identities, you can usually separate them with physical methods such as filtering, evaporating or using a magnet.\n\n```check\ntype: mcq\nprompt: Air is about 78% nitrogen and 21% oxygen, evenly spread out. What kind of matter is it?\noptions: [\"An element\", \"A compound\", \"A homogeneous mixture\", \"A heterogeneous mixture\"]\nanswer: \"A homogeneous mixture\"\nexplanation: Air's gases keep their own identities and their amounts can vary, so it's a mixture. It looks the same throughout, so it's homogeneous.\nobjective: chem-m1-o1\n```\n\n## Elements and compounds\n\nPure substances also come in two kinds.\n\nAn **element** cannot be broken down into simpler substances by any chemical change. Oxygen, carbon, iron and gold are elements. There are 118 known elements, and each has a one- or two-letter symbol: O for oxygen, C for carbon, Fe for iron (from the Latin *ferrum*) and Au for gold (from *aurum*).\n\nA **compound** is made of two or more elements chemically combined in a fixed ratio. Water is a compound of hydrogen and oxygen, always in the ratio of two hydrogen atoms to one oxygen atom, which is why its formula is $\\ce{H2O}$. A compound's properties can be completely different from its elements' properties. Sodium is a soft metal that reacts violently with water, and chlorine is a poisonous green gas, yet together they form sodium chloride, $\\ce{NaCl}$, the salt you put on food.\n\nUnlike a mixture, a compound can only be separated into its elements by a chemical change. Passing an electric current through water, for example, splits it into hydrogen gas and oxygen gas.\n\nA quick way to sort a sample:\n\n1. Can it be separated by physical means (filtering, evaporating, sorting)? If yes, it's a **mixture**. Then ask whether it looks uniform (homogeneous) or not (heterogeneous).\n2. If not, it's a **pure substance**. Can a chemical change break it into simpler substances? If yes, it's a **compound**. If no, it's an **element**.\n\n```check\ntype: mcq\nprompt: Passing electricity through a pure, colorless liquid produces two different gases. What was the liquid?\noptions: [\"An element\", \"A compound\", \"A mixture\"]\nanswer: \"A compound\"\nexplanation: It was pure, and a chemical change broke it into simpler substances, so it was a compound. (Water does exactly this.)\nobjective: chem-m1-o1\n```\n\n## Everything is made of atoms\n\nAll matter, from a gas to a granite cliff, is built from **atoms**, extremely small particles that are the smallest units of an element that still behave like that element. Around 1808, John Dalton proposed that each element is made of its own kind of atom, that atoms combine in simple whole-number ratios to form compounds, and that atoms are rearranged, not created or destroyed, in chemical reactions [[cite:openstax-chem2e @ §2.1]]. Those ideas still hold today, with one big refinement: atoms are not the smallest particles. Each atom has a tiny, dense nucleus surrounded by electrons, which is the subject of the next lesson.\n\nAtoms can join into **molecules**, groups of atoms held together by chemical bonds. A molecule can contain atoms of a single element, such as the oxygen you breathe, $\\ce{O2}$, or of several elements, such as water. So \"molecule\" and \"compound\" are different ideas: $\\ce{O2}$ is a molecule but not a compound, because it contains only one element.\n\n```callout\nkind: safety\ntext: This course never asks you to mix chemicals at home. Even common products can be dangerous together. Bleach mixed with ammonia or with acidic cleaners releases toxic gases. When a lesson needs an experiment, it uses a simulation or a video instead.\n```\n\n## Key ideas\n\n- Matter has mass and takes up space. Energy is not matter.\n- A pure substance has a fixed composition. A mixture's parts keep their identities and can vary in amount.\n- Elements can't be broken down chemically. Compounds are elements combined in fixed ratios and need a chemical change to separate.\n- All matter is made of atoms, and atoms can bond into molecules.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§1.2"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§2.1"
+            }
+          ],
+          "quiz": {
+            "id": "chem-m1-l1-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m1-l1-q1",
+                "type": "mcq",
+                "prompt": "Which of these is a pure substance?",
+                "options": [
+                  "Salt water",
+                  "Air",
+                  "Distilled water",
+                  "Granite"
+                ],
+                "answer": "Distilled water",
+                "explanation": "Distilled water is only water, with a fixed composition. The others are mixtures.",
+                "objectiveId": "chem-m1-o1",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m1-l1-q2",
+                "type": "mcq",
+                "prompt": "Granite has visible grains of different minerals. What kind of matter is it?",
+                "options": [
+                  "An element",
+                  "A compound",
+                  "A homogeneous mixture",
+                  "A heterogeneous mixture"
+                ],
+                "answer": "A heterogeneous mixture",
+                "explanation": "You can see its different parts, so it's a heterogeneous mixture.",
+                "objectiveId": "chem-m1-o1",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m1-l1-q3",
+                "type": "mcq",
+                "prompt": "Which of these can separate a compound into its elements?",
+                "options": [
+                  "Filtering",
+                  "Evaporating",
+                  "A chemical change such as electrolysis",
+                  "Using a magnet"
+                ],
+                "answer": "A chemical change such as electrolysis",
+                "explanation": "The elements in a compound are chemically bonded, so only a chemical change separates them. The other methods only separate mixtures.",
+                "objectiveId": "chem-m1-o1",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m1-l1-q4",
+                "type": "mcq",
+                "prompt": "How is oxygen gas, O₂, best described?",
+                "options": [
+                  "A molecule of an element",
+                  "A compound",
+                  "A mixture",
+                  "An ion"
+                ],
+                "answer": "A molecule of an element",
+                "explanation": "O₂ is two oxygen atoms bonded together. It's a molecule, but not a compound, because it contains only one element.",
+                "objectiveId": "chem-m1-o1",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m1-l1-c1",
+              "type": "basic",
+              "front": "What is matter?",
+              "back": "Anything that has mass and takes up space.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c2",
+              "type": "cloze",
+              "front": "A {{c1::pure substance}} has the same fixed composition in every sample.",
+              "back": "Table salt, distilled water and gold are pure substances.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c3",
+              "type": "basic",
+              "front": "What's the difference between a homogeneous and a heterogeneous mixture?",
+              "back": "A homogeneous mixture looks the same throughout (salt water, air). A heterogeneous mixture has visibly different parts (granite, a salad).",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c4",
+              "type": "cloze",
+              "front": "An {{c1::element}} can't be broken down into simpler substances by any chemical change.",
+              "back": "118 elements are known.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c5",
+              "type": "basic",
+              "front": "What is a compound?",
+              "back": "Two or more elements chemically combined in a fixed ratio, such as H₂O.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c6",
+              "type": "basic",
+              "front": "How do you separate a mixture, and how do you separate a compound?",
+              "back": "Mixtures: physical methods such as filtering, evaporating or a magnet. Compounds: only a chemical change, such as electrolysis.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c7",
+              "type": "basic",
+              "front": "Is O₂ a molecule, a compound or both?",
+              "back": "A molecule but not a compound, because it contains only one element.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c8",
+              "type": "cloze",
+              "front": "In chemical reactions, atoms are {{c1::rearranged, not created or destroyed}}.",
+              "back": "Dalton's idea, and the reason equations must balance.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l1-c9",
+              "type": "basic",
+              "front": "How do solids, liquids and gases treat shape and volume?",
+              "back": "Solid: keeps its shape and volume. Liquid: keeps its volume, takes the container's shape. Gas: fills its container.",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        },
+        {
+          "id": "chem-m1-l2",
+          "kind": "read",
+          "title": "Atomic structure and isotopes",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "chem-m1-o2",
+            "chem-m1-o3",
+            "chem-m1-o4"
+          ],
+          "bodyMarkdown": "Objective: describe the three particles inside an atom and calculate an element's average atomic mass from its isotopes.\n\n## Inside the atom\n\nEvery atom has two regions. At the center is the **nucleus**, which holds nearly all of the atom's mass in a space about 100,000 times smaller across than the atom itself. Around the nucleus is a cloud of **electrons** that takes up almost all of the atom's volume [[cite:openstax-chem2e @ §2.3]].\n\nThree particles do the work:\n\n| Particle | Charge | Mass (amu) | Where it is |\n| --- | --- | --- | --- |\n| Proton | +1 | 1.0073 | Nucleus |\n| Neutron | 0 | 1.0087 | Nucleus |\n| Electron | −1 | 0.00055 | Around the nucleus |\n\nMasses this small are measured in **atomic mass units** (amu), where 1 amu is defined as one-twelfth of the mass of a carbon-12 atom. Protons and neutrons each weigh about 1 amu. An electron weighs about 1/1836 as much as a proton, so electrons barely count toward an atom's mass, even though they decide almost all of its chemistry.\n\nOpposite charges attract, and that attraction between the positive nucleus and the negative electrons holds the atom together. A neutral atom has the same number of electrons as protons, so the charges cancel.\n\n```check\ntype: mcq\nprompt: Which particle contributes almost nothing to an atom's mass?\noptions: [\"Proton\", \"Neutron\", \"Electron\"]\nanswer: \"Electron\"\nexplanation: An electron's mass is about 0.00055 amu, roughly 1/1836 of a proton's.\nobjective: chem-m1-o2\n```\n\n## Atomic number and mass number\n\nThe number of protons in the nucleus is the **atomic number**, written $Z$. It defines the element: every atom with 6 protons is carbon, and every atom with 8 is oxygen. Change the number of protons and you have a different element.\n\nThe **mass number**, written $A$, counts all the particles in the nucleus:\n\n$$\nA = Z + N\n$$\n\nwhere $N$ is the number of neutrons. Chemists write both numbers next to the element's symbol, mass number on top and atomic number below: $\\ce{^{12}_{6}C}$ is a carbon atom with 6 protons and $12 - 6 = 6$ neutrons. Because the symbol already tells you $Z$, the lower number is often left out, and the atom is simply called carbon-12.\n\n## Isotopes\n\nAtoms of the same element always have the same number of protons, but they can have different numbers of neutrons. These versions are called **isotopes**. Carbon has three natural isotopes:\n\n- carbon-12: 6 protons, 6 neutrons\n- carbon-13: 6 protons, 7 neutrons\n- carbon-14: 6 protons, 8 neutrons\n\nIsotopes of an element behave almost identically in chemical reactions, because chemistry depends on electrons, and isotopes have the same number of electrons. They differ in mass, and some, like carbon-14, are radioactive. You can build isotopes yourself, one neutron at a time, in the PhET *Isotopes and Atomic Mass* simulation [[cite:phet-isotopes]].\n\n```check\ntype: shortAnswer\nprompt: How many neutrons are in an atom of oxygen-18? (Oxygen's atomic number is 8.)\nanswer: \"10\"\nexplanation: N = A − Z = 18 − 8 = 10.\nobjective: chem-m1-o3\n```\n\n## Average atomic mass\n\nThe mass printed for each element on the periodic table is not the mass of any single atom. It is the **average atomic mass**: a weighted average of the masses of the element's natural isotopes, using how common each isotope is (its natural abundance) as the weight [[cite:openstax-chem2e @ §2.3]].\n\n$$\n\\text{average mass} = \\sum_i (\\text{fractional abundance}_i \\times \\text{mass}_i)\n$$\n\n**Worked example: chlorine.** Natural chlorine is 75.76% chlorine-35 (mass 34.969 amu) and 24.24% chlorine-37 (mass 36.966 amu).\n\n1. Turn each percentage into a fraction: 0.7576 and 0.2424.\n2. Multiply each fraction by its isotope's mass: $0.7576 \\times 34.969 = 26.49$ amu and $0.2424 \\times 36.966 = 8.961$ amu.\n3. Add the products: $26.49 + 8.961 = 35.45$ amu.\n\nThat matches the 35.45 on the periodic table. Notice the average sits closer to 35 than to 37, because chlorine-35 is three times as common. A quick sanity check for any of these problems: the answer must fall between the lightest and heaviest isotope masses, and closer to the more abundant one.\n\n```check\ntype: mcq\nprompt: Boron is 19.9% boron-10 (10.013 amu) and 80.1% boron-11 (11.009 amu). Which is its average atomic mass?\noptions: [\"10.01 amu\", \"10.51 amu\", \"10.81 amu\", \"11.01 amu\"]\nanswer: \"10.81 amu\"\nexplanation: 0.199 × 10.013 + 0.801 × 11.009 = 1.993 + 8.818 = 10.81 amu, closer to the more common boron-11.\nobjective: chem-m1-o4\n```\n\n## Key ideas\n\n- Protons (+1) and neutrons (0) sit in the nucleus and weigh about 1 amu each. Electrons (−1) surround it and weigh almost nothing.\n- Atomic number $Z$ counts protons and names the element. Mass number $A = Z + N$.\n- Isotopes have the same $Z$ but different numbers of neutrons.\n- Average atomic mass is the abundance-weighted average of an element's isotope masses.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§2.3"
+            },
+            {
+              "sourceId": "phet-isotopes",
+              "locator": ""
+            },
+            {
+              "sourceId": "yt-cc-nucleus",
+              "locator": "0:00–10:11"
+            }
+          ],
+          "quiz": {
+            "id": "chem-m1-l2-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m1-l2-q1",
+                "type": "mcq",
+                "prompt": "Where is almost all of an atom's mass?",
+                "options": [
+                  "In the electron cloud",
+                  "In the nucleus",
+                  "Spread evenly through the atom"
+                ],
+                "answer": "In the nucleus",
+                "explanation": "Protons and neutrons, which carry nearly all the mass, are packed into the nucleus.",
+                "objectiveId": "chem-m1-o2",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m1-l2-q2",
+                "type": "mcq",
+                "prompt": "What does an element's atomic number count?",
+                "options": [
+                  "Protons",
+                  "Neutrons",
+                  "Protons plus neutrons",
+                  "Electrons in the outer shell"
+                ],
+                "answer": "Protons",
+                "explanation": "The atomic number Z is the number of protons, and it identifies the element.",
+                "objectiveId": "chem-m1-o2",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m1-l2-q3",
+                "type": "mcq",
+                "prompt": "Carbon-12 and carbon-14 differ in their number of:",
+                "options": [
+                  "Protons",
+                  "Neutrons",
+                  "Electrons"
+                ],
+                "answer": "Neutrons",
+                "explanation": "They're isotopes: both have 6 protons, but carbon-14 has 8 neutrons and carbon-12 has 6.",
+                "objectiveId": "chem-m1-o3",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m1-l2-q4",
+                "type": "shortAnswer",
+                "prompt": "Gallium is 60.11% gallium-69 (68.926 amu) and 39.89% gallium-71 (70.925 amu). What is its average atomic mass, to two decimal places?",
+                "options": null,
+                "answer": "69.72 amu",
+                "explanation": "0.6011 × 68.926 + 0.3989 × 70.925 = 41.431 + 28.292 = 69.72 amu.",
+                "objectiveId": "chem-m1-o4",
+                "difficulty": "hard"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m1-l2-c1",
+              "type": "basic",
+              "front": "What are the charge and location of a proton?",
+              "back": "+1, in the nucleus.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c2",
+              "type": "basic",
+              "front": "What are the charge and location of a neutron?",
+              "back": "0 (neutral), in the nucleus.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c3",
+              "type": "basic",
+              "front": "What are the charge and location of an electron?",
+              "back": "−1, around the nucleus.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c4",
+              "type": "cloze",
+              "front": "The {{c1::atomic number}} (Z) is the number of protons, and it identifies the element.",
+              "back": "Every atom with 6 protons is carbon.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c5",
+              "type": "cloze",
+              "front": "The mass number A equals the number of protons plus the number of {{c1::neutrons}}.",
+              "back": "A = Z + N",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c6",
+              "type": "basic",
+              "front": "What are isotopes?",
+              "back": "Atoms of the same element (same number of protons) with different numbers of neutrons.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c7",
+              "type": "basic",
+              "front": "Why do isotopes of an element behave almost the same in reactions?",
+              "back": "Chemistry depends on electrons, and isotopes have the same number of electrons.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c8",
+              "type": "basic",
+              "front": "How do you calculate an element's average atomic mass?",
+              "back": "Multiply each isotope's mass by its fractional abundance, then add the products.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l2-c9",
+              "type": "cloze",
+              "front": "One atomic mass unit is one-twelfth of the mass of a {{c1::carbon-12}} atom.",
+              "back": "Protons and neutrons each weigh about 1 amu.",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        },
+        {
+          "id": "chem-m1-l3",
+          "kind": "watch",
+          "title": "Why the periodic table is shaped that way",
+          "estMinutes": 15,
+          "objectiveIds": [
+            "chem-m1-o5"
+          ],
+          "bodyMarkdown": "Objective: explain how an atom's electrons give the periodic table its rows, columns and blocks.\n\n## Watch: the periodic table\n\nThis Crash Course episode tells the story of how Dmitri Mendeleev arranged the elements and what the table's layout says about them. Watch it once straight through, then read the notes below.\n\n```video\nyoutubeId: 0RRVV4Diomg\nstart: 0\nend: 681\ncaption: \"The Periodic Table: Crash Course Chemistry #4 (11 min)\"\n```\n\n## Rows and columns\n\nThe modern periodic table lists the elements in order of atomic number, left to right and top to bottom [[cite:openstax-chem2e @ §2.5]]. When Mendeleev published his table in 1869 he ordered elements by mass and grouped them by how they behaved, leaving gaps for elements nobody had found yet. He predicted the properties of several of them, including the elements now called gallium and germanium, and was proved right when they were discovered. Ordering by atomic number came later, once scientists could count protons.\n\n- A horizontal row is a **period**. There are seven.\n- A vertical column is a **group**, numbered 1 to 18. Elements in a group react in similar ways. Group 1 holds the reactive alkali metals, group 17 the halogens, and group 18 the unreactive noble gases.\n\n```check\ntype: mcq\nprompt: Sodium and potassium are both soft metals that react strongly with water. Where would you expect to find them?\noptions: [\"In the same period\", \"In the same group\", \"In the noble gases\"]\nanswer: \"In the same group\"\nexplanation: Elements in the same column (group) behave alike. Sodium and potassium are both in group 1.\nobjective: chem-m1-o5\n```\n\n## Why the table has that shape\n\nThe pattern comes from electrons. Electrons occupy **shells** at increasing distances from the nucleus, and each shell is made of subshells labelled s, p, d and f. An s subshell holds 2 electrons, p holds 6, d holds 10 and f holds 14 [[cite:openstax-chem2e @ §6.4]].\n\nAs you move across a period, each element has one more proton and one more electron than the one before, so the table fills subshells in order. That gives the table its **blocks**:\n\n- the **s block**: groups 1 and 2 (2 columns wide, like an s subshell)\n- the **p block**: groups 13 to 18 (6 columns)\n- the **d block**: groups 3 to 12, the transition metals (10 columns)\n- the **f block**: the lanthanides and actinides, usually printed below the table (14 columns)\n\nThe period number tells you the outermost shell being filled. The electrons in that outermost shell are the **valence electrons**, and they do the bonding. For the main groups, the count is easy to read off: group 1 elements have 1 valence electron, group 2 have 2, and groups 13 to 18 have 3 to 8 (helium, with only 2, is the exception in group 18). Elements in the same group have the same number of valence electrons, which is exactly why they behave alike.\n\nSodium shows the idea. Its 11 electrons fill the first shell (2), then the second (8), leaving 1 in the third shell: $1s^2\\,2s^2\\,2p^6\\,3s^1$. That single valence electron is easy to lose, which makes sodium reactive.\n\n```check\ntype: shortAnswer\nprompt: How many valence electrons does chlorine (group 17) have?\nanswer: \"7\"\nexplanation: For groups 13–18, subtract 10 from the group number. Chlorine is in group 17, so it has 7 valence electrons.\nobjective: chem-m1-o5\n```\n\n## Key ideas\n\n- Elements are ordered by atomic number. Rows are periods, columns are groups.\n- Elements in a group share a valence electron count, so they react alike.\n- The s, p, d and f blocks match the subshells being filled.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "yt-cc-periodic-table",
+              "locator": "0:00–11:21"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§2.5"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§6.4"
+            }
+          ],
+          "quiz": {
+            "id": "chem-m1-l3-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m1-l3-q1",
+                "type": "mcq",
+                "prompt": "What is a horizontal row of the periodic table called?",
+                "options": [
+                  "A group",
+                  "A period",
+                  "A block",
+                  "A family"
+                ],
+                "answer": "A period",
+                "explanation": "Rows are periods and columns are groups.",
+                "objectiveId": "chem-m1-o5",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m1-l3-q2",
+                "type": "mcq",
+                "prompt": "How many valence electrons does oxygen (group 16) have?",
+                "options": [
+                  "2",
+                  "4",
+                  "6",
+                  "8"
+                ],
+                "answer": "6",
+                "explanation": "For groups 13–18, subtract 10 from the group number: 16 − 10 = 6.",
+                "objectiveId": "chem-m1-o5",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m1-l3-q3",
+                "type": "mcq",
+                "prompt": "Why do elements in the same group react in similar ways?",
+                "options": [
+                  "They have the same mass",
+                  "They have the same number of valence electrons",
+                  "They are in the same period",
+                  "They have the same number of neutrons"
+                ],
+                "answer": "They have the same number of valence electrons",
+                "explanation": "Valence electrons do the bonding, and elements in a group share the same count.",
+                "objectiveId": "chem-m1-o5",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m1-l3-q4",
+                "type": "mcq",
+                "prompt": "The transition metals (groups 3–12) make up which block?",
+                "options": [
+                  "The s block",
+                  "The p block",
+                  "The d block",
+                  "The f block"
+                ],
+                "answer": "The d block",
+                "explanation": "The d block is 10 columns wide, matching the 10 electrons a d subshell holds.",
+                "objectiveId": "chem-m1-o5",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m1-l3-c1",
+              "type": "basic",
+              "front": "What is a period in the periodic table?",
+              "back": "A horizontal row. There are seven.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c2",
+              "type": "basic",
+              "front": "What is a group in the periodic table?",
+              "back": "A vertical column, numbered 1–18. Elements in a group react alike.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c3",
+              "type": "cloze",
+              "front": "The elements in group 18, the {{c1::noble gases}}, rarely react.",
+              "back": "Their outer shells are already full.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c4",
+              "type": "basic",
+              "front": "What are valence electrons?",
+              "back": "The electrons in an atom's outermost shell. They take part in bonding.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c5",
+              "type": "basic",
+              "front": "How many valence electrons do elements in groups 13–18 have?",
+              "back": "The group number minus 10: from 3 to 8 (helium has 2).",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c6",
+              "type": "cloze",
+              "front": "The transition metals, groups 3–12, make up the {{c1::d}} block.",
+              "back": "It's 10 columns wide, like the 10 electrons in a d subshell.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c7",
+              "type": "basic",
+              "front": "How many electrons can s, p, d and f subshells hold?",
+              "back": "2, 6, 10 and 14.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c8",
+              "type": "cloze",
+              "front": "The modern periodic table orders the elements by {{c1::atomic number}}.",
+              "back": "Mendeleev first ordered them by mass.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l3-c9",
+              "type": "basic",
+              "front": "Who published the first widely used periodic table, and when?",
+              "back": "Dmitri Mendeleev, in 1869.",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        },
+        {
+          "id": "chem-m1-l4",
+          "kind": "practice",
+          "title": "Counting protons, neutrons and electrons",
+          "estMinutes": 15,
+          "objectiveIds": [
+            "chem-m1-o3",
+            "chem-m1-o4"
+          ],
+          "bodyMarkdown": "Objective: count the protons, neutrons and electrons in any atom or ion, and work average atomic mass problems.\n\n## The three rules\n\nEvery counting problem in this lesson uses the same three rules from the last two lessons [[cite:openstax-chem2e @ §2.3]]:\n\n1. **Protons** equal the atomic number: $p = Z$. Look it up on the periodic table if you're given only the symbol.\n2. **Neutrons** are what's left of the mass number: $N = A - Z$.\n3. **Electrons** equal the protons in a neutral atom. An ion's charge tells you how many were lost or gained: $e = Z - \\text{charge}$.\n\nThe third rule trips people up, so look at the sign. A positive ion (a **cation**) has *lost* electrons, so it has fewer electrons than protons. A negative ion (an **anion**) has *gained* electrons. Losing negative charges makes an ion positive.\n\n## Worked example 1: an atom\n\nHow many protons, neutrons and electrons are in iron-56?\n\n- Iron's symbol is Fe and its atomic number is 26, so $p = 26$.\n- $N = 56 - 26 = 30$ neutrons.\n- The atom is neutral, so it has 26 electrons.\n\n## Worked example 2: an ion\n\nHow many protons, neutrons and electrons are in $\\ce{^{32}S^{2-}}$, a sulfide ion?\n\n- Sulfur's atomic number is 16, so $p = 16$.\n- $N = 32 - 16 = 16$ neutrons.\n- The charge is $-2$, so $e = 16 - (-2) = 18$ electrons. The ion gained two electrons.\n\nCheck the charge: 16 protons and 18 electrons give $16 - 18 = -2$. It matches.\n\n```check\ntype: shortAnswer\nprompt: How many electrons does a magnesium ion, Mg²⁺, have? (Magnesium's atomic number is 12.)\nanswer: \"10\"\nexplanation: e = Z − charge = 12 − 2 = 10. The ion lost two electrons.\nobjective: chem-m1-o3\n```\n\n## Your turn\n\nWork each exercise on paper before revealing the hints. Use the periodic table for atomic numbers.\n\n```exercise\nprompt: How many protons, neutrons and electrons are in an atom of uranium-238? Uranium's atomic number is 92.\nhints:\n  - Protons equal the atomic number.\n  - Subtract the atomic number from the mass number to get neutrons.\n  - The atom is neutral, so electrons equal protons.\nsolution: 92 protons, 238 − 92 = 146 neutrons and 92 electrons.\n```\n\n```exercise\nprompt: How many protons, neutrons and electrons are in the aluminum ion ²⁷Al³⁺? Aluminum's atomic number is 13.\nhints:\n  - Start with protons from the atomic number.\n  - Neutrons are 27 − 13.\n  - A charge of +3 means three electrons were lost.\nsolution: 13 protons, 14 neutrons and 13 − 3 = 10 electrons.\n```\n\n```exercise\nprompt: An ion has 17 protons, 18 neutrons and 18 electrons. Identify it and write its symbol with mass number and charge.\nhints:\n  - Seventeen protons tells you the element.\n  - The mass number is protons plus neutrons.\n  - Compare protons with electrons to get the charge.\nsolution: Element 17 is chlorine. The mass number is 17 + 18 = 35, and 17 − 18 = −1, so it is chloride, ³⁵Cl⁻.\n```\n\n## Average atomic mass practice\n\nWeighted averages show up again when you calculate moles later in the course, so it's worth getting fluent now. Remember the sanity check: the answer must fall between the isotope masses, nearer the more abundant one.\n\n```exercise\nprompt: Copper is 69.15% copper-63 (62.930 amu) and 30.85% copper-65 (64.928 amu). Calculate copper's average atomic mass.\nhints:\n  - Convert each percentage to a decimal fraction.\n  - Multiply each fraction by its isotope's mass.\n  - Add the two products.\nsolution: 0.6915 × 62.930 + 0.3085 × 64.928 = 43.516 + 20.030 = 63.55 amu.\n```\n\n```exercise\nprompt: Magnesium has three isotopes, magnesium-24 (78.99%, 23.985 amu), magnesium-25 (10.00%, 24.986 amu) and magnesium-26 (11.01%, 25.983 amu). Calculate its average atomic mass.\nhints:\n  - The method is the same with three isotopes. You add three products instead of two.\n  - The fractions are 0.7899, 0.1000 and 0.1101.\nsolution: 0.7899 × 23.985 + 0.1000 × 24.986 + 0.1101 × 25.983 = 18.946 + 2.499 + 2.861 = 24.31 amu.\n```\n\n```check\ntype: mcq\nprompt: Lithium is 7.59% lithium-6 and 92.41% lithium-7. Without calculating, which is closest to its average atomic mass?\noptions: [\"6.1 amu\", \"6.5 amu\", \"6.9 amu\", \"7.4 amu\"]\nanswer: \"6.9 amu\"\nexplanation: Lithium-7 makes up over 92% of natural lithium, so the average must be just under 7. The exact value is 6.94 amu.\nobjective: chem-m1-o4\n```\n\n## Common mistakes\n\n- **Adding the charge instead of subtracting it.** For $\\ce{Ca^{2+}}$, electrons are $20 - 2 = 18$, not 22.\n- **Using the average atomic mass as the mass number.** The mass number is a whole number for one isotope. Chlorine's 35.45 is an average across isotopes, so no single chlorine atom has a mass number of 35.45.\n- **Forgetting to convert percentages.** Multiply by 0.7576, not 75.76, or your answer will be 100 times too big.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§2.3"
+            },
+            {
+              "sourceId": "phet-build-an-atom",
+              "locator": ""
+            }
+          ],
+          "quiz": {
+            "id": "chem-m1-l4-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m1-l4-q1",
+                "type": "shortAnswer",
+                "prompt": "How many neutrons are in zinc-66? Zinc's atomic number is 30.",
+                "options": null,
+                "answer": "36",
+                "explanation": "N = A − Z = 66 − 30 = 36.",
+                "objectiveId": "chem-m1-o3",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m1-l4-q2",
+                "type": "mcq",
+                "prompt": "How many electrons does the oxide ion, O²⁻, have? Oxygen's atomic number is 8.",
+                "options": [
+                  "6",
+                  "8",
+                  "10",
+                  "16"
+                ],
+                "answer": "10",
+                "explanation": "e = Z − charge = 8 − (−2) = 10. The ion gained two electrons.",
+                "objectiveId": "chem-m1-o3",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m1-l4-q3",
+                "type": "mcq",
+                "prompt": "A particle has 20 protons and 18 electrons. What is it?",
+                "options": [
+                  "Ar",
+                  "Ca²⁺",
+                  "Ca²⁻",
+                  "K⁺"
+                ],
+                "answer": "Ca²⁺",
+                "explanation": "Twenty protons make it calcium, and two fewer electrons than protons gives a charge of +2.",
+                "objectiveId": "chem-m1-o3",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m1-l4-q4",
+                "type": "shortAnswer",
+                "prompt": "Silver is 51.84% silver-107 (106.905 amu) and 48.16% silver-109 (108.905 amu). What is its average atomic mass, to two decimal places?",
+                "options": null,
+                "answer": "107.87 amu",
+                "explanation": "0.5184 × 106.905 + 0.4816 × 108.905 = 55.420 + 52.449 = 107.87 amu.",
+                "objectiveId": "chem-m1-o4",
+                "difficulty": "hard"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m1-l4-c1",
+              "type": "basic",
+              "front": "How do you find the number of neutrons from the mass number?",
+              "back": "N = A − Z: subtract the atomic number from the mass number.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c2",
+              "type": "basic",
+              "front": "How many electrons does an ion have?",
+              "back": "e = Z − charge. A 2+ ion has two fewer electrons than protons, and a 2− ion has two more.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c3",
+              "type": "cloze",
+              "front": "A positive ion is a {{c1::cation}}: it has lost electrons.",
+              "back": "For example, Na⁺.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c4",
+              "type": "cloze",
+              "front": "A negative ion is an {{c1::anion}}: it has gained electrons.",
+              "back": "For example, Cl⁻.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c5",
+              "type": "basic",
+              "front": "How many protons, neutrons and electrons are in ²³Na⁺?",
+              "back": "11 protons, 12 neutrons and 10 electrons.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c6",
+              "type": "basic",
+              "front": "How many protons, neutrons and electrons are in ¹⁶O²⁻?",
+              "back": "8 protons, 8 neutrons and 10 electrons.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c7",
+              "type": "basic",
+              "front": "What's the quick sanity check for an average atomic mass answer?",
+              "back": "It must fall between the isotope masses, nearer the more abundant isotope.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m1-l4-c8",
+              "type": "basic",
+              "front": "Why isn't chlorine's 35.45 a mass number?",
+              "back": "A mass number is a whole number for one isotope. 35.45 is the average across chlorine's isotopes.",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        }
+      ],
+      "gateQuiz": {
+        "id": "chem-m1-gate",
+        "kind": "gate",
+        "passThreshold": 0.8,
+        "questionCount": 10,
+        "questions": [
+          {
+            "id": "chem-m1-g01",
+            "type": "mcq",
+            "prompt": "Which of these is a compound?",
+            "options": [
+              "Oxygen gas, O₂",
+              "Brass",
+              "Carbon dioxide, CO₂",
+              "Iron"
+            ],
+            "answer": "Carbon dioxide, CO₂",
+            "explanation": "CO₂ is two elements bonded in a fixed ratio. O₂ and iron are elements, and brass is a mixture of metals.",
+            "objectiveId": "chem-m1-o1",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g02",
+            "type": "mcq",
+            "prompt": "Sugar dissolved evenly in water is:",
+            "options": [
+              "An element",
+              "A compound",
+              "A homogeneous mixture",
+              "A heterogeneous mixture"
+            ],
+            "answer": "A homogeneous mixture",
+            "explanation": "The sugar and water keep their identities and the solution looks the same throughout.",
+            "objectiveId": "chem-m1-o1",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g03",
+            "type": "mcq",
+            "prompt": "A pure substance can't be broken down by any chemical change. What is it?",
+            "options": [
+              "An element",
+              "A compound",
+              "A mixture"
+            ],
+            "answer": "An element",
+            "explanation": "Elements are the substances that can't be broken down chemically.",
+            "objectiveId": "chem-m1-o1",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g04",
+            "type": "mcq",
+            "prompt": "Which of these can be separated into its parts by filtering?",
+            "options": [
+              "Sand stirred into water",
+              "Salt dissolved in water",
+              "Pure water",
+              "Copper"
+            ],
+            "answer": "Sand stirred into water",
+            "explanation": "Sand doesn't dissolve, so a filter catches it. Dissolved salt passes through a filter, and water and copper are pure substances.",
+            "objectiveId": "chem-m1-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g05",
+            "type": "mcq",
+            "prompt": "Which particle has no electric charge?",
+            "options": [
+              "Proton",
+              "Neutron",
+              "Electron"
+            ],
+            "answer": "Neutron",
+            "explanation": "Neutrons are neutral. Protons are +1 and electrons are −1.",
+            "objectiveId": "chem-m1-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g06",
+            "type": "mcq",
+            "prompt": "What is the charge of an electron?",
+            "options": [
+              "+1",
+              "0",
+              "−1"
+            ],
+            "answer": "−1",
+            "explanation": "Electrons carry a charge of −1.",
+            "objectiveId": "chem-m1-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g07",
+            "type": "mcq",
+            "prompt": "Which particles are found in the nucleus?",
+            "options": [
+              "Protons and electrons",
+              "Protons and neutrons",
+              "Neutrons and electrons"
+            ],
+            "answer": "Protons and neutrons",
+            "explanation": "The nucleus holds the protons and neutrons. Electrons surround it.",
+            "objectiveId": "chem-m1-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g08",
+            "type": "mcq",
+            "prompt": "About how many electrons together have the mass of one proton?",
+            "options": [
+              "1",
+              "18",
+              "1,836",
+              "1,000,000"
+            ],
+            "answer": "1,836",
+            "explanation": "An electron's mass is about 1/1836 of a proton's.",
+            "objectiveId": "chem-m1-o2",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g09",
+            "type": "shortAnswer",
+            "prompt": "How many neutrons are in potassium-39? Potassium's atomic number is 19.",
+            "options": null,
+            "answer": "20",
+            "explanation": "N = A − Z = 39 − 19 = 20.",
+            "objectiveId": "chem-m1-o3",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g10",
+            "type": "mcq",
+            "prompt": "How many electrons are in Fe³⁺? Iron's atomic number is 26.",
+            "options": [
+              "23",
+              "26",
+              "29",
+              "56"
+            ],
+            "answer": "23",
+            "explanation": "e = 26 − 3 = 23. The ion lost three electrons.",
+            "objectiveId": "chem-m1-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g11",
+            "type": "mcq",
+            "prompt": "A particle has 16 protons, 16 neutrons and 18 electrons. What is its charge?",
+            "options": [
+              "+2",
+              "0",
+              "−2",
+              "−18"
+            ],
+            "answer": "−2",
+            "explanation": "16 protons and 18 electrons give 16 − 18 = −2.",
+            "objectiveId": "chem-m1-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g12",
+            "type": "shortAnswer",
+            "prompt": "What is the mass number of an atom with 17 protons and 20 neutrons?",
+            "options": null,
+            "answer": "37",
+            "explanation": "A = Z + N = 17 + 20 = 37. It's chlorine-37.",
+            "objectiveId": "chem-m1-o3",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g13",
+            "type": "mcq",
+            "prompt": "An element has two isotopes: 90% has a mass of 50 amu and 10% has a mass of 52 amu. What is its average atomic mass?",
+            "options": [
+              "50.2 amu",
+              "51.0 amu",
+              "51.8 amu",
+              "52.0 amu"
+            ],
+            "answer": "50.2 amu",
+            "explanation": "0.90 × 50 + 0.10 × 52 = 45.0 + 5.2 = 50.2 amu.",
+            "objectiveId": "chem-m1-o4",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g14",
+            "type": "mcq",
+            "prompt": "Why isn't chlorine's average atomic mass, 35.45 amu, a whole number?",
+            "options": [
+              "Electrons add a fraction of a unit",
+              "It's a weighted average of isotopes with different masses",
+              "Some protons are lighter than others",
+              "It's rounded incorrectly"
+            ],
+            "answer": "It's a weighted average of isotopes with different masses",
+            "explanation": "Natural chlorine is a mix of chlorine-35 and chlorine-37, so the average falls between them.",
+            "objectiveId": "chem-m1-o4",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g15",
+            "type": "shortAnswer",
+            "prompt": "Rubidium is 72.17% rubidium-85 (84.912 amu) and 27.83% rubidium-87 (86.909 amu). What is its average atomic mass, to two decimal places?",
+            "options": null,
+            "answer": "85.47 amu",
+            "explanation": "0.7217 × 84.912 + 0.2783 × 86.909 = 61.281 + 24.187 = 85.47 amu.",
+            "objectiveId": "chem-m1-o4",
+            "difficulty": "hard"
+          },
+          {
+            "id": "chem-m1-g16",
+            "type": "mcq",
+            "prompt": "An element's two isotopes have masses of 10 amu and 11 amu, and its average atomic mass is 10.8 amu. Which isotope is more abundant?",
+            "options": [
+              "The 10 amu isotope",
+              "The 11 amu isotope",
+              "They are equally abundant"
+            ],
+            "answer": "The 11 amu isotope",
+            "explanation": "The average is closer to 11, so the 11 amu isotope must be the more common one.",
+            "objectiveId": "chem-m1-o4",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g17",
+            "type": "mcq",
+            "prompt": "Which element has 2 valence electrons?",
+            "options": [
+              "Sodium",
+              "Magnesium",
+              "Aluminum",
+              "Chlorine"
+            ],
+            "answer": "Magnesium",
+            "explanation": "Magnesium is in group 2, so it has 2 valence electrons.",
+            "objectiveId": "chem-m1-o5",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g18",
+            "type": "mcq",
+            "prompt": "Which element is most similar in its chemistry to fluorine?",
+            "options": [
+              "Oxygen",
+              "Neon",
+              "Chlorine",
+              "Sodium"
+            ],
+            "answer": "Chlorine",
+            "explanation": "Chlorine is in the same group as fluorine (group 17), so it has the same number of valence electrons.",
+            "objectiveId": "chem-m1-o5",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m1-g19",
+            "type": "mcq",
+            "prompt": "In which block of the periodic table is silicon, in group 14?",
+            "options": [
+              "The s block",
+              "The p block",
+              "The d block",
+              "The f block"
+            ],
+            "answer": "The p block",
+            "explanation": "Groups 13–18 make up the p block.",
+            "objectiveId": "chem-m1-o5",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m1-g20",
+            "type": "mcq",
+            "prompt": "Sodium's electron configuration is 1s² 2s² 2p⁶ 3s¹. How many valence electrons does it have?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "11"
+            ],
+            "answer": "1",
+            "explanation": "Only the single 3s electron is in the outermost shell.",
+            "objectiveId": "chem-m1-o5",
+            "difficulty": "medium"
+          }
+        ]
+      },
+      "contentStatus": "ready"
+    },
+    {
+      "id": "chem-m2",
+      "order": 2,
+      "title": "Bonds and molecules",
+      "summary": "How atoms join into compounds, how to draw the result, and how a molecule's shape decides its polarity.",
+      "objectives": [
+        {
+          "id": "chem-m2-o1",
+          "text": "Predict whether a bond between two elements is ionic, polar covalent or nonpolar covalent.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m2-o2",
+          "text": "Write the formula of an ionic compound from the charges of its ions.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m2-o3",
+          "text": "Draw Lewis structures for small molecules and polyatomic ions.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m2-o4",
+          "text": "Predict a molecule's shape from its Lewis structure using VSEPR theory.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m2-o5",
+          "text": "Decide whether a molecule is polar from its shape and bond polarities.",
+          "bloomLevel": "analyze"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "chem-m2-l1",
+          "kind": "read",
+          "title": "Ionic and covalent bonds",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "chem-m2-o1",
+            "chem-m2-o2"
+          ],
+          "bodyMarkdown": "Objective: decide whether two elements form an ionic or a covalent bond, and write the formula of an ionic compound from its ions' charges.\n\n## Why atoms bond\n\nAtoms bond because the bonded arrangement has lower energy than the separate atoms. The noble gases in group 18 rarely bond at all: their outer shells are already full, with 8 valence electrons (2 for helium). Other atoms tend to gain, lose or share electrons until they reach the same arrangement. Chemists call this tendency the **octet rule** [[cite:openstax-chem2e @ §7.1]]. It is a rule of thumb rather than a law, and you'll meet exceptions, but it predicts most bonds between the main-group elements.\n\nThere are two main ways to reach a full outer shell, and they give the two main kinds of bond.\n\n## Ionic bonds: electrons move\n\nMetals on the left of the periodic table hold their few valence electrons loosely. Nonmetals on the right are only one to three electrons short of a full shell and attract electrons strongly. When a metal meets a nonmetal, electrons move from the metal to the nonmetal:\n\n- Sodium (group 1) loses its one valence electron to become $\\ce{Na+}$.\n- Chlorine (group 17) gains one electron to become $\\ce{Cl-}$.\n\nThe oppositely charged ions attract each other strongly. That electrostatic attraction is an **ionic bond**. Ionic compounds don't form separate molecules. Instead, they form a **crystal lattice**, a repeating three-dimensional grid where each $\\ce{Na+}$ is surrounded by $\\ce{Cl-}$ ions and each $\\ce{Cl-}$ by $\\ce{Na+}$ ions. That's why ionic compounds are usually hard, brittle solids with high melting points: table salt melts at 801 °C.\n\nThe group number predicts the charge of most main-group ions:\n\n| Group | 1 | 2 | 13 | 15 | 16 | 17 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Typical ion charge | +1 | +2 | +3 | −3 | −2 | −1 |\n\n## Writing ionic formulas\n\nAn ionic compound is electrically neutral, so the positive and negative charges must cancel. To write the formula, find the smallest whole numbers of each ion that balance the charges, and write the metal first.\n\n**Worked example: magnesium and chlorine.** Magnesium forms $\\ce{Mg^{2+}}$ and chlorine forms $\\ce{Cl-}$. One $\\ce{Mg^{2+}}$ (+2) needs two $\\ce{Cl-}$ (−1 each) to cancel, so the formula is $\\ce{MgCl2}$.\n\n**Worked example: aluminum and oxygen.** Aluminum forms $\\ce{Al^{3+}}$ and oxygen forms $\\ce{O^{2-}}$. The smallest total that both 3 and 2 divide into is 6, so you need two $\\ce{Al^{3+}}$ (+6) and three $\\ce{O^{2-}}$ (−6). The formula is $\\ce{Al2O3}$.\n\nA shortcut called the *criss-cross method* gives the same answer: each ion's charge number becomes the other ion's subscript. Always reduce to the lowest ratio afterward. $\\ce{Mg^{2+}}$ and $\\ce{O^{2-}}$ criss-cross to $\\ce{Mg2O2}$, which reduces to $\\ce{MgO}$.\n\n```check\ntype: mcq\nprompt: Calcium forms Ca²⁺ and nitrogen forms N³⁻. What is the formula of calcium nitride?\noptions: [\"CaN\", \"Ca2N3\", \"Ca3N2\", \"CaN2\"]\nanswer: \"Ca3N2\"\nexplanation: Three Ca²⁺ give +6 and two N³⁻ give −6, so the charges cancel with Ca₃N₂.\nobjective: chem-m2-o2\n```\n\n## Covalent bonds: electrons are shared\n\nWhen two nonmetals meet, neither gives up electrons easily. Instead, they **share** pairs of electrons. Each shared pair is a **covalent bond**, and the atoms joined this way form a molecule [[cite:openstax-chem2e @ §7.2]].\n\nIn a hydrogen molecule, $\\ce{H2}$, each atom contributes one electron to a shared pair, so both atoms effectively have two electrons, a full first shell. In water, oxygen shares one pair with each of two hydrogen atoms. Atoms can also share two pairs (a **double bond**, as in $\\ce{O2}$) or three pairs (a **triple bond**, as in $\\ce{N2}$).\n\nCovalent compounds are often gases or liquids at room temperature, or soft solids with low melting points, because the forces *between* molecules are much weaker than the bonds *within* them.\n\n## Electronegativity decides\n\nSharing isn't always equal. **Electronegativity** measures how strongly an atom pulls on the electrons in a bond. It increases from left to right across a period and from bottom to top in a group, so fluorine is the most electronegative element and the metals in the lower left are the least.\n\nThe difference in electronegativity between two bonded atoms predicts the kind of bond:\n\n- **Small difference (below about 0.4):** electrons are shared almost equally, a **nonpolar covalent** bond, as in $\\ce{H2}$ or $\\ce{C-H}$.\n- **Medium difference (about 0.4 to 1.8):** electrons are shared unequally, a **polar covalent** bond. In $\\ce{H-Cl}$, chlorine pulls the electrons closer and carries a partial negative charge.\n- **Large difference (above about 1.8):** one atom effectively takes the electrons, giving an **ionic** bond, as in $\\ce{NaCl}$.\n\nThese cutoffs are approximate, and textbooks draw them in slightly different places. Bonding is a spectrum from equal sharing to complete transfer. For quick predictions, \"metal plus nonmetal is ionic, nonmetal plus nonmetal is covalent\" works most of the time.\n\n```check\ntype: mcq\nprompt: Which pair of elements is most likely to form an ionic bond?\noptions: [\"Carbon and oxygen\", \"Potassium and bromine\", \"Nitrogen and hydrogen\", \"Sulfur and oxygen\"]\nanswer: \"Potassium and bromine\"\nexplanation: Potassium is a metal and bromine is a nonmetal with a large electronegativity difference, so electrons transfer. The other pairs are both nonmetals and share electrons.\nobjective: chem-m2-o1\n```\n\n## Key ideas\n\n- Atoms bond to reach a full outer shell, usually 8 electrons (the octet rule).\n- Metals give electrons to nonmetals to form ions held by ionic bonds in a crystal lattice.\n- Ionic formulas use the smallest whole-number ratio that cancels the charges.\n- Nonmetals share electron pairs in covalent bonds. Electronegativity difference tells you how evenly.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§7.1"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§7.2"
+            },
+            {
+              "sourceId": "yt-cc-bonds",
+              "locator": "0:00–9:45"
+            }
+          ],
+          "quiz": {
+            "id": "chem-m2-l1-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m2-l1-q1",
+                "type": "mcq",
+                "prompt": "What is the formula of the compound formed by Li⁺ and O²⁻?",
+                "options": [
+                  "LiO",
+                  "Li₂O",
+                  "LiO₂",
+                  "Li₂O₂"
+                ],
+                "answer": "Li₂O",
+                "explanation": "Two Li⁺ (+2) balance one O²⁻ (−2).",
+                "objectiveId": "chem-m2-o2",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m2-l1-q2",
+                "type": "mcq",
+                "prompt": "Aluminum forms Al³⁺ and chlorine forms Cl⁻. What is the formula of aluminum chloride?",
+                "options": [
+                  "AlCl",
+                  "AlCl₂",
+                  "AlCl₃",
+                  "Al₃Cl"
+                ],
+                "answer": "AlCl₃",
+                "explanation": "One Al³⁺ (+3) needs three Cl⁻ (−1 each).",
+                "objectiveId": "chem-m2-o2",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m2-l1-q3",
+                "type": "mcq",
+                "prompt": "The electronegativity difference between two bonded atoms is 0.2. What kind of bond is it?",
+                "options": [
+                  "Ionic",
+                  "Polar covalent",
+                  "Nonpolar covalent"
+                ],
+                "answer": "Nonpolar covalent",
+                "explanation": "Differences below about 0.4 mean the electrons are shared almost equally.",
+                "objectiveId": "chem-m2-o1",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m2-l1-q4",
+                "type": "mcq",
+                "prompt": "Which statement about ionic compounds is true?",
+                "options": [
+                  "They form separate molecules",
+                  "They are held together in a crystal lattice of ions",
+                  "They are usually gases at room temperature",
+                  "They form when two nonmetals share electrons"
+                ],
+                "answer": "They are held together in a crystal lattice of ions",
+                "explanation": "Ionic compounds are repeating grids of positive and negative ions, not separate molecules.",
+                "objectiveId": "chem-m2-o1",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m2-l1-c1",
+              "type": "cloze",
+              "front": "Atoms tend to gain, lose or share electrons to reach 8 valence electrons. This is the {{c1::octet rule}}.",
+              "back": "Hydrogen and helium are full with 2.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c2",
+              "type": "basic",
+              "front": "What is an ionic bond?",
+              "back": "The attraction between oppositely charged ions, formed when a metal transfers electrons to a nonmetal.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c3",
+              "type": "basic",
+              "front": "What is a covalent bond?",
+              "back": "A pair of electrons shared between two atoms, usually two nonmetals.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c4",
+              "type": "basic",
+              "front": "What charges do ions from groups 1, 2, 16 and 17 usually have?",
+              "back": "+1, +2, −2 and −1.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c5",
+              "type": "basic",
+              "front": "How do you write the formula of an ionic compound?",
+              "back": "Use the smallest whole-number ratio of ions whose charges cancel, with the metal first. Mg²⁺ and Cl⁻ give MgCl₂.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c6",
+              "type": "cloze",
+              "front": "{{c1::Electronegativity}} measures how strongly an atom pulls on the electrons in a bond.",
+              "back": "Fluorine is the most electronegative element.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c7",
+              "type": "basic",
+              "front": "Which electronegativity differences give nonpolar covalent, polar covalent and ionic bonds?",
+              "back": "Below about 0.4, about 0.4 to 1.8, and above about 1.8.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c8",
+              "type": "basic",
+              "front": "Why are ionic compounds usually hard solids with high melting points?",
+              "back": "Their ions are held in a crystal lattice by strong attractions in every direction.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l1-c9",
+              "type": "basic",
+              "front": "What is the formula of aluminum oxide, and why?",
+              "back": "Al₂O₃: two Al³⁺ (+6) balance three O²⁻ (−6).",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        },
+        {
+          "id": "chem-m2-l2",
+          "kind": "practice",
+          "title": "Drawing Lewis structures",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "chem-m2-o3"
+          ],
+          "bodyMarkdown": "Objective: draw correct Lewis structures for small molecules and ions using a five-step method.\n\n## What a Lewis structure shows\n\nA **Lewis structure** is a drawing of a molecule's valence electrons. Each line between two atoms is a shared pair of electrons (a covalent bond), and each pair of dots on an atom is a **lone pair** that isn't shared. Lewis structures don't show a molecule's 3D shape, but they are the starting point for predicting it in the next lesson [[cite:openstax-chem2e @ §7.3]].\n\nIn text, this lesson writes bonds with dashes, as in H–O–H, and describes lone pairs in words. Draw them with dots on paper as you go.\n\n## The five steps\n\n1. **Count the valence electrons.** Add up the valence electrons of every atom. For a negative ion, add one electron per negative charge; for a positive ion, subtract one per positive charge.\n2. **Place the atoms.** The least electronegative atom usually goes in the center. Hydrogen is never central, because it can form only one bond. Carbon is almost always central.\n3. **Connect with single bonds.** Draw one bond from the central atom to each outer atom. Each bond uses 2 electrons.\n4. **Complete the outer atoms' octets.** Give each outer atom lone pairs until it has 8 electrons (hydrogen needs only 2). Put any electrons that are left over on the central atom.\n5. **Fix the central atom.** If the central atom has fewer than 8 electrons, move a lone pair from an outer atom into a shared pair to make a double bond, and repeat until it has an octet.\n\nAlways finish by checking the total: the electrons you drew must equal the count from step 1.\n\n## Worked example: water\n\n1. Oxygen has 6 valence electrons and each hydrogen has 1: $6 + 2 \\times 1 = 8$ electrons.\n2. Oxygen goes in the center: H–O–H.\n3. Two single bonds use 4 electrons, leaving 4.\n4. The hydrogens are already full with 2 electrons each. The remaining 4 electrons go on oxygen as two lone pairs.\n5. Oxygen has 2 bonds (4 electrons) plus 2 lone pairs (4 electrons), which makes 8. Done.\n\n## Worked example: carbon dioxide\n\n1. Carbon has 4 and each oxygen has 6: $4 + 2 \\times 6 = 16$ electrons.\n2. Carbon is less electronegative, so it goes in the center: O–C–O.\n3. Two single bonds use 4 electrons, leaving 12.\n4. Each oxygen gets three lone pairs (6 electrons each), using all 12.\n5. Carbon has only 4 electrons. Move one lone pair from each oxygen into a bond with carbon. The result is O=C=O, with two double bonds and two lone pairs left on each oxygen. Every atom now has 8 electrons, and the total is still 16.\n\n```check\ntype: shortAnswer\nprompt: How many valence electrons do you count in step 1 for ammonia, NH₃?\nanswer: \"8\"\nexplanation: Nitrogen has 5 and each hydrogen has 1, so 5 + 3 × 1 = 8.\nobjective: chem-m2-o3\n```\n\n## Your turn\n\nUse the five steps for each one, and check your electron count at the end. Section 7.3 of the textbook has more worked examples if you get stuck [[cite:openstax-chem2e @ §7.3]].\n\n```exercise\nprompt: Draw the Lewis structure of methane, CH₄.\nhints:\n  - Carbon has 4 valence electrons and each hydrogen has 1, for 8 in total.\n  - Carbon goes in the center with a single bond to each hydrogen.\nsolution: Carbon in the center with four single bonds, one to each hydrogen, and no lone pairs. Four bonds use all 8 electrons, carbon has an octet and each hydrogen has 2.\n```\n\n```exercise\nprompt: Draw the Lewis structure of hydrogen cyanide, HCN.\nhints:\n  - Count 1 + 4 + 5 = 10 valence electrons.\n  - Carbon goes in the middle, H–C–N.\n  - After single bonds and nitrogen's lone pairs, carbon is still short. Move lone pairs from nitrogen to make more bonds.\nsolution: H–C≡N, with a single bond from H to C, a triple bond from C to N and one lone pair on nitrogen. That uses 2 + 6 + 2 = 10 electrons, and both C and N have octets.\n```\n\n```exercise\nprompt: Draw the Lewis structure of the hydroxide ion, OH⁻.\nhints:\n  - Oxygen has 6 and hydrogen has 1, and the negative charge adds 1 more, for 8.\n  - Write the structure in square brackets with the charge outside.\nsolution: \"[O–H]⁻ with a single O–H bond and three lone pairs on oxygen. That uses 2 + 6 = 8 electrons. Oxygen has an octet and hydrogen has 2.\"\n```\n\n```check\ntype: mcq\nprompt: In a correct Lewis structure of N₂, how many bonds join the two nitrogen atoms?\noptions: [\"One\", \"Two\", \"Three\", \"Four\"]\nanswer: \"Three\"\nexplanation: N₂ has 10 valence electrons. A triple bond (6 electrons) plus one lone pair on each nitrogen (4 electrons) gives each atom an octet.\nobjective: chem-m2-o3\n```\n\n## Common mistakes\n\n- **Miscounting electrons for ions.** A negative charge *adds* electrons and a positive charge *removes* them.\n- **Putting hydrogen in the middle.** Hydrogen forms only one bond, so it is always on the outside.\n- **Leaving the central atom short.** If you've run out of electrons and the central atom has fewer than 8, you need a double or triple bond, not more electrons.\n- **Exceptions exist.** Boron is often satisfied with 6 electrons, as in $\\ce{BF3}$, and elements in period 3 and below, such as sulfur and phosphorus, can hold more than 8. You won't need those here.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§7.3"
+            },
+            {
+              "sourceId": "yt-cc-lewis",
+              "locator": "0:00–11:38"
+            }
+          ],
+          "quiz": {
+            "id": "chem-m2-l2-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m2-l2-q1",
+                "type": "mcq",
+                "prompt": "How many valence electrons does formaldehyde, CH₂O, have?",
+                "options": [
+                  "10",
+                  "12",
+                  "14",
+                  "16"
+                ],
+                "answer": "12",
+                "explanation": "Carbon has 4, the two hydrogens have 1 each and oxygen has 6: 4 + 2 + 6 = 12.",
+                "objectiveId": "chem-m2-o3",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m2-l2-q2",
+                "type": "mcq",
+                "prompt": "Which atom goes in the center of the Lewis structure of PCl₃?",
+                "options": [
+                  "P",
+                  "Cl",
+                  "Either one"
+                ],
+                "answer": "P",
+                "explanation": "Phosphorus is less electronegative than chlorine, and there's only one of it.",
+                "objectiveId": "chem-m2-o3",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m2-l2-q3",
+                "type": "mcq",
+                "prompt": "How many lone pairs are on the oxygen atom in water?",
+                "options": [
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "answer": "2",
+                "explanation": "Oxygen has two bonds and two lone pairs, giving it 8 electrons.",
+                "objectiveId": "chem-m2-o3",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m2-l2-q4",
+                "type": "mcq",
+                "prompt": "In the Lewis structure of CO₂, what joins carbon to each oxygen?",
+                "options": [
+                  "A single bond",
+                  "A double bond",
+                  "A triple bond"
+                ],
+                "answer": "A double bond",
+                "explanation": "O=C=O gives every atom an octet using exactly 16 electrons.",
+                "objectiveId": "chem-m2-o3",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m2-l2-c1",
+              "type": "basic",
+              "front": "In a Lewis structure, what does a line between two atoms mean?",
+              "back": "A shared pair of electrons: one covalent bond.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c2",
+              "type": "cloze",
+              "front": "A pair of valence electrons that isn't shared is a {{c1::lone pair}}.",
+              "back": "The oxygen in water has two.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c3",
+              "type": "basic",
+              "front": "What's the first step in drawing a Lewis structure?",
+              "back": "Count all the valence electrons. Add one per negative charge and subtract one per positive charge.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c4",
+              "type": "basic",
+              "front": "Which atom goes in the center of a Lewis structure?",
+              "back": "Usually the least electronegative one, and never hydrogen.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c5",
+              "type": "basic",
+              "front": "What do you do if the central atom still lacks an octet after all the electrons are placed?",
+              "back": "Move a lone pair from an outer atom into a shared pair to form a double or triple bond.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c6",
+              "type": "basic",
+              "front": "What is the Lewis structure of CO₂?",
+              "back": "O=C=O, with two lone pairs on each oxygen. 16 electrons in total.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c7",
+              "type": "basic",
+              "front": "What is the Lewis structure of HCN?",
+              "back": "H–C≡N, with one lone pair on nitrogen. 10 electrons in total.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c8",
+              "type": "cloze",
+              "front": "The boron in BF₃ is stable with only {{c1::6}} valence electrons.",
+              "back": "It's an exception to the octet rule.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l2-c9",
+              "type": "basic",
+              "front": "How many valence electrons does NH₃ have?",
+              "back": "8: 5 from nitrogen and 1 from each hydrogen.",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        },
+        {
+          "id": "chem-m2-l3",
+          "kind": "watch",
+          "title": "Molecular shape",
+          "estMinutes": 15,
+          "objectiveIds": [
+            "chem-m2-o4",
+            "chem-m2-o5"
+          ],
+          "bodyMarkdown": "Objective: predict a molecule's shape from its Lewis structure and use the shape to decide whether the molecule is polar.\n\n## Watch: polar and nonpolar molecules\n\nThis episode is about polarity: how unequal sharing of electrons, together with a molecule's shape, decides whether the molecule is polar. Watch it, then use the notes and the questions to check yourself.\n\n```video\nyoutubeId: PVL24HAesnc\nstart: 0\nend: 645\ncaption: \"Polar & Non-Polar Molecules: Crash Course Chemistry #23 (11 min)\"\n```\n\n## Electron groups push apart\n\n**VSEPR theory** (valence shell electron pair repulsion) says that the groups of electrons around a central atom repel each other and spread out as far apart as they can. An **electron group** is either a lone pair or a bond to another atom. A double or triple bond counts as *one* group [[cite:openstax-chem2e @ §7.6]].\n\nCount the groups around the central atom in the Lewis structure, then look up the arrangement:\n\n| Electron groups | Lone pairs | Molecular shape | Bond angle | Example |\n| --- | --- | --- | --- | --- |\n| 2 | 0 | Linear | 180° | $\\ce{CO2}$ |\n| 3 | 0 | Trigonal planar | 120° | $\\ce{BF3}$ |\n| 4 | 0 | Tetrahedral | 109.5° | $\\ce{CH4}$ |\n| 4 | 1 | Trigonal pyramidal | about 107° | $\\ce{NH3}$ |\n| 4 | 2 | Bent | about 104.5° | $\\ce{H2O}$ |\n\nThe shape names describe the positions of the *atoms* only. Water has four electron groups arranged roughly as a tetrahedron, but two of them are lone pairs, so the three atoms form a bent shape. Lone pairs also push a little harder than bonds, which squeezes the bond angle below 109.5°. The PhET *Molecule Shapes* simulation lets you add bonds and lone pairs and watch the shape change [[cite:phet-molecule-shapes]].\n\n```check\ntype: mcq\nprompt: What is the shape of ammonia, NH₃, which has three N–H bonds and one lone pair on nitrogen?\noptions: [\"Trigonal planar\", \"Trigonal pyramidal\", \"Tetrahedral\", \"Bent\"]\nanswer: \"Trigonal pyramidal\"\nexplanation: Four electron groups point to the corners of a tetrahedron, but one is a lone pair, so the atoms form a pyramid with nitrogen at the top.\nobjective: chem-m2-o4\n```\n\n## Shape decides polarity\n\nA polar bond has a positive end and a negative end. A whole molecule is **polar** only if its bond polarities don't cancel out. Think of each polar bond as a tug toward the more electronegative atom:\n\n- In $\\ce{CO2}$, both C=O bonds are polar, but the molecule is linear, so the two pulls point in exactly opposite directions and cancel. Carbon dioxide is **nonpolar**.\n- In $\\ce{H2O}$, both O–H bonds are polar and the molecule is bent, so the pulls add up toward the oxygen side. Water is **polar**, with a partial negative charge on oxygen and partial positive charges on the hydrogens.\n\nTwo quick tests: a molecule whose bonds are all nonpolar is nonpolar. And a molecule with lone pairs on the central atom, or with different atoms around it, is usually polar.\n\nPolarity explains everyday chemistry. Polar water dissolves polar and ionic substances such as sugar and salt, but not nonpolar oils, which is the rule of thumb \"like dissolves like\".\n\n```check\ntype: mcq\nprompt: Which molecule is polar?\noptions: [\"CO₂\", \"CH₄\", \"H₂O\", \"BF₃\"]\nanswer: \"H₂O\"\nexplanation: Water is bent, so its two polar bonds don't cancel. CO₂ is linear, BF₃ is trigonal planar and CH₄ is tetrahedral with identical outer atoms, so their bond polarities cancel.\nobjective: chem-m2-o5\n```\n\n## Key ideas\n\n- Electron groups around a central atom spread out as far as possible (VSEPR).\n- Count groups, then subtract lone pairs to name the shape.\n- A molecule is polar when its bond polarities don't cancel, which depends on its shape.\n",
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "yt-cc-polarity",
+              "locator": "0:00–10:45"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§7.6"
+            },
+            {
+              "sourceId": "phet-molecule-shapes",
+              "locator": ""
+            },
+            {
+              "sourceId": "phet-molecule-polarity",
+              "locator": ""
+            }
+          ],
+          "quiz": {
+            "id": "chem-m2-l3-quiz",
+            "kind": "lesson",
+            "passThreshold": 0.8,
+            "questionCount": null,
+            "questions": [
+              {
+                "id": "chem-m2-l3-q1",
+                "type": "mcq",
+                "prompt": "What is the shape of methane, CH₄?",
+                "options": [
+                  "Linear",
+                  "Trigonal planar",
+                  "Tetrahedral",
+                  "Bent"
+                ],
+                "answer": "Tetrahedral",
+                "explanation": "Four bonds and no lone pairs point to the corners of a tetrahedron.",
+                "objectiveId": "chem-m2-o4",
+                "difficulty": "easy"
+              },
+              {
+                "id": "chem-m2-l3-q2",
+                "type": "mcq",
+                "prompt": "A central atom has two bonds and two lone pairs. What is the molecule's shape?",
+                "options": [
+                  "Linear",
+                  "Bent",
+                  "Trigonal pyramidal",
+                  "Tetrahedral"
+                ],
+                "answer": "Bent",
+                "explanation": "Four electron groups, two of them lone pairs, leave the three atoms in a bent shape, like water.",
+                "objectiveId": "chem-m2-o4",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m2-l3-q3",
+                "type": "mcq",
+                "prompt": "Why is CO₂ nonpolar even though its C=O bonds are polar?",
+                "options": [
+                  "Carbon and oxygen have equal electronegativity",
+                  "It's linear, so the bond polarities cancel",
+                  "It has lone pairs on carbon",
+                  "It's an ionic compound"
+                ],
+                "answer": "It's linear, so the bond polarities cancel",
+                "explanation": "The two bonds pull in exactly opposite directions.",
+                "objectiveId": "chem-m2-o5",
+                "difficulty": "medium"
+              },
+              {
+                "id": "chem-m2-l3-q4",
+                "type": "mcq",
+                "prompt": "Which of these dissolves best in water?",
+                "options": [
+                  "Cooking oil",
+                  "Table salt",
+                  "Candle wax",
+                  "Gasoline"
+                ],
+                "answer": "Table salt",
+                "explanation": "Polar water dissolves ionic and polar substances. The others are nonpolar.",
+                "objectiveId": "chem-m2-o5",
+                "difficulty": "medium"
+              }
+            ]
+          },
+          "cards": [
+            {
+              "id": "chem-m2-l3-c1",
+              "type": "cloze",
+              "front": "VSEPR theory: the electron groups around a central atom {{c1::repel each other and spread as far apart as possible}}.",
+              "back": "A double or triple bond counts as one group.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c2",
+              "type": "basic",
+              "front": "What shape and bond angle do 2 electron groups with no lone pairs give?",
+              "back": "Linear, 180°, as in CO₂.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c3",
+              "type": "basic",
+              "front": "What shape and bond angle do 3 electron groups with no lone pairs give?",
+              "back": "Trigonal planar, 120°, as in BF₃.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c4",
+              "type": "basic",
+              "front": "What shape and bond angle do 4 electron groups with no lone pairs give?",
+              "back": "Tetrahedral, 109.5°, as in CH₄.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c5",
+              "type": "basic",
+              "front": "What is the shape of NH₃, and why?",
+              "back": "Trigonal pyramidal, about 107°: four electron groups, one of them a lone pair.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c6",
+              "type": "basic",
+              "front": "What is the shape of H₂O, and why?",
+              "back": "Bent, about 104.5°: four electron groups, two of them lone pairs.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c7",
+              "type": "basic",
+              "front": "When is a molecule polar?",
+              "back": "When its bond polarities don't cancel because of its shape, as in bent H₂O.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c8",
+              "type": "basic",
+              "front": "Why is CO₂ nonpolar?",
+              "back": "It's linear, so its two polar C=O bonds pull in opposite directions and cancel.",
+              "tags": [],
+              "imageUrl": null
+            },
+            {
+              "id": "chem-m2-l3-c9",
+              "type": "cloze",
+              "front": "The rule of thumb for what dissolves in what is \"{{c1::like dissolves like}}\".",
+              "back": "Polar water dissolves salt and sugar, but not oil.",
+              "tags": [],
+              "imageUrl": null
+            }
+          ],
+          "rubric": null
+        }
+      ],
+      "gateQuiz": {
+        "id": "chem-m2-gate",
+        "kind": "gate",
+        "passThreshold": 0.8,
+        "questionCount": 10,
+        "questions": [
+          {
+            "id": "chem-m2-g01",
+            "type": "mcq",
+            "prompt": "Which pair of elements is most likely to share electrons in a covalent bond?",
+            "options": [
+              "Na and Cl",
+              "Mg and O",
+              "C and H",
+              "K and F"
+            ],
+            "answer": "C and H",
+            "explanation": "Carbon and hydrogen are both nonmetals with similar electronegativity. The other pairs are a metal and a nonmetal.",
+            "objectiveId": "chem-m2-o1",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m2-g02",
+            "type": "mcq",
+            "prompt": "Electronegativity generally increases:",
+            "options": [
+              "Down a group and to the right across a period",
+              "Up a group and to the right across a period",
+              "Down a group and to the left across a period",
+              "Up a group and to the left across a period"
+            ],
+            "answer": "Up a group and to the right across a period",
+            "explanation": "That's why fluorine, at the upper right, is the most electronegative element.",
+            "objectiveId": "chem-m2-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g03",
+            "type": "mcq",
+            "prompt": "In an H–Cl bond, which atom carries the partial negative charge?",
+            "options": [
+              "H",
+              "Cl",
+              "Neither; the sharing is equal"
+            ],
+            "answer": "Cl",
+            "explanation": "Chlorine is more electronegative, so it pulls the shared electrons closer.",
+            "objectiveId": "chem-m2-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g04",
+            "type": "mcq",
+            "prompt": "Two bonded atoms differ in electronegativity by 2.1. What kind of bond is it most likely to be?",
+            "options": [
+              "Nonpolar covalent",
+              "Polar covalent",
+              "Ionic"
+            ],
+            "answer": "Ionic",
+            "explanation": "Differences above about 1.8 mean one atom effectively takes the electrons.",
+            "objectiveId": "chem-m2-o1",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g05",
+            "type": "mcq",
+            "prompt": "What is the formula of magnesium oxide, made of Mg²⁺ and O²⁻?",
+            "options": [
+              "MgO",
+              "Mg₂O",
+              "MgO₂",
+              "Mg₂O₂"
+            ],
+            "answer": "MgO",
+            "explanation": "One +2 and one −2 already cancel.",
+            "objectiveId": "chem-m2-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m2-g06",
+            "type": "mcq",
+            "prompt": "What is the formula of sodium sulfide, made of Na⁺ and S²⁻?",
+            "options": [
+              "NaS",
+              "Na₂S",
+              "NaS₂",
+              "Na₂S₂"
+            ],
+            "answer": "Na₂S",
+            "explanation": "Two Na⁺ (+2) balance one S²⁻ (−2).",
+            "objectiveId": "chem-m2-o2",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m2-g07",
+            "type": "mcq",
+            "prompt": "Barium (group 2) and chlorine (group 17) form which compound?",
+            "options": [
+              "BaCl",
+              "BaCl₂",
+              "Ba₂Cl",
+              "BaCl₃"
+            ],
+            "answer": "BaCl₂",
+            "explanation": "Barium forms Ba²⁺ and chlorine forms Cl⁻, so one Ba²⁺ needs two Cl⁻.",
+            "objectiveId": "chem-m2-o2",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g08",
+            "type": "mcq",
+            "prompt": "What is the formula of aluminum oxide?",
+            "options": [
+              "AlO",
+              "Al₂O₃",
+              "Al₃O₂",
+              "AlO₃"
+            ],
+            "answer": "Al₂O₃",
+            "explanation": "Two Al³⁺ (+6) balance three O²⁻ (−6).",
+            "objectiveId": "chem-m2-o2",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g09",
+            "type": "mcq",
+            "prompt": "How many valence electrons does the ammonium ion, NH₄⁺, have?",
+            "options": [
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "answer": "8",
+            "explanation": "Nitrogen has 5 and the hydrogens have 4, and the positive charge removes 1: 5 + 4 − 1 = 8.",
+            "objectiveId": "chem-m2-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g10",
+            "type": "mcq",
+            "prompt": "How many bonds does a hydrogen atom form in a Lewis structure?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "answer": "1",
+            "explanation": "Hydrogen is full with 2 electrons, which is one shared pair.",
+            "objectiveId": "chem-m2-o3",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m2-g11",
+            "type": "mcq",
+            "prompt": "In the Lewis structure of O₂, how many bonds join the two oxygen atoms?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "answer": "2",
+            "explanation": "O₂ has 12 valence electrons. A double bond plus two lone pairs on each oxygen gives both an octet.",
+            "objectiveId": "chem-m2-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g12",
+            "type": "mcq",
+            "prompt": "You've placed every electron, but the central atom has only 6. What should you do?",
+            "options": [
+              "Add two more electrons",
+              "Move a lone pair from an outer atom to form a double bond",
+              "Remove an outer atom",
+              "Leave it, since 6 is fine for every atom"
+            ],
+            "answer": "Move a lone pair from an outer atom to form a double bond",
+            "explanation": "The electron count is fixed, so the fix is to share more of them.",
+            "objectiveId": "chem-m2-o3",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g13",
+            "type": "mcq",
+            "prompt": "What is the shape of BF₃, which has three bonds and no lone pairs on boron?",
+            "options": [
+              "Trigonal pyramidal",
+              "Trigonal planar",
+              "T-shaped",
+              "Tetrahedral"
+            ],
+            "answer": "Trigonal planar",
+            "explanation": "Three electron groups with no lone pairs spread out flat, 120° apart.",
+            "objectiveId": "chem-m2-o4",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m2-g14",
+            "type": "mcq",
+            "prompt": "What is the bond angle in a linear molecule such as CO₂?",
+            "options": [
+              "90°",
+              "109.5°",
+              "120°",
+              "180°"
+            ],
+            "answer": "180°",
+            "explanation": "Two electron groups point in opposite directions.",
+            "objectiveId": "chem-m2-o4",
+            "difficulty": "easy"
+          },
+          {
+            "id": "chem-m2-g15",
+            "type": "mcq",
+            "prompt": "Which molecule is trigonal pyramidal?",
+            "options": [
+              "CH₄",
+              "NH₃",
+              "H₂O",
+              "CO₂"
+            ],
+            "answer": "NH₃",
+            "explanation": "Ammonia has three bonds and one lone pair on nitrogen.",
+            "objectiveId": "chem-m2-o4",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g16",
+            "type": "mcq",
+            "prompt": "Why is water's bond angle, about 104.5°, smaller than 109.5°?",
+            "options": [
+              "The hydrogen atoms attract each other",
+              "Lone pairs repel more strongly than bonds",
+              "Oxygen forms a double bond",
+              "Water is linear"
+            ],
+            "answer": "Lone pairs repel more strongly than bonds",
+            "explanation": "Oxygen's two lone pairs push the two bonds closer together.",
+            "objectiveId": "chem-m2-o4",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g17",
+            "type": "mcq",
+            "prompt": "Which molecule is nonpolar?",
+            "options": [
+              "H₂O",
+              "NH₃",
+              "CH₄",
+              "HCl"
+            ],
+            "answer": "CH₄",
+            "explanation": "Methane is a symmetric tetrahedron with identical C–H bonds, so nothing pulls one way.",
+            "objectiveId": "chem-m2-o5",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g18",
+            "type": "mcq",
+            "prompt": "A molecule's identical polar bonds are arranged symmetrically around the central atom, with no lone pairs. The molecule is:",
+            "options": [
+              "Polar",
+              "Nonpolar",
+              "Ionic"
+            ],
+            "answer": "Nonpolar",
+            "explanation": "Symmetric pulls cancel out.",
+            "objectiveId": "chem-m2-o5",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g19",
+            "type": "mcq",
+            "prompt": "Which molecule is polar?",
+            "options": [
+              "CO₂",
+              "BF₃",
+              "NH₃",
+              "CH₄"
+            ],
+            "answer": "NH₃",
+            "explanation": "Ammonia's pyramid shape means its polar N–H bonds don't cancel.",
+            "objectiveId": "chem-m2-o5",
+            "difficulty": "medium"
+          },
+          {
+            "id": "chem-m2-g20",
+            "type": "mcq",
+            "prompt": "Why doesn't cooking oil mix with water?",
+            "options": [
+              "Oil is ionic",
+              "Oil is nonpolar and water is polar",
+              "Water is nonpolar",
+              "Oil is denser than water"
+            ],
+            "answer": "Oil is nonpolar and water is polar",
+            "explanation": "Like dissolves like, and oil and water aren't alike.",
+            "objectiveId": "chem-m2-o5",
+            "difficulty": "easy"
+          }
+        ]
+      },
+      "contentStatus": "ready"
+    },
+    {
+      "id": "chem-m3",
+      "order": 3,
+      "title": "Reactions and amounts",
+      "summary": "Balancing equations, counting atoms by the mole, and predicting how much product a reaction makes.",
+      "objectives": [
+        {
+          "id": "chem-m3-o1",
+          "text": "Balance chemical equations so that atoms of each element are conserved.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m3-o2",
+          "text": "Convert between mass, moles and number of particles using molar mass and Avogadro's number.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m3-o3",
+          "text": "Solve mass-to-mass stoichiometry problems and identify the limiting reactant.",
+          "bloomLevel": "apply"
+        },
+        {
+          "id": "chem-m3-o4",
+          "text": "Calculate the percent yield of a reaction.",
+          "bloomLevel": "apply"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "chem-m3-l1",
+          "kind": "read",
+          "title": "Writing and balancing equations",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "chem-m3-o1"
+          ],
+          "bodyMarkdown": null,
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§4.1"
+            },
+            {
+              "sourceId": "phet-balancing-equations",
+              "locator": ""
+            }
+          ],
+          "quiz": null,
+          "cards": [],
+          "rubric": null
+        },
+        {
+          "id": "chem-m3-l2",
+          "kind": "read",
+          "title": "The mole",
+          "estMinutes": 20,
+          "objectiveIds": [
+            "chem-m3-o2"
+          ],
+          "bodyMarkdown": null,
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§3.1"
+            },
+            {
+              "sourceId": "yt-cc-stoichiometry",
+              "locator": "0:00–12:47"
+            }
+          ],
+          "quiz": null,
+          "cards": [],
+          "rubric": null
+        },
+        {
+          "id": "chem-m3-l3",
+          "kind": "practice",
+          "title": "Stoichiometry problems",
+          "estMinutes": 25,
+          "objectiveIds": [
+            "chem-m3-o3",
+            "chem-m3-o4"
+          ],
+          "bodyMarkdown": null,
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§4.3"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§4.4"
+            },
+            {
+              "sourceId": "phet-reactants-products",
+              "locator": ""
+            }
+          ],
+          "quiz": null,
+          "cards": [],
+          "rubric": null
+        },
+        {
+          "id": "chem-m3-l4",
+          "kind": "project",
+          "title": "Capstone problem set",
+          "estMinutes": 30,
+          "objectiveIds": [
+            "chem-m3-o1",
+            "chem-m3-o2",
+            "chem-m3-o3",
+            "chem-m3-o4"
+          ],
+          "bodyMarkdown": null,
+          "isAIWritten": false,
+          "sourceRefs": [
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§4.1"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§3.1"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§4.3"
+            },
+            {
+              "sourceId": "openstax-chem2e",
+              "locator": "§4.4"
+            }
+          ],
+          "quiz": null,
+          "cards": [],
+          "rubric": null
+        }
+      ],
+      "gateQuiz": null,
+      "contentStatus": "pending"
+    }
+  ],
+  "sources": [
+    {
+      "id": "openstax-chem2e",
+      "kind": "textbook",
+      "title": "Chemistry 2e",
+      "authors": [
+        "Paul Flowers",
+        "Klaus Theopold",
+        "Richard Langley",
+        "William R. Robinson"
+      ],
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "provider": "openstax",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [
+        "§1.2",
+        "§2.1",
+        "§2.3",
+        "§2.5",
+        "§3.1",
+        "§4.1",
+        "§4.3",
+        "§4.4",
+        "§6.4",
+        "§7.1",
+        "§7.2",
+        "§7.3",
+        "§7.6"
+      ],
+      "sectionUrls": {
+        "§1.2": "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter",
+        "§2.1": "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory",
+        "§2.3": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+        "§2.5": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+        "§3.1": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept",
+        "§4.1": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+        "§4.3": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+        "§4.4": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields",
+        "§6.4": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+        "§7.1": "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding",
+        "§7.2": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
+        "§7.3": "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures",
+        "§7.6": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+      },
+      "aiSummary": "A free, peer-reviewed introductory college chemistry textbook from Rice University's OpenStax. This course follows its chapters on atoms, bonding and reactions.",
+      "isCore": true
+    },
+    {
+      "id": "phet-build-an-atom",
+      "kind": "simulation",
+      "title": "Build an Atom",
+      "authors": [
+        "PhET Interactive Simulations, University of Colorado Boulder"
+      ],
+      "url": "https://phet.colorado.edu/en/simulations/build-an-atom",
+      "provider": "phet",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "Add protons, neutrons and electrons and watch the element, charge and mass number change.",
+      "isCore": false
+    },
+    {
+      "id": "phet-isotopes",
+      "kind": "simulation",
+      "title": "Isotopes and Atomic Mass",
+      "authors": [
+        "PhET Interactive Simulations, University of Colorado Boulder"
+      ],
+      "url": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+      "provider": "phet",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "Build isotopes and mix them to see how natural abundance sets the average atomic mass.",
+      "isCore": false
+    },
+    {
+      "id": "phet-molecule-shapes",
+      "kind": "simulation",
+      "title": "Molecule Shapes",
+      "authors": [
+        "PhET Interactive Simulations, University of Colorado Boulder"
+      ],
+      "url": "https://phet.colorado.edu/en/simulations/molecule-shapes",
+      "provider": "phet",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "Add bonds and lone pairs to a central atom and see the VSEPR shape and bond angles.",
+      "isCore": false
+    },
+    {
+      "id": "phet-molecule-polarity",
+      "kind": "simulation",
+      "title": "Molecule Polarity",
+      "authors": [
+        "PhET Interactive Simulations, University of Colorado Boulder"
+      ],
+      "url": "https://phet.colorado.edu/en/simulations/molecule-polarity",
+      "provider": "phet",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "Change electronegativity and shape to see when bond polarities cancel.",
+      "isCore": false
+    },
+    {
+      "id": "phet-balancing-equations",
+      "kind": "simulation",
+      "title": "Balancing Chemical Equations",
+      "authors": [
+        "PhET Interactive Simulations, University of Colorado Boulder"
+      ],
+      "url": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations",
+      "provider": "phet",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "Balance equations by adjusting coefficients and counting atoms on each side.",
+      "isCore": false
+    },
+    {
+      "id": "phet-reactants-products",
+      "kind": "simulation",
+      "title": "Reactants, Products and Leftovers",
+      "authors": [
+        "PhET Interactive Simulations, University of Colorado Boulder"
+      ],
+      "url": "https://phet.colorado.edu/en/simulations/reactants-products-and-leftovers",
+      "provider": "phet",
+      "access": "freeFullText",
+      "license": "CC BY 4.0",
+      "sections": [],
+      "sectionUrls": {},
+      "aiSummary": "See limiting reactants and leftovers by making sandwiches, then molecules.",
+      "isCore": false
+    },
+    {
+      "id": "yt-cc-nucleus",
+      "kind": "video",
+      "title": "The Nucleus: Crash Course Chemistry #1",
+      "authors": [
+        "CrashCourse"
+      ],
+      "url": "https://www.youtube.com/watch?v=FSyAehMdpyI",
+      "provider": "youtube",
+      "access": "freeFullText",
+      "license": "Standard YouTube License (embedded, not stored)",
+      "sections": [
+        "0:00–10:11"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "Protons, neutrons, isotopes and what holds the nucleus together.",
+      "isCore": false
+    },
+    {
+      "id": "yt-cc-periodic-table",
+      "kind": "video",
+      "title": "The Periodic Table: Crash Course Chemistry #4",
+      "authors": [
+        "CrashCourse"
+      ],
+      "url": "https://www.youtube.com/watch?v=0RRVV4Diomg",
+      "provider": "youtube",
+      "access": "freeFullText",
+      "license": "Standard YouTube License (embedded, not stored)",
+      "sections": [
+        "0:00–11:21"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "How Mendeleev built the periodic table and what its layout says about the elements.",
+      "isCore": false
+    },
+    {
+      "id": "yt-cc-bonds",
+      "kind": "video",
+      "title": "Atomic Hook-Ups - Types of Chemical Bonds: Crash Course Chemistry #22",
+      "authors": [
+        "CrashCourse"
+      ],
+      "url": "https://www.youtube.com/watch?v=QXT4OVM4vXI",
+      "provider": "youtube",
+      "access": "freeFullText",
+      "license": "Standard YouTube License (embedded, not stored)",
+      "sections": [
+        "0:00–9:45"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "Ionic, covalent and metallic bonds and where each comes from.",
+      "isCore": false
+    },
+    {
+      "id": "yt-cc-polarity",
+      "kind": "video",
+      "title": "Polar & Non-Polar Molecules: Crash Course Chemistry #23",
+      "authors": [
+        "CrashCourse"
+      ],
+      "url": "https://www.youtube.com/watch?v=PVL24HAesnc",
+      "provider": "youtube",
+      "access": "freeFullText",
+      "license": "Standard YouTube License (embedded, not stored)",
+      "sections": [
+        "0:00–10:45"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "Electronegativity, bond polarity and molecular shape.",
+      "isCore": false
+    },
+    {
+      "id": "yt-cc-lewis",
+      "kind": "video",
+      "title": "Bonding Models and Lewis Structures: Crash Course Chemistry #24",
+      "authors": [
+        "CrashCourse"
+      ],
+      "url": "https://www.youtube.com/watch?v=a8LF7JEb0IA",
+      "provider": "youtube",
+      "access": "freeFullText",
+      "license": "Standard YouTube License (embedded, not stored)",
+      "sections": [
+        "0:00–11:38"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "Drawing Lewis structures and what they can and can't tell you.",
+      "isCore": false
+    },
+    {
+      "id": "yt-cc-stoichiometry",
+      "kind": "video",
+      "title": "Stoichiometry - Chemistry for Massive Creatures: Crash Course Chemistry #6",
+      "authors": [
+        "CrashCourse"
+      ],
+      "url": "https://www.youtube.com/watch?v=UL1jmJaUkaQ",
+      "provider": "youtube",
+      "access": "freeFullText",
+      "license": "Standard YouTube License (embedded, not stored)",
+      "sections": [
+        "0:00–12:47"
+      ],
+      "sectionUrls": {},
+      "aiSummary": "Moles, molar mass and using balanced equations to predict amounts.",
+      "isCore": false
+    }
+  ],
+  "placement": null,
+  "buildReport": {
+    "warnings": [],
+    "rejectedSources": [],
+    "tokens": {
+      "in": 0,
+      "out": 0
+    },
+    "stages": []
+  }
+}
