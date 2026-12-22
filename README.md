@@ -8,14 +8,14 @@ An iPhone app that turns any subject into a structured course with spaced review
 
 ## Status
 
-M0 (Foundations) is done locally. CI runs once the repo is pushed to GitHub.
+M0 (Foundations) is done.
 
 | M0 item | State |
 | --- | --- |
 | Monorepo layout; Xcode project builds; `docker compose up` starts api, worker, postgres, redis | Done |
 | Token auth, `GET /health`, `GET /v1/providers` (Claude only) | Done |
 | Settings saves server URL and token; Test connection succeeds and fails clearly | Done (UI tests against the mock API, hosted test against the real server) |
-| CI runs `pytest` and the iOS unit tests | Workflow written (`.github/workflows/ci.yml`); not run yet |
+| CI runs `pytest` and the iOS unit tests | Done: [GitHub Actions](https://github.com/CorpLynx/polymath/actions) runs the backend checks and the full iOS scheme on the simulator |
 
 ## Layout
 
