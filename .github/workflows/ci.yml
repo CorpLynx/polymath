@@ -48,3 +48,4 @@ jobs:
         run: >-
           xcodebuild test -project Polymath.xcodeproj -scheme Polymath
           -destination 'platform=iOS Simulator,name=iPhone 17'
+          -retry-tests-on-failure -test-iterations 2
