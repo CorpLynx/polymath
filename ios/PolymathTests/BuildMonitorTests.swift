@@ -65,12 +65,24 @@ import Testing
     @Test func aBuildGoneFromTheServerRemovesItsDraftAndSaysWhy() async throws {
         let f = try fixture()
         let draftID = f.store.createDraft(for: brief, jobID: "mock-gone").id
-        f.monitor.followAll()
+        f.monitor.started("mock-gone")
         try await waitUntil("the draft to expire") { f.monitor.expiredDrafts[draftID] != nil }
         #expect(f.monitor.expiredDrafts[draftID] == "Organic chemistry")
         #expect(f.store.drafts().isEmpty)
         f.monitor.forgetExpired(draftID)
         #expect(f.monitor.expiredDrafts.isEmpty)
+    }
+
+    /// A draft that arrived through iCloud from another iPhone, whose server token can see the build and this
+    /// one's can't. Deleting it here would delete it there too, mid-build.
+    @Test func aDraftSyncedFromAnotherDeviceIsKeptWhenThisServerDoesNotKnowIt() async throws {
+        let f = try fixture()
+        f.store.createDraft(for: brief, jobID: "mock-gone")
+        f.monitor.followAll()
+        try await waitUntil("the build to stop trying") {
+            if case .failed = f.monitor.build("mock-gone")?.connection { true } else { false }
+        }
+        #expect(f.store.drafts().count == 1 && f.monitor.expiredDrafts.isEmpty)
     }
 
     @Test func retryFromTheFailedStageContinuesUnderTheNewJobID() async throws {

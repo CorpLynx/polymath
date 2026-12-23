@@ -50,6 +50,7 @@
 		C1C196F53D5A86C85A2654D2 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9205025D4592360D220A779 /* RootTabView.swift */; };
 		C3CD50DC5C8B744F4A1E8CE9 /* PolymathCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3223B79CE33CDA463FF43C5B /* PolymathCore */; };
 		CD8EE10E42A844F2F3B888EC /* CourseReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CB2FB606B0E1DE96AE58FF /* CourseReviewView.swift */; };
+		CF3BFFEA0C25B391F183ECE7 /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B62434A4D260FEEA20D7A6F /* SyncMonitor.swift */; };
 		D0B0872E4FFC85847FB1A918 /* ReviewQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07E9FA1741312932A4E68ED /* ReviewQueueView.swift */; };
 		D5E75D77EF59D98DB96F2FB4 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C1079804EAC6397D4B86DF /* Components.swift */; };
 		D9054E55B89D65A878EFF400 /* LessonWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190AB45841A0E38AE3891C27 /* LessonWebView.swift */; };
@@ -111,6 +112,7 @@
 		611DCFBF60F690051826D14C /* BuilderUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuilderUITests.swift; sourceTree = "<group>"; };
 		63A190431ADFCDACCC19FC49 /* PolymathApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolymathApp.swift; sourceTree = "<group>"; };
 		65C9E8DE3D68DA9F7D821CE4 /* BriefFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefFormView.swift; sourceTree = "<group>"; };
+		6B62434A4D260FEEA20D7A6F /* SyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMonitor.swift; sourceTree = "<group>"; };
 		6D234F7F60DCD80E9C0B98A8 /* FlashcardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardView.swift; sourceTree = "<group>"; };
 		6E3FDFCF5E696AB6C0E2C1B8 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 		6F09DA847B1A9CEC70827E48 /* CourseCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseCard.swift; sourceTree = "<group>"; };
@@ -335,6 +337,7 @@
 				985D68228E60C6805850E975 /* BuildMonitor.swift */,
 				F969E36EEF1BA5B221F76CFD /* BuildNotifications.swift */,
 				B7E0DA0717C01BE6C13FA6D1 /* NotificationService.swift */,
+				6B62434A4D260FEEA20D7A6F /* SyncMonitor.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -449,16 +452,16 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					5D87C8323DF5FC4779153217 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = LXU355Z8Z9;
 						ProvisioningStyle = Automatic;
 						TestTargetID = E3BE7895E1A5929B725C9D1A;
 					};
 					DAD77EEC7D89B0D9F767E5F2 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = LXU355Z8Z9;
 						ProvisioningStyle = Automatic;
 					};
 					E3BE7895E1A5929B725C9D1A = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = LXU355Z8Z9;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -553,6 +556,7 @@
 				FA8BDA863F020CDECE16A216 /* SettingsView.swift in Sources */,
 				AFA6B365D7EA6E1F7EF875BA /* StudySettingsSection.swift in Sources */,
 				621FF3FF7A5059FCA4127519 /* StudyView.swift in Sources */,
+				CF3BFFEA0C25B391F183ECE7 /* SyncMonitor.swift in Sources */,
 				5701E6FA5627AF2AF045EABF /* TestSeeds.swift in Sources */,
 				7D249C52EFD861833C46D196 /* TodayView.swift in Sources */,
 				53362C5C14D9035FDEBA50A2 /* TokenField.swift in Sources */,
@@ -625,7 +629,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = LXU355Z8Z9;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -696,7 +700,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = LXU355Z8Z9;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

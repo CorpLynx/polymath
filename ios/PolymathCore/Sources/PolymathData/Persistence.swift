@@ -4,8 +4,8 @@ import SwiftData
 
 /// Where the store lives and whether it syncs.
 public struct PersistenceConfiguration: Sendable {
-    /// App Group shared with the widget extension. When the app lacks the entitlement (no signing team yet),
-    /// the store falls back to the app's own Application Support folder.
+    /// App Group shared with the widget extension. When the app lacks the entitlement (for example a build
+    /// signed without a team), the store falls back to the app's own Application Support folder.
     public var appGroupID: String?
     /// CloudKit container, for example "iCloud.com.corplynx.polymath"; nil keeps the store on this device.
     public var cloudKitContainerID: String?
@@ -31,14 +31,6 @@ public struct PersistenceConfiguration: Sendable {
         return PersistenceConfiguration(appGroupID: value("PolymathAppGroup"),
                                         cloudKitContainerID: value("PolymathCloudKitContainer"))
     }
-}
-
-public enum SyncAvailability: Equatable, Sendable {
-    /// CloudKit isn't configured in this build (no paid developer team yet).
-    case notConfigured
-    /// Configured, but no iCloud account is signed in on this device.
-    case noAccount
-    case enabled
 }
 
 public enum Persistence {
@@ -84,10 +76,5 @@ public enum Persistence {
         for suffix in ["", "-shm", "-wal"] {
             try? FileManager.default.removeItem(atPath: path + suffix)
         }
-    }
-
-    public static func syncAvailability(_ config: PersistenceConfiguration) -> SyncAvailability {
-        guard config.cloudKitContainerID != nil else { return .notConfigured }
-        return FileManager.default.ubiquityIdentityToken == nil ? .noAccount : .enabled
     }
 }

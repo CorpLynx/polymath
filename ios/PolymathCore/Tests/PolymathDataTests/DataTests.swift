@@ -202,12 +202,51 @@ func makeStore() throws -> (Store, ModelContainer) {
         let ctx = container.mainContext
         let a = StudyDay(dayKey: "2026-12-21"), b = StudyDay(dayKey: "2026-12-21"), c = StudyDay(dayKey: "2026-12-22")
         a.minutes = 10; b.minutes = 5; b.cardsReviewed = 7
+        a.courseMinutes = ["x": 10]; b.courseMinutes = ["x": 2, "y": 3]; b.sessionsCompleted = 1
         [a, b, c].forEach(ctx.insert)
         try ctx.save()
         store.mergeDuplicateStudyDays()
         let days = try ctx.fetch(FetchDescriptor<StudyDay>(sortBy: [SortDescriptor(\.dayKey)]))
         #expect(days.map(\.dayKey) == ["2026-12-21", "2026-12-22"])
-        #expect(days[0].minutes == 15 && days[0].cardsReviewed == 7)
+        #expect(days[0].minutes == 15 && days[0].cardsReviewed == 7 && days[0].sessionsCompleted == 1)
+        #expect(days[0].courseMinutes == ["x": 12, "y": 3])
+    }
+
+    /// Two devices that see the same pair of rows must keep the same one, or each deletes the other's.
+    @Test func everyDeviceKeepsTheSameStudyDay() throws {
+        let ids = [UUID(), UUID()]
+        var kept: [UUID] = []
+        for order in [ids, ids.reversed()] {
+            let (store, container) = try makeStore()
+            for id in order {
+                let day = StudyDay(dayKey: "2026-12-21")
+                day.id = id
+                container.mainContext.insert(day)
+            }
+            try container.mainContext.save()
+            store.mergeDuplicateStudyDays()
+            kept += try container.mainContext.fetch(FetchDescriptor<StudyDay>()).map(\.id)
+        }
+        #expect(kept.count == 2 && kept[0] == kept[1])
+        #expect(kept[0] == ids.min { $0.uuidString < $1.uuidString })
+    }
+
+    @Test func aSecondSampleCourseFromSyncIsRemovedKeepingTheOldest() throws {
+        let (store, container) = try makeStore()
+        let ctx = container.mainContext
+        let local = try #require(try store.importSampleCourseIfNeeded(from: sampleCourseURL))
+        let package = try CoursePackage.decode(from: Data(contentsOf: sampleCourseURL))
+        let synced = try LivePackageImporter(status: .active, originKey: Store.sampleOriginKey)
+            .importPackage(package, into: ctx)
+        synced.createdAt = local.createdAt.addingTimeInterval(-86_400)  // imported a day earlier elsewhere
+        try ctx.save()
+        let lessonsPerCopy = local.allLessons.count
+        store.mergeSyncDuplicates()
+        let courses = try ctx.fetch(FetchDescriptor<Course>())
+        #expect(courses.map(\.id) == [synced.id])
+        #expect(try ctx.fetchCount(FetchDescriptor<Lesson>()) == lessonsPerCopy)
+        store.mergeSyncDuplicates()  // nothing left to merge
+        #expect(try ctx.fetchCount(FetchDescriptor<Course>()) == 1)
     }
 
     @Test func deletingACourseRemovesItsContent() throws {
@@ -225,6 +264,5 @@ func makeStore() throws -> (Store, ModelContainer) {
         let url = try Persistence.storeURL(PersistenceConfiguration(appGroupID: "group.not.entitled"))
         #expect(url.lastPathComponent == "Polymath.store")
         #expect(url.path(percentEncoded: false).contains("Application Support"))
-        #expect(Persistence.syncAvailability(PersistenceConfiguration()) == .notConfigured)
     }
 }

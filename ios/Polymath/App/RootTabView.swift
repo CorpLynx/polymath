@@ -74,7 +74,7 @@ struct RootTabView: View {
             guard scenePhase == .active else { return }
             // Every return to the foreground checks the builds in flight and resumes their event streams.
             builds.didBecomeActive()
-            store.mergeDuplicateStudyDays()
+            store.mergeSyncDuplicates()
             await NotificationService.reschedule(store: store)
             await serverStatus.check()
         }

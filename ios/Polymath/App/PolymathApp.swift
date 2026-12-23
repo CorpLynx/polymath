@@ -13,6 +13,7 @@ struct PolymathApp: App {
     @State private var serverStatus: ServerStatus
     @State private var activity = ActivityTracker()
     @State private var builds: BuildMonitor?
+    @State private var sync: SyncMonitor?
 
     init() {
         // The mock server's finished builds are the bundled sample course, retitled after the brief's topic.
@@ -26,11 +27,15 @@ struct PolymathApp: App {
         if case .ready(let store) = launch {
             _builds = State(initialValue: BuildMonitor(environment: environment,
                                                        credentials: { settings.savedCredentials }, store: store))
+            let sync = SyncMonitor(containerID: LaunchResult.configuration.cloudKitContainerID, store: store)
+            sync.start()
+            _sync = State(initialValue: sync)
         }
     }
 
     var body: some Scene {
         let builds = builds
+        let sync = sync
         WindowGroup {
             Group {
                 switch launch {
@@ -39,6 +44,7 @@ struct PolymathApp: App {
                         .environment(store)
                         .modelContainer(store.container)
                         .environment(builds)
+                        .environment(sync)
                         .environment(appDelegate.deepLinks)
                         .onAppear { activity.attach(store) }
                 case .failed(let message):
@@ -82,15 +88,20 @@ enum LaunchResult {
     case ready(Store)
     case failed(String)
 
+    /// The store from Info.plist (App Group, iCloud container), or in memory with `--in-memory-store`.
+    static var configuration: PersistenceConfiguration {
+        ProcessInfo.processInfo.arguments.contains("--in-memory-store") ? .inMemory : .fromBundle()
+    }
+
     @MainActor
     static func open(environment: AppEnvironment) -> LaunchResult {
         let arguments = ProcessInfo.processInfo.arguments
-        let config: PersistenceConfiguration = arguments.contains("--in-memory-store") ? .inMemory : .fromBundle()
+        let config = configuration
         do {
             if arguments.contains("--reset-data") { try Persistence.deleteStore(config) }
             let store = Store(container: try Persistence.makeContainer(config))
             try store.importSampleCourseIfNeeded(from: Bundle.main.url(forResource: "SampleCourse", withExtension: "json"))
-            store.mergeDuplicateStudyDays()
+            store.mergeSyncDuplicates()
             if arguments.contains("--skip-onboarding") {
                 store.completeOnboarding(dailyGoalMinutes: 20, reminderMinuteOfDay: nil)
             }

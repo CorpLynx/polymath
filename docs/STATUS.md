@@ -1,13 +1,13 @@
 # Where Polymath stands
 
-Paused on 2026-12-23, partway through M3. This file is the hand-off for picking back up; `DECISIONS.md` has the reasoning behind every choice.
+Partway through M3 (resumed 2026-12-23 after a pause). This file is the hand-off for picking back up; `DECISIONS.md` has the reasoning behind every choice.
 
 ## Done
 
 | Milestone | State |
 | --- | --- |
 | M0 Foundations | Done |
-| M1 Data, Courses and Lesson | Done except iCloud sync, which waits for the Apple Developer team to become active |
+| M1 Data, Courses and Lesson | Done. iCloud sync is on (team `LXU355Z8Z9`); the two-device check is still open |
 | M2 Study engine and Today | Done |
 | M3 Course builder v1 | Part done (below) |
 
@@ -45,7 +45,7 @@ Then M4 (tuning and adaptive content), M5 (tutor, grading, critique), M6 (more p
 
 ## Waiting on Brandon
 
-- **Apple Developer team** active in Xcode (Settings → Accounts). Then confirm creating the iCloud container `iCloud.com.corplynx.polymath`; it's permanent. Connect an iPhone for the two-device sync check.
+- **Two-device sync check:** needs two devices on the same iCloud account. Brandon's iPhone refuses app installs ("prohibited by ManagedConfiguration"), so it waits for TestFlight, or two simulators signed into iCloud. For now all iOS work is on the simulator.
 - **`ANTHROPIC_API_KEY`** in `~/src/polymath/backend/.env` on dev-vm, for real intake and builds. Optional: `YOUTUBE_API_KEY` and a Brave or Tavily key for video and web search.
 - **Model choice:** the spec's Claude 5.5 models are current, but `claude-sonnet-5-6` and `claude-opus-5-6` now exist. Stay on 5.5 or move to 5.6.
 
@@ -60,5 +60,5 @@ Then M4 (tuning and adaptive content), M5 (tutor, grading, critique), M6 (more p
 ## How to resume
 
 - **Backend:** run `scripts/sync-dev-vm.sh`, then `ssh dev-vm 'cd ~/src/polymath/backend && uv run pytest -q'`. Stack: `podman compose up -d` (add `--profile mock` for the FakeProvider API on 8001), then `podman image prune -f` after rebuilds.
-- **iOS:** use `scripts/ios-test.sh` and `scripts/ios-run.sh`. They build in a temporary folder and delete it. See README.
+- **iOS:** use `scripts/ios-test.sh` and `scripts/ios-run.sh` (`DEVICE=<udid>` for an iPhone). They build in a temporary folder and delete it. See README.
 - **Build products are never kept.** The rule is in `~/Desktop/repo/.kiro/steering/polymath-builds.md`.

@@ -132,10 +132,16 @@ final class StudyFlowUITests: XCTestCase {
         let web = app.webViews.firstMatch
         let paragraph = web.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Chemistry is the study of matter'")).firstMatch
         XCTAssertTrue(paragraph.waitForExistence(timeout: webTimeout))
-        paragraph.press(forDuration: 1.2)  // selects a word and shows the edit menu
         let highlight = app.menuItems["Highlight"].firstMatch
         let button = app.buttons["Highlight"].firstMatch
-        XCTAssertTrue(highlight.waitForExistence(timeout: 5) || button.exists, "Highlight is in the selection menu")
+        // A long press selects a word and shows the edit menu. On CI's slower simulators the first press
+        // sometimes selects nothing, so press once more before failing.
+        var menuShown = false
+        for _ in 0..<2 where !menuShown {
+            paragraph.press(forDuration: 1.2)
+            menuShown = highlight.waitForExistence(timeout: 5) || button.exists
+        }
+        XCTAssertTrue(menuShown, "Highlight is in the selection menu")
         (highlight.exists ? highlight : button).tap()
         sleep(1)
         snapshot(app, "highlighted")

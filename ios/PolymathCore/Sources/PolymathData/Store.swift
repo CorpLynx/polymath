@@ -172,21 +172,43 @@ public final class Store {
         return day
     }
 
-    /// Sync can create two rows for the same day on different devices; merge them by summing.
+    /// Sync can create two rows for the same day on different devices; merge them by summing. The row kept is
+    /// the same on every device (lowest id), otherwise two devices could each delete the other's row.
     public func mergeDuplicateStudyDays() {
-        guard let all = try? context.fetch(FetchDescriptor<StudyDay>(sortBy: [SortDescriptor(\.date)])) else { return }
+        guard let all = try? context.fetch(FetchDescriptor<StudyDay>()) else { return }
         var keep: [String: StudyDay] = [:]
-        for day in all {
+        for day in all.sorted(by: { $0.id.uuidString < $1.id.uuidString }) {
             if let first = keep[day.dayKey] {
                 first.minutes += day.minutes
+                first.courseMinutes.merge(day.courseMinutes, uniquingKeysWith: +)
                 first.cardsReviewed += day.cardsReviewed
                 first.lessonsCompleted += day.lessonsCompleted
+                first.sessionsCompleted += day.sessionsCompleted
                 context.delete(day)
             } else {
                 keep[day.dayKey] = day
             }
         }
         save()
+    }
+
+    /// Each device imports the sample course on first launch, so after sync there can be two. Keeps the oldest
+    /// (the one with the learner's progress, normally); ties go to the lowest id so every device agrees.
+    public func mergeDuplicateSampleCourses() {
+        let key = Self.sampleOriginKey
+        let descriptor = FetchDescriptor<Course>(predicate: #Predicate { $0.originKey == key })
+        guard let all = try? context.fetch(descriptor), all.count > 1 else { return }
+        let ordered = all.sorted { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
+        for duplicate in ordered.dropFirst() { context.delete(duplicate) }
+        save()
+    }
+
+    /// Collapses what sync can duplicate: the profile, study days and the sample course. Runs on launch, on each
+    /// return to the foreground and after changes arrive from iCloud.
+    public func mergeSyncDuplicates() {
+        _ = profile()
+        mergeDuplicateStudyDays()
+        mergeDuplicateSampleCourses()
     }
 
     // MARK: Saving

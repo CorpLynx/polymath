@@ -14,8 +14,8 @@ settings:
     MARKETING_VERSION: 0.1.0
     CURRENT_PROJECT_VERSION: 1
     SWIFT_VERSION: 6.0
-    # Set your Apple Developer team here (or in Xcode) before running on a device or adding iCloud.
-    DEVELOPMENT_TEAM: ""
+    # Brandon Richardson's paid (Individual) team. Simulator builds don't need its certificates or profiles.
+    DEVELOPMENT_TEAM: LXU355Z8Z9
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"  # iPhone app; iPad runs the iPhone layout (spec non-goal)
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -47,6 +47,11 @@ targets:
       path: Polymath/Polymath.entitlements
       properties:
         com.apple.security.application-groups: [group.com.corplynx.polymath]
+        # SwiftData syncs through this container's private database. CloudKit wakes the app with silent pushes,
+        # hence aps-environment (development here; Xcode switches it to production when archiving for TestFlight).
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.corplynx.polymath]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development
     info:
       path: Polymath/Info.plist
       properties:
@@ -64,18 +69,18 @@ targets:
           - CFBundleURLName: com.corplynx.polymath
             CFBundleURLSchemes: [polymath]
         # Background app refresh polls unfinished course builds and posts "Your course draft is ready" (until the
-        # backend sends APNs pushes). The identifier matches BuildBackground.refreshIdentifier.
-        UIBackgroundModes: [fetch]
+        # backend sends APNs pushes). The identifier matches BuildBackground.refreshIdentifier. CloudKit sync
+        # needs remote-notification to import changes while the app is in the background.
+        UIBackgroundModes: [fetch, remote-notification]
         BGTaskSchedulerPermittedIdentifiers: [com.corplynx.polymath.build-refresh]
         # Plain HTTP only to local-network servers (development); ServerAddress enforces the same rule.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Polymath connects to your course server when it runs on your local network.
         ITSAppUsesNonExemptEncryption: false
-        # Store location and sync. An empty container ID keeps data on the device; set it to
-        # iCloud.com.corplynx.polymath (and add the iCloud capability) once a paid developer team exists.
+        # Store location and sync. An empty container ID would keep data on the device.
         PolymathAppGroup: group.com.corplynx.polymath
-        PolymathCloudKitContainer: ""
+        PolymathCloudKitContainer: iCloud.com.corplynx.polymath
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath

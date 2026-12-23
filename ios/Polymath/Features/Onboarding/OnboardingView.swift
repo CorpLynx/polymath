@@ -13,6 +13,7 @@ struct OnboardingView: View {
     let onFinish: (OnboardingChoice) -> Void
     @Environment(Store.self) private var store
     @Environment(ServerSettingsModel.self) private var server
+    @Environment(SyncMonitor.self) private var sync: SyncMonitor?
     @State private var step: Step = .welcome
     @State private var welcomePage = 0
     @State private var dailyGoal = 20
@@ -177,10 +178,11 @@ struct OnboardingView: View {
     }
 
     private var syncNote: String? {
-        switch Persistence.syncAvailability(.fromBundle()) {
-        case .enabled: nil
-        case .noAccount: String(localized: "iCloud is off, so your courses and progress stay on this iPhone until you turn it on.")
-        case .notConfigured: String(localized: "Your courses and progress stay on this iPhone. iCloud sync isn't available in this version yet.")
+        switch sync?.status ?? .notConfigured {
+        case .on, .checking: nil
+        case .noAccount, .restricted, .temporarilyUnavailable:
+            String(localized: "iCloud is off, so your courses and progress stay on this iPhone until you turn it on.")
+        case .notConfigured: String(localized: "Your courses and progress stay on this iPhone.")
         }
     }
 }

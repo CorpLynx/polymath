@@ -8,6 +8,7 @@ struct StudySettingsSection: View {
     @Bindable var profile: LearnerProfile
     let store: Store
     @State private var notificationsDenied = false
+    @Environment(SyncMonitor.self) private var sync: SyncMonitor?
 
     private var reminderOn: Binding<Bool> {
         Binding(get: { profile.reminderMinuteOfDay != nil },
@@ -59,10 +60,13 @@ struct StudySettingsSection: View {
     }
 
     private var syncStatus: String {
-        switch Persistence.syncAvailability(.fromBundle()) {
-        case .enabled: String(localized: "On")
+        switch sync?.status ?? .notConfigured {
+        case .on: String(localized: "On")
+        case .checking: String(localized: "Checking…")
         case .noAccount: String(localized: "Off: sign in to iCloud")
-        case .notConfigured: String(localized: "Not available yet")
+        case .restricted: String(localized: "Off: iCloud is restricted on this iPhone")
+        case .temporarilyUnavailable: String(localized: "Paused: check iCloud in the Settings app")
+        case .notConfigured: String(localized: "Off: data stays on this iPhone")
         }
     }
 

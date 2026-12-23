@@ -39,7 +39,7 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 
 - **XcodeGen.** `ios/project.yml` generates `Polymath.xcodeproj`, and both are committed, so the project opens without XcodeGen installed. CI regenerates it and fails on any difference. A YAML spec diffs and merges cleanly, where a hand-edited `project.pbxproj` doesn't. XcodeGen is a build-time tool (MIT), not a package in the app.
 - **Bundle ID `com.corplynx.polymath`** is final. The iCloud container (`iCloud.com.corplynx.polymath`) and App Group (`group.com.corplynx.polymath`) are named after it.
-- **No entitlements yet.** iCloud, App Groups, Push and Background Modes need an Apple Developer team, and nothing in M0 uses them. They're added in M1 (iCloud, App Groups) and M7 (Push), with `DEVELOPMENT_TEAM` set in `project.yml`.
+- **No entitlements yet.** iCloud, App Groups, Push and Background Modes need an Apple Developer team, and nothing in M0 uses them. They're added in M1 (iCloud, App Groups) and M7 (Push), with `DEVELOPMENT_TEAM` set in `project.yml`. (Done for iCloud, App Groups and the push entitlement CloudKit needs; see the last section.)
 - **Widget extension deferred to M7**, where widgets and the Live Activity are built. App, unit test and UI test targets exist now.
 - **iPhone only** (`TARGETED_DEVICE_FAMILY = 1`), so iPad runs the iPhone layout as the spec says.
 - **App target uses main-actor default isolation and approachable concurrency**, Apple's defaults for new Xcode 26+ projects. PolymathCore stays nonisolated by default, with `@MainActor` marked where needed.
@@ -74,7 +74,7 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 - **Model IDs.** Every model has a local `id: UUID` (deep links, resume points). Items from a package also keep the backend's stable `packageID`, used to merge updates. The sample course is found by `Course.originKey == "sample:intro-chemistry"`, so it imports once, even across synced devices.
 - **Enums are stored as raw strings** (`statusRaw`, `kindRaw`) with typed accessors, because SwiftData predicates and CloudKit both handle plain strings reliably.
 - **CloudKit rules are tested, not assumed.** `CloudKitRulesTests` builds the Core Data model SwiftData generates and checks every attribute is optional or defaulted, every relationship is optional with an inverse and no `.deny` rule, there are no unique constraints, and critique images use external storage.
-- **Sync is off until a paid developer team exists.** `PolymathCloudKitContainer` in Info.plist is empty, so the store is local. Setting it to `iCloud.com.corplynx.polymath` (plus the iCloud capability and a team) turns on `.private` CloudKit sync with no code change. The two-device sync check can't run until then.
+- **Sync was off until a paid developer team existed.** `PolymathCloudKitContainer` in Info.plist was empty, so the store was local. It's on now; see "Paid developer team: iCloud sync" below.
 - **Store location.** The app has the App Group entitlement `group.com.corplynx.polymath` and stores in that container when the group is usable, falling back to Application Support when it isn't (no provisioning yet). The widget extension (M7) reads the same file.
 - **Lesson fields.** `position` is the scroll fraction. Video progress is a separate `watchedFraction`, because a watch lesson has both text and a video. `progress` is the furthest point reached, so scrolling back doesn't lower it.
 - **Store keeps its ModelContainer.** A `ModelContext` doesn't retain its container, and models trap if it's released, which the import tests caught.
@@ -199,3 +199,19 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
   - The brief form requires a goal but the backend's `Brief` doesn't.
   - The app treats a paused `needs_input` build as finished.
   - There's no Settings toggle for build notifications yet.
+
+## Paid developer team: iCloud sync
+
+- **Team `LXU355Z8Z9`** (Brandon Richardson, Individual) is set as `DEVELOPMENT_TEAM` in `project.yml`. It's the same ID the free Personal Team had. Signing is automatic. Simulator builds and CI need no certificates or profiles; device builds use `-allowProvisioningUpdates`, which registered the App ID, the App Group and the iCloud container.
+- **iCloud container `iCloud.com.corplynx.polymath`** (confirmed by the owner; containers can't be deleted). Entitlements: CloudKit service, the container, the App Group, and `aps-environment` (CloudKit wakes the app with silent pushes; Xcode switches it to production when archiving). Background modes are `fetch` and `remote-notification`.
+- **Account status comes from CloudKit** (`CKContainer.accountStatus`), not `FileManager.ubiquityIdentityToken`, which describes iCloud Drive and can be nil while CloudKit works. `SyncMonitor` rechecks on `CKAccountChanged`. Settings shows On, Checking, Off (no account or restricted) or Paused (iCloud needs attention in the Settings app).
+- **What sync can duplicate is merged the same way on every device,** because two devices that each delete a different copy would delete both:
+  - the profile: the oldest wins (as before);
+  - study days: summed into the row with the lowest `id`. StudyDay gained an `id` for this (SchemaV1 is still open; nothing is deployed). The merge now also sums per-course minutes and finished sessions, which it used to drop;
+  - the sample course, which every device imports on first launch: the oldest copy stays, ties go to the lowest id.
+  - The merge runs at launch, on each return to the foreground and 2 s after a burst of `NSPersistentStoreRemoteChange` notifications.
+- **Only the device that started a build deletes its draft when the server says the job is gone.** Drafts sync, but each device has its own token and the server only shows a token its own jobs, so a second device would otherwise delete the first one's draft mid-build. Job IDs started here are kept in UserDefaults (last 100); on another device the draft says "This build was started on another device. Review it there."
+- **Device builds work; installing on the owner's iPhone doesn't yet.** The first device build created the development certificate, registered the iPhone and made a team profile with iCloud (CloudKit, the container), the App Group and push. Installing then failed with "Installation on this device is prohibited by ManagedConfiguration", a restriction on that phone (Screen Time or a management profile), not a signing problem. Work stays on the simulator; TestFlight comes later. `DEVICE=<udid> scripts/ios-run.sh` builds, installs and launches on a device.
+- **UI test waits for CI:** the first Build asks for notification permission before starting, and CI's simulators can take more than 3 s to show that alert, so the tests wait up to 30 s for either the alert or the progress screen. The highlight test presses a second time if the edit menu doesn't appear.
+- **CloudKit environment:** development builds use the development environment, where SwiftData creates the record types as it syncs. The production schema is deployed before the first TestFlight build (spec, M7).
+

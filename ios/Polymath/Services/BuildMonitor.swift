@@ -76,6 +76,23 @@ final class BuildMonitor {
         tasks[jobID] = (token, task)
     }
 
+    /// Follows a build this iPhone just started or retried, and remembers that it started it.
+    func started(_ jobID: JobID) {
+        var ids = environment.defaults.stringArray(forKey: Self.startedHereKey) ?? []
+        if !ids.contains(jobID) { ids.append(jobID) }
+        environment.defaults.set(Array(ids.suffix(100)), forKey: Self.startedHereKey)
+        follow(jobID)
+    }
+
+    /// Drafts sync through iCloud, but each device has its own server token, and the server only shows a token
+    /// its own builds. So only the device that started a build may delete its draft when the server says it's gone;
+    /// otherwise a second iPhone would delete the first one's draft mid-build.
+    private static let startedHereKey = "builds.startedHere"
+
+    private func wasStartedHere(_ jobID: JobID) -> Bool {
+        environment.defaults.stringArray(forKey: Self.startedHereKey)?.contains(jobID) ?? false
+    }
+
     private func finished(_ jobID: JobID, token: UUID) {
         if tasks[jobID]?.token == token { tasks[jobID] = nil }
     }
@@ -117,7 +134,13 @@ final class BuildMonitor {
             } catch is CancellationError {
                 return
             } catch APIError.jobNotFound {
-                expire(jobID)
+                if wasStartedHere(jobID) {
+                    expire(jobID)
+                } else {
+                    update(jobID) {
+                        $0.connection = .failed(String(localized: "This build was started on another device. Review it there."))
+                    }
+                }
                 return
             } catch {
                 let apiError = error as? APIError ?? .unreachable(String(localized: "The server couldn't be reached."))
@@ -213,7 +236,7 @@ final class BuildMonitor {
         fresh.warnings = previous?.warnings ?? []
         fresh.status = .queued
         builds[newID] = fresh
-        follow(newID)
+        started(newID)
     }
 
     /// Follows a build again after it stopped trying, or fetches a package that failed to download.

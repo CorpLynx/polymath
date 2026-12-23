@@ -68,11 +68,6 @@ final class BuilderUITests: XCTestCase {
     }
 
     /// The system asks for notification permission right before the first build.
-    private func allowNotificationsIfAsked() {
-        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
-        if allow.waitForExistence(timeout: 3) { allow.tap() }
-    }
-
     /// Swipes up until the element is on screen (and not under the bottom bar).
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
         var swipes = 0
@@ -92,12 +87,18 @@ final class BuilderUITests: XCTestCase {
     private func startBuild(_ app: XCUIApplication) {
         XCTAssertTrue(app.textFields["brief.topic"].waitForExistence(timeout: 5))
         tapWhenReady(app.buttons["brief.build"])
-        allowNotificationsIfAsked()
-        // The progress screen, or already the review when the mock build is quick.
-        let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            self.element(app, "build.stage.brief").exists || app.buttons["review.accept"].exists
-        }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 10), .completed, "the build's progress")
+        // The first build asks for notification permission and starts once it's answered. CI's simulators can take
+        // well over 3 s to show that alert, so wait for whichever comes first: the alert, or the progress screen
+        // (or already the review when the mock build is quick).
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        let progressShown = { self.element(app, "build.stage.brief").exists || app.buttons["review.accept"].exists }
+        let either = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in allow.exists || progressShown() },
+                                               object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [either], timeout: 30), .completed, "the build's progress")
+        guard allow.exists else { return }
+        allow.tap()
+        let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in progressShown() }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 15), .completed, "the build's progress")
     }
 
     func testFullFlowFromIntakeToAnAcceptedCourse() {

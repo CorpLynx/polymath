@@ -77,6 +77,7 @@ Build products are never kept: the scripts below build in a temporary folder and
 
 ```sh
 scripts/ios-run.sh                 # build, install and launch on the iPhone 17 simulator
+DEVICE=<udid> scripts/ios-run.sh   # the same on a connected iPhone with Developer Mode on
 scripts/ios-test.sh                # package tests, renderer test, app and UI tests
 scripts/ios-test.sh core           # PolymathCore and PolymathData (swift test)
 scripts/ios-test.sh app -only-testing:PolymathUITests/StudyFlowUITests

@@ -232,6 +232,8 @@ public enum SchemaV1: VersionedSchema {
 
     /// One study day (see StudyCalendar). Duplicates from sync are merged by `dayKey`.
     @Model public final class StudyDay {
+        /// Breaks ties when duplicates are merged, so every device keeps the same row.
+        public var id: UUID = UUID()
         /// "yyyy-MM-dd" of the day the study day began.
         public var dayKey: String = ""
         public var date: Date = Date.now

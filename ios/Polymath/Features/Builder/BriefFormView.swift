@@ -247,7 +247,7 @@ struct BriefFormView: View {
             let request = StartBuildRequest(brief: brief, provider: store.profile().providerPreference)
             let jobID = try await environment.makeAPIClient(creds).startBuild(request)
             let draft = store.createDraft(for: brief, jobID: jobID)
-            builds.follow(jobID)
+            builds.started(jobID)
             router.buildPath.append(.build(draft.id))
             model.reset()
         } catch .invalidBrief(let problem) {
