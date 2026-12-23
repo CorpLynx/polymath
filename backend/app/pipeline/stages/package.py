@@ -75,19 +75,24 @@ def scrub_links(markdown: str) -> tuple[str, int]:
     return BARE_URL.sub(bare, text), removed
 
 
+FENCED = re.compile(r"^(`{3,}|~{3,}).*?^\1[ \t]*$", re.DOTALL | re.MULTILINE)
+QUOTED = re.compile(r"[“\"]([^”\"\n]{200,})[”\"]")
+
+
 def long_quotes(markdown: str) -> int:
-    """Block quotes and quoted passages of more than QUOTE_WORDS words."""
+    """Block quotes, and passages in quotation marks within one line, of more than QUOTE_WORDS words. Fenced
+    blocks don't count (checks and exercises are YAML full of quoted values)."""
+    prose = FENCED.sub("", markdown)
     count = 0
     block: list[str] = []
-    for line in [*markdown.splitlines(), ""]:
+    for line in [*prose.splitlines(), ""]:
         if line.lstrip().startswith(">"):
             block.append(line.lstrip()[1:])
             continue
         if len(" ".join(block).split()) > QUOTE_WORDS:
             count += 1
         block = []
-    count += sum(1 for q in re.findall(r"[“\"]([^”\"]{200,})[”\"]", markdown) if len(q.split()) > QUOTE_WORDS)
-    return count
+    return count + sum(1 for q in QUOTED.findall(prose) if len(q.split()) > QUOTE_WORDS)
 
 
 def risky_word(lesson: Lesson) -> str | None:

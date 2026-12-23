@@ -215,3 +215,45 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 - **UI test waits for CI:** the first Build asks for notification permission before starting, and CI's simulators can take more than 3 s to show that alert, so the tests wait up to 30 s for either the alert or the progress screen. The highlight test presses a second time if the edit menu doesn't appear.
 - **CloudKit environment:** development builds use the development environment, where SwiftData creates the record types as it syncs. The production schema is deployed before the first TestFlight build (spec, M7).
 
+
+## M3 part B: the build pipeline
+
+### Jobs and the worker
+
+- **One worker runs real and mock builds.** A job made by api-mock (`jobs.mock`) runs with the FakeProvider and fixed sources in the same worker. Rejected: a separate mock queue and worker service, which adds a compose service for no gain.
+- **Dispatch lives in the database.** A build waits as `queued` until one of its token's 2 slots is free, then it's handed to arq (`dispatched_at`, and `runs` goes up by one). The arq job id is `build:<job id>:<run>`. A worker run for an older run number does nothing, so a hand-off that went stale (30 minutes) can be redone safely. A cron dispatches every minute (after Redis was down, or a missed hand-off) and purges expired jobs and cache entries at 04:15 UTC.
+- **Retry keeps the job id** and moves `failed` or `needs_input` straight to `running` (the state machine has no way back to `queued`). It answers `rate_limited` when 2 builds already run, and 503 (with the job put back to `failed`) when the queue can't be reached.
+- **Each stage's output is saved** (`stage_outputs`), so a retry or a worker restart resumes at the first stage without one. A stage that raises runs once more; a second failure fails the job with `stage_failed`. Going over `MAX_BUILD_TOKENS` pauses it as `needs_input`, with no retry. Cancellation is checked between stages.
+- **Another token's job is `job_not_found`**, like a missing one. The app keeps drafts synced from another device instead of deleting them (see "Paid developer team" above).
+- **Worker limits:** 10 arq jobs at once, 45 minutes per run, 3 tries (a run that dies with the worker is run again and resumes).
+
+### Stages
+
+- **The archetype comes from keywords** in the topic, scope and goal, with no model call. Unrecognized subjects are conceptual (read-heavy). "language" alone isn't a keyword, because of "programming language".
+- **A new `gate_quiz` prompt** writes each module's gate pool. The spec's table has no gate prompt, and reusing lesson-quiz questions would let learners pass by memory. The gate draws 2 questions per objective (8 to 15), and the pool holds twice that.
+- **The server assigns every quiz, question, card, rubric and gate id** (`m1-l2-q3`, `m1-gate`, `m1-g4`), so ids are unique whatever the model wrote.
+- **Replies are checked as `package_check` will check them** (lesson format, citations, objectives, answers, cloze syntax, rubrics) inside the one repair call, so problems go back to the writer instead of failing the build at the end. `package_check` was split into `check_lesson` and `check_quiz` for this.
+- **Source policy on the server:** denylist and link checks before ranking (60 candidates at most, whole-course results first); `free_only` briefs drop "buy" books; exactly one core text, the ranker's unless it's a video, else the best free book-like source.
+- **Critic loop:** up to 2 fix rounds (3 critic calls). Issues about a module 1 lesson or its quiz, cards or rubric rewrite that lesson; gate issues rewrite the gate; anything else rewrites the outline, then all of module 1. `lesson_writer` and `outline` are now version 2, with a `revision_notes` input. Issues still open become "Review: …" warnings.
+- **Package rules:** links to denied sites are removed from lesson text, and denied sources and section links dropped; passages of more than 50 words in quotes or block quotes, citing sources that aren't openly licensed, become warnings; practice and project lessons that mention risky materials without a `safety` callout become warnings; any `package_check` error fails the stage.
+- **Mock builds use fixed sources** written in code (`app/sources/fixed.py`, from the sample course), because the Docker image doesn't contain `shared/`.
+
+### API and usage
+
+- **SSE is hand-written** on a StreamingResponse rather than sse-starlette (one less dependency, and the exact `: ping` format the app expects). The stream re-reads `job_events` at least every 5 s (the Redis bus wakes it sooner), pings after 15 s of quiet, ends after `done`, and ends at once for a finished build whose events were all seen.
+- **`GET /v1/builds/{id}/package` answers 409 `invalid_request` until the build succeeded**, and 406 `schema_unsupported` when `X-Client-Schema` isn't 1.
+- **Every model call is stored** in `model_usage` (builds, intake and placement, including repairs and failed calls) for `GET /v1/admin/usage`. Prices per model are in providers.yaml, copied from Anthropic's pricing page on 2026-12-23 (Sonnet 5.5 $2/$10, Opus 5.5 $4/$20, Haiku 5.5 $0.10/$0.50 per million tokens, web search $10 per 1,000).
+
+### Eval harness
+
+- **Builds run in-process** with the worker's stages and an in-memory store, without a database or queue.
+- **`--no-network`** uses the FakeProvider and fixed sources. It skips link fetching and the two topic checks (prerequisite order, critique lessons), because the FakeProvider writes the same generic course for every brief. CI runs it after pytest.
+- **The rubric** (`--rubric`) grades module 1's first written lesson with a new `eval_rubric` prompt on the planner role, a different role from the writer.
+- **Results** go to `backend/eval/results/<date>.json`; a second run on the same day replaces that day's file. Each run is compared with the newest other file.
+- **Not done yet:** the spec's "an eval case for every AI call" beyond the build prompts (intake, placement, tutor, grade, critique, cards). The FakeProvider fixtures cover them in tests.
+
+### Tooling
+
+- **`scripts/check-backend.sh`** runs every backend check on dev-vm and copies the formatter's changes back to the Mac.
+- **podman compose doesn't recreate containers after `--build`**; use `--force-recreate`.
+- **LM Studio wrote a first draft of the FakeProvider generators** (`app/providers/fake_fixtures/pipeline.py`: curriculum map, ranking, outline), reviewed and partly rewritten; the lesson, gate and critic generators and every test were written here.

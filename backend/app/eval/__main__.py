@@ -1,0 +1,110 @@
+"""Course quality evaluation. Run it before changing any prompt or model.
+
+    python -m app.eval run                     the five golden briefs with the configured provider
+    python -m app.eval run --no-network        FakeProvider and fixed sources, offline (the CI smoke run)
+    python -m app.eval run --provider anthropic --rubric --only photography writing-poetry
+
+Results go to backend/eval/results/<date>.json (or --out) and are compared with the previous run. The exit
+code is 0 only when every course builds and passes every check.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from app.config import Settings
+from app.eval.golden import by_name
+from app.eval.run import RESULTS_DIR, EvalSetup, build, compare, previous_results, summary, to_json
+from app.logs import configure_logging
+from app.providers.base import LLMProvider
+from app.providers.fake import FakeProvider
+from app.providers.registry import ProviderRegistry
+from app.sources import adapters_for
+from app.sources.base import SourceAdapter
+from app.sources.fixed import FixedSourcesAdapter
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python -m app.eval")
+    sub = parser.add_subparsers(dest="command", required=True)
+    run = sub.add_parser("run", help="build the golden briefs and check them")
+    run.add_argument("--provider", help="provider name (default: the server's default provider)")
+    run.add_argument("--no-network", action="store_true", help="FakeProvider and fixed sources, offline")
+    run.add_argument("--rubric", action="store_true", help="also grade each sample lesson with a model")
+    run.add_argument("--only", nargs="+", metavar="NAME", help="just these golden briefs")
+    run.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
+    return parser
+
+
+def eval_settings() -> Settings:
+    """The server's settings (keys, budget, providers.yaml). The harness never checks access tokens, so it
+    runs without TOKEN_HASH_SECRET."""
+    values: dict[str, Any] = {
+        "token_hash_secret": os.environ.get("TOKEN_HASH_SECRET") or "unused-by-the-eval-harness-00000000"
+    }
+    return Settings(**values)
+
+
+def _refuse(request: httpx.Request) -> httpx.Response:
+    raise RuntimeError(f"--no-network run tried to fetch {request.url}")
+
+
+async def _run(args: argparse.Namespace) -> int:
+    settings = eval_settings()
+    configure_logging("warning")
+    adapters: list[SourceAdapter]
+    provider: LLMProvider
+    if args.no_network:
+        provider_name, provider = "fake", FakeProvider()
+        adapters = [FixedSourcesAdapter()]
+        http = httpx.AsyncClient(transport=httpx.MockTransport(_refuse))
+    else:
+        router = ProviderRegistry.from_settings(settings).router(args.provider)
+        if router is None:
+            print(
+                "No AI provider is configured: set ANTHROPIC_API_KEY, or use --no-network.", file=sys.stderr
+            )
+            return 2
+        provider_name, provider = router.name, router
+        adapters = adapters_for(settings)
+        http = httpx.AsyncClient()
+    setup = EvalSetup(
+        settings=settings,
+        provider=provider,
+        adapters=adapters,
+        http=http,
+        network=not args.no_network,
+        mock_content=args.no_network,
+        rubric=args.rubric,
+    )
+    results = []
+    async with http:
+        for golden in by_name(args.only):
+            print(f"building {golden.name} ...", flush=True)
+            result, _ = await build(golden, setup)
+            results.append(result)
+    report = to_json(results, provider=provider_name, network=setup.network, today=date.today())
+    args.out.mkdir(parents=True, exist_ok=True)
+    path = args.out / f"{report['date']}.json"
+    previous = previous_results(args.out, path)
+    path.write_text(json.dumps(report, indent=2) + "\n")
+    print("\n".join([*summary(results), "", *compare(report, previous), "", f"Saved {path}"]))
+    return 0 if report["passed"] else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    return asyncio.run(_run(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

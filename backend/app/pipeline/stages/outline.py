@@ -63,13 +63,18 @@ def course_minutes(outline: Outline) -> int:
     return outline.lesson_minutes() + GATE_MINUTES * len(outline.modules)
 
 
+def _hours(minutes: int) -> str:
+    text = f"{minutes / 60:.1f}".removesuffix(".0")
+    return f"{text} hour" if text == "1" else f"{text} hours"
+
+
 def hours_warning(outline: Outline, available: int | None) -> str | None:
     minutes = course_minutes(outline)
     if available is None or minutes <= available:
         return None
     return (
-        f"The lessons need about {minutes / 60:.0f} hours, more than the {available / 60:.0f} hours you have "
-        "before your target date. Study a little longer each day or move the date."
+        f"The lessons need about {_hours(minutes)}, more than the {_hours(available)} you have before your "
+        "target date. Study a little longer each day or move the date."
     )
 
 

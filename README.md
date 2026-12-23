@@ -10,7 +10,7 @@ An iPhone app that turns any subject into a structured course with spaced review
 
 Current state and next steps: [`docs/STATUS.md`](docs/STATUS.md).
 
-M0 and M2 are done. M1 is done except iCloud sync, which waits for the Apple Developer team to become active.
+M0, M1 and M2 are done (iCloud sync is on; the two-device check is still open). M3 is done on the backend and in the app except a first build with a real Claude key.
 
 | M2 item | State |
 | --- | --- |
@@ -36,7 +36,7 @@ ios/PolymathTests/, ios/PolymathUITests/
 ios/PolymathCore/   Swift package: PolymathCore (networking, pure logic) and PolymathData (SwiftData, Store)
 ios/LessonRendererTests/  Node test for the bundled lesson renderer
 docs/               SPEC.md and its per-section split
-scripts/            split_spec.py, sync-dev-vm.sh
+scripts/            sync-dev-vm.sh, check-backend.sh, ios-test.sh, ios-run.sh, split_spec.py
 shared/             course.schema.json (generated) and fixtures/intro-chemistry (sample course source)
 ```
 
@@ -45,8 +45,8 @@ shared/             course.schema.json (generated) and fixtures/intro-chemistry 
 Runs on dev-vm. Edit on the Mac, then mirror:
 
 ```sh
-scripts/sync-dev-vm.sh
-ssh dev-vm 'cd ~/src/polymath/backend && uv run pytest'
+scripts/check-backend.sh            # sync, format (copied back here), lint, mypy, contract, sample course, pytest
+scripts/check-backend.sh -x tests/test_builds.py    # extra arguments go to pytest
 ```
 
 First run on a new host:
@@ -59,7 +59,12 @@ scripts/smoke.sh              # health, auth, version gate, revoke, worker queue
 podman compose exec api python -m app.admin create-token --name iphone --qr
 ```
 
-Checks: `uv run ruff check . && uv run ruff format --check . && uv run mypy app tests tools && uv run pytest`.
+Course quality (run before changing a prompt or model; results in `backend/eval/results/<date>.json`):
+
+```sh
+ssh dev-vm 'cd ~/src/polymath/backend && uv run python -m app.eval run --no-network'   # offline smoke run
+ssh dev-vm 'cd ~/src/polymath/backend && uv run python -m app.eval run --rubric'       # real builds, needs a key
+```
 
 After changing the Pydantic schemas or the sample course source, regenerate on the VM and copy the results back:
 
@@ -69,7 +74,7 @@ rsync -a dev-vm:src/polymath/shared/ shared/
 rsync -a dev-vm:src/polymath/ios/Polymath/Resources/SampleCourse.json ios/Polymath/Resources/
 ```
 
-Mock mode: `podman compose --profile mock up -d` also starts an API on port 8001 that serves only the FakeProvider.
+Mock mode: `podman compose --profile mock up -d` also starts an API on port 8001 that serves only the FakeProvider; its builds run in the same worker with fixed sources and no network. After `--build`, add `--force-recreate` (podman compose keeps the old containers otherwise), then `podman image prune -f`.
 
 ## iOS
 

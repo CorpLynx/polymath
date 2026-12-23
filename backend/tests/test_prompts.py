@@ -25,6 +25,8 @@ CALLS = {
     "revise": ("planner", "RevisionPatch"),
     # Not in the spec's table: the module gate's question pool (see DECISIONS.md, M3 pipeline).
     "gate_quiz": ("writer", "Quiz"),
+    # The eval harness's grade of a sample lesson, on a different role from the writer.
+    "eval_rubric": ("planner", "EvalRubric"),
 }
 # Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
 VERSIONS = {"outline": 2, "lesson_writer": 2}

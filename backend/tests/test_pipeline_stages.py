@@ -1,0 +1,350 @@
+"""The stages' own rules, without running a build: archetypes, known objectives, source picking, outline
+checks, id assignment, critic routing and the package's link, quote and safety rules."""
+
+from __future__ import annotations
+
+import pytest
+
+from app.pipeline.stages.brief import classify, normalize
+from app.pipeline.stages.critic import target
+from app.pipeline.stages.curriculum_map import drop_known, known
+from app.pipeline.stages.outline import hours_warning, outline_problems
+from app.pipeline.stages.package import finish, long_quotes, risky_word, scrub_links
+from app.pipeline.stages.verify_rank import pick_core, slug, to_source
+from app.pipeline.stages.write_module import gate_size, renumber_gate, renumber_lesson
+from app.schemas.course_package import (
+    Card,
+    CourseInfo,
+    CoursePackage,
+    Lesson,
+    Module,
+    Objective,
+    PlacementResult,
+    Quiz,
+    QuizQuestion,
+    Source,
+    SourceRef,
+)
+from app.schemas.intake import Brief, ObjectiveMastery, PreviousCourseSummary
+from app.schemas.pipeline import (
+    CriticIssue,
+    GraphObjective,
+    LessonContent,
+    ObjectiveGraph,
+    Outline,
+    OutlineLesson,
+    OutlineModule,
+    RankedSource,
+    SourceLocator,
+)
+from app.sources.base import SectionLink, SourceCandidate
+
+
+def brief(topic: str, **extra: object) -> Brief:
+    values: dict[str, object] = {
+        "topic": topic,
+        "scope": "",
+        "goal": "",
+        "level": "beginner",
+        "daily_minutes": 20,
+        "formats": ["read"],
+    }
+    return Brief.model_validate({**values, **extra})
+
+
+@pytest.mark.parametrize(
+    ("topic", "archetype"),
+    [
+        ("Beginner Latin", "language"),
+        ("The Python programming language", "technical"),
+        ("Writing Poetry", "writing_craft"),
+        ("Film photography", "visual_craft"),
+        ("Quantum Cryptography", "technical"),
+        ("Intro Chemistry", "conceptual_science"),
+        ("The history of Rome", "conceptual_science"),
+    ],
+)
+def test_the_archetype_comes_from_the_topic(topic: str, archetype: str) -> None:
+    assert classify(brief(topic)) == archetype
+
+
+def test_normalizing_collapses_spaces_and_duplicates() -> None:
+    b = normalize(
+        brief("  Intro   chemistry ", prior_knowledge=["Algebra", "algebra ", ""], formats=["read", "read"])
+    )
+    assert b.topic == "Intro chemistry" and b.prior_knowledge == ["Algebra"] and b.formats == ["read"]
+
+
+def test_known_objectives_are_listed_and_dropped() -> None:
+    b = brief(
+        "Chemistry",
+        placement=PlacementResult(score=0.6, known_objective_ids=["obj-a"]),
+        previous_course=PreviousCourseSummary(
+            title="Pre-chem",
+            level="beginner",
+            objectives=[
+                ObjectiveMastery(objective_id="p1", text="Use units", mastery=0.9),
+                ObjectiveMastery(objective_id="p2", text="Read graphs", mastery=0.5),
+            ],
+        ),
+    )
+    assert known(b) == {
+        "placementKnownObjectiveIds": ["obj-a"],
+        "priorKnowledge": [],
+        "previousCourseMastered": ["Use units"],
+    }
+    graph = ObjectiveGraph(
+        objectives=[
+            GraphObjective(id="obj-a", text="Name atoms", bloom_level="remember", cluster="c"),
+            GraphObjective(
+                id="obj-b", text="Count atoms", bloom_level="apply", cluster="c", prereq_ids=["obj-a"]
+            ),
+        ]
+    )
+    kept = drop_known(graph, {"obj-a"})
+    assert [o.id for o in kept.objectives] == ["obj-b"] and kept.objectives[0].prereq_ids == []
+    assert drop_known(graph, {"other"}) is graph
+
+
+def candidate(cid: str, kind: str = "textbook", access: str = "freeFullText") -> SourceCandidate:
+    return SourceCandidate.model_validate(
+        {
+            "id": cid,
+            "adapter": "t",
+            "provider": "web",
+            "kind": kind,
+            "title": cid,
+            "url": f"https://x.org/{cid}",
+            "access": access,
+        }
+    )
+
+
+def ranked(cid: str, role: str = "supporting") -> RankedSource:
+    return RankedSource.model_validate({"candidate_id": cid, "score": 0.5, "role": role, "reasons": ["r"]})
+
+
+def test_the_core_text_is_a_free_book_unless_the_ranker_chose_one() -> None:
+    video, paid, free = candidate("v", "video"), candidate("p", access="buy"), candidate("f")
+    assert pick_core([(video, ranked("v", "core")), (paid, ranked("p")), (free, ranked("f"))]) == 2
+    assert pick_core([(paid, ranked("p", "core")), (free, ranked("f"))]) == 0
+    assert pick_core([(video, ranked("v")), (candidate("a", "article"), ranked("a"))]) == 1
+
+
+def test_source_ids_are_unique_slugs_and_sections_merge() -> None:
+    taken: set[str] = set()
+    assert [slug("OpenStax:Chemistry 2e", taken) for _ in range(3)] == [
+        "openstax-chemistry-2e",
+        "openstax-chemistry-2e-2",
+        "openstax-chemistry-2e-3",
+    ]
+    c = candidate("c").model_copy(
+        update={"sections": [SectionLink(locator="§1", url="https://x.org/1"), SectionLink(locator="§2")]}
+    )
+    r = ranked("c").model_copy(
+        update={
+            "locators": [SourceLocator(locator="§2"), SourceLocator(locator="§3")],
+            "reasons": ["a", "b", "c"],
+        }
+    )
+    source = to_source(c, r, "src")
+    assert source.sections == ["§1", "§2", "§3"] and source.section_urls == {"§1": "https://x.org/1"}
+    assert source.ai_summary == "a; b"
+
+
+def outline_of(*modules: OutlineModule) -> Outline:
+    return Outline(title="T", subject="S", symbol_name="flask", accent_hue=0.5, modules=list(modules))
+
+
+def module(mid: str, objectives: list[str], *, capstone: bool = False, minutes: int = 15) -> OutlineModule:
+    lessons = [
+        OutlineLesson(
+            id=f"{mid}-l{i}",
+            kind="read",
+            title="L",
+            summary="S",
+            est_minutes=minutes,
+            objective_ids=[o],
+            source_refs=[SourceRef(source_id="src")],
+        )
+        for i, o in enumerate(objectives, start=1)
+    ]
+    return OutlineModule(
+        id=mid, title=mid, summary="S", objective_ids=objectives, lessons=lessons, is_capstone=capstone
+    )
+
+
+GRAPH = ObjectiveGraph(
+    objectives=[
+        GraphObjective(
+            id=f"o{i}", text="Do", bloom_level="apply", cluster="c", prereq_ids=[f"o{i - 1}"] if i > 1 else []
+        )
+        for i in range(1, 5)
+    ]
+)
+
+
+def test_a_good_outline_has_no_problems_and_each_rule_is_checked() -> None:
+    check = outline_problems(GRAPH, {"src"})
+    good = outline_of(
+        module("m1", ["o1"]), module("m2", ["o2"]), module("m3", ["o3"]), module("m4", ["o4"], capstone=True)
+    )
+    assert check(good) == []
+    swapped = outline_of(
+        module("m1", ["o2"]), module("m2", ["o1"]), module("m3", ["o3"]), module("m4", ["o4"], capstone=True)
+    )
+    assert "o2 is taught before its prerequisite o1" in check(swapped)
+    short = outline_of(module("m1", ["o1", "o2", "o3"]), module("m2", ["o4"], minutes=35, capstone=True))
+    problems = check(short)
+    assert any("write 4 to 12 modules" in p for p in problems)
+    assert any("m2-l1: estMinutes" in p for p in problems)
+    no_capstone = outline_of(
+        module("m1", ["o1"]), module("m2", ["o2"]), module("m3", ["o3"]), module("m4", ["o4"])
+    )
+    assert "the last module must be a capstone with isCapstone true" in check(no_capstone)
+    missing = outline_of(
+        module("m1", ["o1"]), module("m2", ["o2"]), module("m3", ["o3"]), module("m4", ["o9"], capstone=True)
+    )
+    problems = check(missing)
+    assert "objective o4 isn't in any module" in problems and any(
+        "unknown objective o9" in p for p in problems
+    )
+
+
+def test_hours_warning_only_when_the_lessons_need_more_time() -> None:
+    o = outline_of(module("m1", ["o1", "o2"]), module("m2", ["o3", "o4"], capstone=True))
+    assert hours_warning(o, None) is None and hours_warning(o, 80) is None  # 60 lesson + 20 gate minutes
+    warning = hours_warning(o, 60)
+    assert warning is not None and "need about 1.3 hours, more than the 1 hour you have" in warning
+
+
+def test_the_server_assigns_quiz_card_and_gate_ids() -> None:
+    question = QuizQuestion(
+        id="x", type="mcq", prompt="P", options=["a", "b"], answer="a", explanation="E", objective_id="o1"
+    )
+    content = LessonContent(
+        lesson_id="wrong",
+        body_markdown="B",
+        quiz=Quiz(id="quiz", kind="gate", question_count=3, questions=[question, question]),
+        cards=[Card(id="c", type="basic", front="F", back="B")] * 2,
+    )
+    renamed = renumber_lesson(content, "m1-l2")
+    assert renamed.lesson_id == "m1-l2" and renamed.quiz.id == "m1-l2-quiz" and renamed.quiz.kind == "lesson"
+    assert [q.id for q in renamed.quiz.questions] == [
+        "m1-l2-q1",
+        "m1-l2-q2",
+    ] and renamed.quiz.question_count is None
+    assert [c.id for c in renamed.cards] == ["m1-l2-c1", "m1-l2-c2"]
+    gate = renumber_gate(Quiz(id="g", kind="lesson", questions=[question] * 3), "m1", 8)
+    assert gate.id == "m1-gate" and gate.kind == "gate" and gate.question_count == 8
+    assert [q.id for q in gate.questions] == ["m1-g1", "m1-g2", "m1-g3"]
+    assert [gate_size(n) for n in (1, 4, 6, 9)] == [8, 8, 12, 15]
+
+
+def test_critic_issues_go_to_the_lesson_the_gate_or_the_outline() -> None:
+    o = outline_of(module("m1", ["o1", "o2"]), module("m2", ["o3"], capstone=True))
+
+    def issue(item: str) -> CriticIssue:
+        return CriticIssue(item_id=item, severity="major", kind="quiz", problem="p", fix="f")
+
+    assert [target(issue(i), o) for i in ("m1-l2-q3", "m1-l1", "m1-gate", "m1-g4", "m2-l1", "o3")] == [
+        "m1-l2",
+        "m1-l1",
+        "gate",
+        "gate",
+        "outline",
+        "outline",
+    ]
+
+
+def test_links_to_denied_sites_are_removed_from_lessons() -> None:
+    text, removed = scrub_links(
+        "See [the book](https://libgen.is/book/123), [OpenStax](https://openstax.org/books/x) "
+        "and https://annas-archive.org/md5/abc for more."
+    )
+    assert removed == 2
+    assert text == "See the book, [OpenStax](https://openstax.org/books/x) and (link removed) for more."
+
+
+def test_long_quotes_are_counted_outside_fenced_blocks() -> None:
+    long = " ".join(["word"] * 60)
+    assert long_quotes(f"> {long}\n\nText.") == 1
+    assert long_quotes(f'He wrote "{long}" once.') == 1
+    assert long_quotes('> A short quote.\n\nShe said "a few words".') == 0
+    fenced = '```check\nprompt: "' + " ".join(["a"] * 30) + '"\nanswer: "' + " ".join(["b"] * 30) + '"\n```\n'
+    assert long_quotes(fenced) == 0
+
+
+def lesson(kind: str, body: str) -> Lesson:
+    return Lesson(
+        id="l1",
+        kind=kind,
+        title="Mixing paints",
+        est_minutes=15,
+        objective_ids=["o1"],
+        body_markdown=body,
+        source_refs=[SourceRef(source_id="s1", locator="ch. 1"), SourceRef(source_id="gone", locator="")],
+    )
+
+
+def test_hands_on_lessons_with_risky_materials_need_a_safety_note() -> None:
+    assert risky_word(lesson("project", "Thin the paint with a solvent.")) == "solvent"
+    assert risky_word(lesson("read", "Thin the paint with a solvent.")) is None
+    safe = "Thin it.\n```callout\nkind: safety\ntext: Ventilate the room.\n```\nUse a solvent."
+    assert risky_word(lesson("project", safe)) is None
+
+
+def test_finishing_drops_denied_sources_and_flags_problems() -> None:
+    pkg = CoursePackage(
+        course=CourseInfo(
+            title="T",
+            subject="S",
+            goal="G",
+            level="beginner",
+            daily_minutes=20,
+            estimated_hours=1,
+            symbol_name="book",
+            accent_hue=0.5,
+        ),
+        modules=[
+            Module(
+                id="m1",
+                order=1,
+                title="M",
+                summary="S",
+                objectives=[Objective(id="o1", text="Do", bloom_level="apply")],
+                lessons=[lesson("project", "Use a solvent. See https://z-library.sk/book/1.")],
+                content_status="ready",
+            )
+        ],
+        sources=[
+            Source(
+                id="s1",
+                kind="textbook",
+                title="Book",
+                url="https://openstax.org/books/x",
+                provider="openstax",
+                access="freeFullText",
+                license="CC BY 4.0",
+                section_urls={"ch. 1": "https://openstax.org/books/x/1", "ch. 2": "https://libgen.is/x"},
+            ),
+            Source(
+                id="gone",
+                kind="book",
+                title="Pirated",
+                url="https://annas-archive.org/md5/1",
+                provider="web",
+                access="buy",
+            ),
+        ],
+    )
+    cleaned, warnings = finish(pkg)
+    assert [s.id for s in cleaned.sources] == ["s1"]
+    assert cleaned.sources[0].section_urls == {"ch. 1": "https://openstax.org/books/x/1"}
+    first = cleaned.modules[0].lessons[0]
+    assert [r.source_id for r in first.source_refs] == ["s1"] and "z-library" not in (
+        first.body_markdown or ""
+    )
+    assert "“Mixing paints” mentions solvents but has no safety note." in warnings
+    assert "Removed 1 links to sites that aren't allowed." in warnings
+    assert cleaned.build_report.warnings == warnings

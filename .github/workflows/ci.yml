@@ -25,6 +25,8 @@ jobs:
       - name: SampleCourse.json matches its source and passes every check
         run: uv run python -m tools.build_sample_course --check
       - run: uv run pytest
+      - name: Eval smoke run (five golden briefs, FakeProvider, offline)
+        run: uv run python -m app.eval run --no-network --rubric --out "$RUNNER_TEMP/eval"
 
   ios:
     # Xcode 27 image, matching the local toolchain (see DECISIONS.md).

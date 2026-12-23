@@ -37,6 +37,7 @@ from pydantic import BaseModel
 
 from app.providers.base import CompletionRequest, ImagePart, Message, TextPart
 from app.schemas.course_package import Quiz
+from app.schemas.evaluation import EvalRubric
 from app.schemas.intake import IntakeTurn
 from app.schemas.learning import CardList, Critique, GradeResult
 from app.schemas.pipeline import (
@@ -68,6 +69,7 @@ OUTPUT_SCHEMAS: dict[str, type[BaseModel]] = {
     "Critique": Critique,
     "CardList": CardList,
     "RevisionPatch": RevisionPatch,
+    "EvalRubric": EvalRubric,
 }
 
 

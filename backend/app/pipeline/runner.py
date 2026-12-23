@@ -14,7 +14,8 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
-from typing import Any
+from dataclasses import dataclass, field
+from typing import Any, Protocol
 
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -84,6 +85,58 @@ def failure_reason(exc: BaseException) -> str:
     if isinstance(exc, CapabilityMissing):
         return "The chosen AI provider can't do this step."
     return "Something went wrong on the server."
+
+
+class StageStore(Protocol):
+    """Where the runner records progress: the database for real jobs, memory for the eval harness. Every
+    method returns False once the build should stop (it was cancelled)."""
+
+    async def start_stage(self, stage: StageName, message: str | None = None) -> bool: ...
+
+    async def finish_stage(
+        self, stage: StageName, saved: dict[str, Any], result: StageResult, tokens: tuple[int, int]
+    ) -> bool: ...
+
+    async def succeed(self, package: dict[str, Any], tokens: tuple[int, int]) -> bool: ...
+
+    async def fail(self, stage: StageName, reason: str, tokens: tuple[int, int]) -> bool: ...
+
+    async def pause_for_budget(self, stage: StageName, tokens: tuple[int, int]) -> bool: ...
+
+
+@dataclass
+class MemoryStageStore:
+    """Keeps a build's outcome in memory (the eval harness): the package, or the failed stage and reason."""
+
+    messages: list[tuple[StageName, str]] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    package: dict[str, Any] | None = None
+    failed: tuple[StageName, str] | None = None
+    tokens: tuple[int, int] = (0, 0)
+
+    async def start_stage(self, stage: StageName, message: str | None = None) -> bool:
+        if message:
+            self.messages.append((stage, message))
+        return True
+
+    async def finish_stage(
+        self, stage: StageName, saved: dict[str, Any], result: StageResult, tokens: tuple[int, int]
+    ) -> bool:
+        self.warnings += result.warnings
+        self.tokens = tokens
+        return True
+
+    async def succeed(self, package: dict[str, Any], tokens: tuple[int, int]) -> bool:
+        self.package, self.tokens = package, tokens
+        return True
+
+    async def fail(self, stage: StageName, reason: str, tokens: tuple[int, int]) -> bool:
+        self.failed, self.tokens = (stage, reason), tokens
+        return True
+
+    async def pause_for_budget(self, stage: StageName, tokens: tuple[int, int]) -> bool:
+        self.failed, self.tokens = (stage, "over the token budget"), tokens
+        return True
 
 
 class JobStore:
@@ -223,7 +276,7 @@ class JobStore:
 
 async def run_stages(
     ctx: BuildContext,
-    store: JobStore,
+    store: StageStore,
     stages: dict[StageName, Stage],
     saved: dict[str, Any],
     recorder: RecordingProvider | None = None,

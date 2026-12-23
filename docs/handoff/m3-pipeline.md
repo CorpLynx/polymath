@@ -1,5 +1,7 @@
 # M3 part B: the course-build pipeline (task description)
 
+Done on 2026-12-23 (see DECISIONS.md, "M3 part B", for what was built and where it differs). Kept for reference.
+
 The next piece of work. A run of it was cancelled early. Its partial files are on the branch `wip/m3-pipeline` (untested).
 
 Read first: `docs/spec/12-course-builder-pipeline.md`, `13-prompt-contracts.md`, `14-content-sourcing.md`, `16-backend-api.md`, `17-api-events-and-errors.md`, `06-state-machines.md`, `09-lesson-content-format.md`, `20-versioning-and-migrations.md` (course package part), `22-testing-evaluation-and-observability.md`, `24-milestones.md` (M3 and the quality bar), and `DECISIONS.md`.
