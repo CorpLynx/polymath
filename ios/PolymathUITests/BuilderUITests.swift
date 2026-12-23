@@ -218,7 +218,8 @@ final class BuilderUITests: XCTestCase {
     }
 
     func testLeavingTheBuildAndComingBackResumesIt() {
-        let app = launch(buildSeconds: 16)
+        // Long enough to still be building after the trip to Courses on CI's slow simulators.
+        let app = launch(buildSeconds: 60)
         answerIntake(app, topic: "Film photography")
         tapWhenReady(app.buttons["intake.reviewBrief"])
         startBuild(app)
@@ -239,9 +240,9 @@ final class BuilderUITests: XCTestCase {
         let done = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'build.stage.' AND value == 'Done'"))
         let someDone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count > 0"), object: done)
-        XCTAssertEqual(XCTWaiter().wait(for: [someDone], timeout: 10), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [someDone], timeout: 30), .completed)
         snapshot(app, "build-resumed")
-        XCTAssertTrue(app.buttons["review.accept"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["review.accept"].waitForExistence(timeout: 90))
     }
 
     /// "(fail)" makes the mock fail write_module; Retry from this stage resumes there and finishes.
