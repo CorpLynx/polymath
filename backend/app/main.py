@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.api import builds, health, intake, providers
+from app.api import admin, builds, health, intake, providers
 from app.config import Settings, get_settings
 from app.db import make_engine, make_sessionmaker
 from app.errors import install_handlers, problem_response
@@ -100,4 +100,5 @@ def create_app(
     app.include_router(providers.router)
     app.include_router(intake.router)
     app.include_router(builds.router)
+    app.include_router(admin.router)
     return app

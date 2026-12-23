@@ -33,7 +33,7 @@ async def intake_turn(body: IntakeRequest, request: Request, _: AIRateLimited) -
     router_ = provider_for(request, body.provider)
     req = intake.intake_request(body, date.today())
     try:
-        turn = await structured_call(router_, req, IntakeTurn)
+        turn = await structured_call(router_, req, IntakeTurn, usage_to=request.app.state.sessionmaker)
     except ModelRefused as exc:
         raise _declined(REFUSED) from exc
     if turn.declined is not None:
@@ -56,7 +56,11 @@ async def placement(body: PlacementRequest, request: Request, _: AIRateLimited) 
     router_ = provider_for(request, body.provider)
     try:
         quiz = await structured_call(
-            router_, intake.placement_request(body), Quiz, check=intake.placement_problems
+            router_,
+            intake.placement_request(body),
+            Quiz,
+            check=intake.placement_problems,
+            usage_to=request.app.state.sessionmaker,
         )
     except ModelRefused as exc:
         raise _declined(REFUSED) from exc
