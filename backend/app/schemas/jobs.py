@@ -9,10 +9,24 @@ from app.schemas.base import APIModel
 from app.schemas.intake import Brief
 
 StageName = Literal[
-    "brief", "curriculum_map", "discover_sources", "verify_rank", "outline", "write_module", "critic", "package"
+    "brief",
+    "curriculum_map",
+    "discover_sources",
+    "verify_rank",
+    "outline",
+    "write_module",
+    "critic",
+    "package",
 ]
 STAGES: tuple[StageName, ...] = (
-    "brief", "curriculum_map", "discover_sources", "verify_rank", "outline", "write_module", "critic", "package",
+    "brief",
+    "curriculum_map",
+    "discover_sources",
+    "verify_rank",
+    "outline",
+    "write_module",
+    "critic",
+    "package",
 )
 StageStatus = Literal["pending", "running", "done", "warning", "failed"]
 JobKind = Literal["build", "revise", "module_content", "file_map"]
@@ -47,7 +61,10 @@ class StageState(APIModel):
 
 
 class JobError(APIModel):
-    """Same slugs as problem+json (`stage_failed`, `budget_exceeded`, ...), without stack traces or provider text."""
+    """Same slugs as problem+json (`stage_failed`, `budget_exceeded`, ...).
+
+    Never carries stack traces or provider text.
+    """
 
     type: str
     title: str

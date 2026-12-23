@@ -6,6 +6,7 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 import httpx
+import httpx2
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
@@ -21,6 +22,16 @@ SECRET = "test-secret-" + "x" * 32
 @pytest.fixture
 def anyio_backend() -> str:
     return "asyncio"
+
+
+@pytest.fixture(autouse=True)
+def no_network_for_the_anthropic_sdk(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The Anthropic SDK uses httpx2, which respx doesn't patch: fail any real request instead of sending it."""
+
+    async def refuse(*_: Any, **__: Any) -> Any:
+        raise RuntimeError("network access in tests: mock the Messages API (tests/httpx2_respx.py)")
+
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", refuse)
 
 
 def make_settings(**overrides: Any) -> Settings:

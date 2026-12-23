@@ -34,7 +34,11 @@ class Settings(BaseSettings):
 
     token_hash_secret: SecretStr = Field(min_length=32)
     max_build_tokens: int | None = None
-    max_concurrent_builds_per_token: int = 2
+    max_concurrent_builds_per_token: int = Field(default=2, ge=1)
+    # Queued plus running builds per token; POST /v1/builds answers rate_limited beyond it.
+    max_pending_builds_per_token: int = Field(default=10, ge=1)
+    # Intake, placement and other direct AI calls per token per minute (sliding window, per API process).
+    ai_requests_per_minute: int = Field(default=30, ge=1)
     min_client_version: str = "0.1.0"
 
     apns_key_id: str | None = None

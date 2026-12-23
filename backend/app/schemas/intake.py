@@ -88,12 +88,22 @@ class IntakeRequest(APIModel):
     provider: str | None = None
 
 
+class Declined(APIModel):
+    """Why a course can't be built, and a safe related course where one exists."""
+
+    reason: str
+    alternative: str | None = None
+
+
 class IntakeTurn(APIModel):
     message: str
     suggested_replies: list[str] = Field(default=[], max_length=4)
     brief_patch: BriefDraft = BriefDraft()
     done: bool = False
     offer_placement: bool = False
+    # Set by the model when the course's purpose is harmful. POST /v1/intake/turn turns it into a
+    # `topic_declined` problem, so the app never receives a turn with it set.
+    declined: Declined | None = None
 
 
 class PlacementRequest(APIModel):

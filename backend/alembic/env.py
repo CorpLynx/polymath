@@ -8,6 +8,7 @@ from sqlalchemy.engine import Connection
 
 from app.config import get_settings
 from app.db import Base, make_engine
+import app.sources.cache  # noqa: F401  (registers source_cache in Base.metadata)
 
 if context.config.config_file_name is not None:
     fileConfig(context.config.config_file_name)

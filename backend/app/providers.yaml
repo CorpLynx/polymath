@@ -7,6 +7,15 @@ anthropic:
     writer: claude-sonnet-5-5
     fast: claude-haiku-5-5
     vision: claude-sonnet-5-5
+  # Claude's server-side web search tool. web_search_20260318 filters results with code before they reach the
+  # context window; web_search_20250305 is the basic version (use it if a model rejects dynamic filtering).
+  web_search_tool: web_search_20260318
+  web_search_max_uses: 5
+  timeout_seconds: 120   # at least; long replies get max_tokens / 40 seconds, up to 600
+
+# Optional: after a provider is unavailable (retries used up), try the next configured one in this order.
+# Providers without a key are skipped. Example once Gemini exists: fallback_chain: [anthropic, gemini]
+fallback_chain: []
 
 # Added in M6; fill in the model names you want.
 # gemini:

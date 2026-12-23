@@ -1,0 +1,88 @@
+{
+  "id": "placement",
+  "kind": "placement",
+  "passThreshold": 0.8,
+  "questionCount": null,
+  "questions": [
+    {
+      "id": "placement-q1",
+      "type": "mcq",
+      "prompt": "Which of these is a pure substance?",
+      "options": [
+        "Salt water",
+        "Air",
+        "Distilled water",
+        "Granite",
+        "I don't know"
+      ],
+      "answer": "Distilled water",
+      "explanation": "Distilled water is a single compound; the others are mixtures.",
+      "objectiveId": "obj-pure-substances",
+      "difficulty": "easy"
+    },
+    {
+      "id": "placement-q2",
+      "type": "mcq",
+      "prompt": "What does an atom's atomic number count?",
+      "options": [
+        "Neutrons",
+        "Protons",
+        "Electron shells",
+        "Isotopes",
+        "I don't know"
+      ],
+      "answer": "Protons",
+      "explanation": "The atomic number is the number of protons in the nucleus.",
+      "objectiveId": "obj-atomic-number",
+      "difficulty": "easy"
+    },
+    {
+      "id": "placement-q3",
+      "type": "mcq",
+      "prompt": "Isotopes of an element differ in their number of…",
+      "options": [
+        "Protons",
+        "Electrons",
+        "Neutrons",
+        "Bonds",
+        "I don't know"
+      ],
+      "answer": "Neutrons",
+      "explanation": "Isotopes have the same number of protons but different numbers of neutrons.",
+      "objectiveId": "obj-isotopes",
+      "difficulty": "medium"
+    },
+    {
+      "id": "placement-q4",
+      "type": "mcq",
+      "prompt": "Elements in the same group of the periodic table share…",
+      "options": [
+        "The same mass",
+        "Similar chemical behavior",
+        "The same number of neutrons",
+        "A state of matter",
+        "I don't know"
+      ],
+      "answer": "Similar chemical behavior",
+      "explanation": "A group shares its valence electron arrangement, so its elements react alike.",
+      "objectiveId": "obj-periodic-groups",
+      "difficulty": "medium"
+    },
+    {
+      "id": "placement-q5",
+      "type": "mcq",
+      "prompt": "A chemical bond in which electrons are shared is called…",
+      "options": [
+        "Ionic",
+        "Metallic",
+        "Covalent",
+        "Nuclear",
+        "I don't know"
+      ],
+      "answer": "Covalent",
+      "explanation": "Covalent bonds share electron pairs; ionic bonds transfer electrons.",
+      "objectiveId": "obj-bond-types",
+      "difficulty": "hard"
+    }
+  ]
+}

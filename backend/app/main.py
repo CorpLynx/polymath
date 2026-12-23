@@ -10,12 +10,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.api import health, providers
+from app.api import health, intake, providers
 from app.config import Settings, get_settings
 from app.db import make_engine, make_sessionmaker
 from app.errors import install_handlers, problem_response
 from app.logs import configure_logging
 from app.providers.registry import ProviderRegistry
+from app.ratelimit import SlidingWindowLimiter
 from app.versioning import is_outdated
 
 log = logging.getLogger("polymath.api")
@@ -42,6 +43,7 @@ def create_app(
     app.state.settings = settings
     app.state.sessionmaker = sessionmaker
     app.state.providers = ProviderRegistry.from_settings(settings)
+    app.state.ai_limiter = SlidingWindowLimiter(settings.ai_requests_per_minute, 60.0)
     install_handlers(app)
 
     @app.middleware("http")
@@ -81,4 +83,5 @@ def create_app(
 
     app.include_router(health.router)
     app.include_router(providers.router)
+    app.include_router(intake.router)
     return app
