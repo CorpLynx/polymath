@@ -47,8 +47,10 @@ enum BuildNotifications {
         try? await center.add(request)
     }
 
-    /// Asked right before the first build, never at launch.
+    /// Asked right before the first build, never at launch. UI tests pass `--skip-notification-prompt`, because
+    /// CI's simulators don't always show the system alert, and the build waits for its answer.
     static func requestPermissionIfUndetermined(center: UNUserNotificationCenter = .current()) async {
+        guard !ProcessInfo.processInfo.arguments.contains("--skip-notification-prompt") else { return }
         guard await center.notificationSettings().authorizationStatus == .notDetermined else { return }
         _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
     }

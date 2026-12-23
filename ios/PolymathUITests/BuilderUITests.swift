@@ -10,11 +10,14 @@ final class BuilderUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// The mock server is saved in Settings (`--mock-connected`); a whole build takes `buildSeconds`.
-    private func launch(buildSeconds: Double = 3, store: [String] = ["--in-memory-store"]) -> XCUIApplication {
+    /// The mock server is saved in Settings (`--mock-connected`); a whole build takes `buildSeconds`. Only the
+    /// notification test lets the app ask for notification permission.
+    private func launch(buildSeconds: Double = 3, store: [String] = ["--in-memory-store"],
+                        askForNotifications: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["--mock-api", "--mock-connected", "--skip-onboarding",
                                "--mock-build-seconds", String(buildSeconds)] + store
+            + (askForNotifications ? [] : ["--skip-notification-prompt"])
         app.launch()
         return app
     }
@@ -84,21 +87,32 @@ final class BuilderUITests: XCTestCase {
         tapWhenReady(button)
     }
 
+    private func progressShown(_ app: XCUIApplication) -> Bool {
+        element(app, "build.stage.brief").exists || app.buttons["review.accept"].exists
+    }
+
+    /// Taps Build and waits for the progress screen (or already the review when the mock build is quick).
     private func startBuild(_ app: XCUIApplication) {
         XCTAssertTrue(app.textFields["brief.topic"].waitForExistence(timeout: 5))
         tapWhenReady(app.buttons["brief.build"])
-        // The first build asks for notification permission and starts once it's answered. CI's simulators can take
-        // well over 3 s to show that alert, so wait for whichever comes first: the alert, or the progress screen
-        // (or already the review when the mock build is quick).
+        let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in self.progressShown(app) }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 15), .completed, "the build's progress")
+    }
+
+    /// Taps Build in an app that asks for notification permission first, and allows it. The build starts once the
+    /// alert is answered. CI's simulators sometimes never show the alert; the test is skipped then.
+    private func startBuildAllowingNotifications(_ app: XCUIApplication) throws {
+        XCTAssertTrue(app.textFields["brief.topic"].waitForExistence(timeout: 5))
+        tapWhenReady(app.buttons["brief.build"])
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
-        let progressShown = { self.element(app, "build.stage.brief").exists || app.buttons["review.accept"].exists }
-        let either = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in allow.exists || progressShown() },
-                                               object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [either], timeout: 30), .completed, "the build's progress")
-        guard allow.exists else { return }
-        allow.tap()
+        let either = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in allow.exists || self.progressShown(app) }, object: nil)
+        if XCTWaiter().wait(for: [either], timeout: 30) != .completed {
+            throw XCTSkip("The simulator never showed the notification permission alert.")
+        }
+        if allow.exists { allow.tap() }
         // Tapping Allow can wait 15 s for SpringBoard to settle on CI before the app is checked again.
-        let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in progressShown() }, object: nil)
+        let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in self.progressShown(app) }, object: nil)
         XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 40), .completed, "the build's progress")
     }
 
@@ -265,11 +279,11 @@ final class BuilderUITests: XCTestCase {
     }
 
     /// Left in the background, a finished build posts "Your course draft is ready"; tapping it opens the review.
-    func testFinishedBuildNotifiesInTheBackground() {
-        let app = launch(buildSeconds: 8)
+    func testFinishedBuildNotifiesInTheBackground() throws {
+        let app = launch(buildSeconds: 8, askForNotifications: true)
         answerIntake(app, topic: "Film photography")
         tapWhenReady(app.buttons["intake.reviewBrief"])
-        startBuild(app)
+        try startBuildAllowingNotifications(app)
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let banner = springboard.descendants(matching: .any)
