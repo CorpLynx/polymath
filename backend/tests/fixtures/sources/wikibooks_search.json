@@ -1,0 +1,82 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 4,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 4247,
+    "ns": 0,
+    "title": "General Chemistry/Introduction",
+    "index": 4,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-03-28T17:52:23Z",
+    "lastrevid": 4628098,
+    "length": 5105,
+    "fullurl": "https://en.wikibooks.org/wiki/General_Chemistry/Introduction",
+    "editurl": "https://en.wikibooks.org/w/index.php?title=General_Chemistry/Introduction&action=edit",
+    "canonicalurl": "https://en.wikibooks.org/wiki/General_Chemistry/Introduction",
+    "extract": ""
+   },
+   {
+    "pageid": 8677,
+    "ns": 0,
+    "title": "General Chemistry/Units",
+    "index": 3,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2025-09-17T12:04:54Z",
+    "lastrevid": 4342470,
+    "length": 4894,
+    "fullurl": "https://en.wikibooks.org/wiki/General_Chemistry/Units",
+    "editurl": "https://en.wikibooks.org/w/index.php?title=General_Chemistry/Units&action=edit",
+    "canonicalurl": "https://en.wikibooks.org/wiki/General_Chemistry/Units",
+    "extract": ""
+   },
+   {
+    "pageid": 9832,
+    "ns": 0,
+    "title": "General Chemistry/Book Cover",
+    "index": 2,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-07-06T17:30:04Z",
+    "lastrevid": 4648724,
+    "length": 2017,
+    "fullurl": "https://en.wikibooks.org/wiki/General_Chemistry/Book_Cover",
+    "editurl": "https://en.wikibooks.org/w/index.php?title=General_Chemistry/Book_Cover&action=edit",
+    "canonicalurl": "https://en.wikibooks.org/wiki/General_Chemistry/Book_Cover",
+    "extract": ""
+   },
+   {
+    "pageid": 129154,
+    "ns": 0,
+    "title": "General Chemistry",
+    "index": 1,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-09-27T15:15:15Z",
+    "lastrevid": 4668987,
+    "length": 2031,
+    "fullurl": "https://en.wikibooks.org/wiki/General_Chemistry",
+    "editurl": "https://en.wikibooks.org/w/index.php?title=General_Chemistry&action=edit",
+    "canonicalurl": "https://en.wikibooks.org/wiki/General_Chemistry",
+    "extract": "Welcome to the General Chemistry wikibook. In this wikibook, you will be introduced to various aspects of general chemistry such as changes in matter and elements."
+   }
+  ]
+ },
+ "limits": {
+  "extracts": 20
+ }
+}

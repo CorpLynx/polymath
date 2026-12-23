@@ -11,7 +11,7 @@ public final class ServerSettingsModel {
         case failed(ConnectionFailure)
     }
 
-    public static let serverURLKey = "server.url"
+    nonisolated public static let serverURLKey = "server.url"
 
     public var serverURLText: String
     public var tokenText: String
@@ -154,6 +154,18 @@ public enum ConnectionFailure: Equatable, Sendable {
         case .api(.clientOutdated):
             String(localized: "This server needs a newer version of Polymath. Update from TestFlight.", bundle: .module)
         case .api(.rateLimited): String(localized: "Too many attempts. Wait a moment and try again.", bundle: .module)
+        case .api(.invalidBrief): String(localized: "Some answers in the brief need fixing.", bundle: .module)
+        case .api(.topicDeclined(let problem)):
+            problem.detail ?? String(localized: "This course can't be built.", bundle: .module)
+        case .api(.capabilityMissing):
+            String(localized: "The AI provider can't do this. Choose another provider in Settings.", bundle: .module)
+        case .api(.budgetExceeded):
+            String(localized: "This build would use more AI work than the server allows for one course.", bundle: .module)
+        case .api(.jobNotFound):
+            String(localized: "This build is no longer on the server. Builds are kept for 30 days.", bundle: .module)
+        case .api(.providerUnavailable):
+            String(localized: "The AI provider isn't answering right now. Try again in a few minutes.", bundle: .module)
+        case .api(.stageFailed): String(localized: "A build step failed.", bundle: .module)
         case .api(.server(let problem)): problem.title
         case .api(.unexpectedStatus(let code)):
             String(localized: "The server answered with an unexpected status (\(code)). Is this a Polymath server?", bundle: .module)

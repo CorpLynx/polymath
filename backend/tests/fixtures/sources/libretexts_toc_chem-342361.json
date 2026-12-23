@@ -1,0 +1,85 @@
+{
+ "err": false,
+ "toc": {
+  "id": "342361",
+  "title": "The Video Textbook of General Chemistry (Farmer)",
+  "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)",
+  "children": [
+   {
+    "id": "342679",
+    "title": "Front Matter",
+    "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/00%3A_Front_Matter",
+    "children": [
+     {
+      "id": "342680",
+      "title": "TitlePage",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/00%3A_Front_Matter/01%3A_TitlePage",
+      "children": []
+     },
+     {
+      "id": "342681",
+      "title": "InfoPage",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/00%3A_Front_Matter/02%3A_InfoPage",
+      "children": []
+     },
+     {
+      "id": "342685",
+      "title": "Table of Contents",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/00%3A_Front_Matter/03%3A_Table_of_Contents",
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "342471",
+    "title": "10: Electron Configuration of Atoms",
+    "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/10%3A_Electron_Configuration_of_Atoms",
+    "children": [
+     {
+      "id": "342463",
+      "title": "10.1 Electron Configuration of Atoms (Video)",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/10%3A_Electron_Configuration_of_Atoms/10.1_Electron_Configuration_of_Atoms_(Video)",
+      "children": []
+     },
+     {
+      "id": "342464",
+      "title": "10.2 Definition of Valence Electrons (Video)",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/10%3A_Electron_Configuration_of_Atoms/10.2_Definition_of_Valence_Electrons_(Video)",
+      "children": []
+     },
+     {
+      "id": "342465",
+      "title": "10.3 Electron Configuration of Transition Metals (Video)",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/10%3A_Electron_Configuration_of_Atoms/10.3_Electron_Configuration_of_Transition_Metals_(Video)",
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "342477",
+    "title": "11: The Periodicity of Atomic Properties",
+    "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/11%3A_The_Periodicity_of_Atomic_Properties",
+    "children": [
+     {
+      "id": "342472",
+      "title": "11.1 Zeff and Electron Shielding (Video)",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/11%3A_The_Periodicity_of_Atomic_Properties/11.1_Zeff_and_Electron_Shielding_(Video)",
+      "children": []
+     },
+     {
+      "id": "342473",
+      "title": "11.2 Atomic Radius (Video)",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/11%3A_The_Periodicity_of_Atomic_Properties/11.2_Atomic_Radius_(Video)",
+      "children": []
+     },
+     {
+      "id": "342474",
+      "title": "11.3 Ionization Energy (Video)",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)/11%3A_The_Periodicity_of_Atomic_Properties/11.3_Ionization_Energy_(Video)",
+      "children": []
+     }
+    ]
+   }
+  ]
+ }
+}

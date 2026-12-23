@@ -1,0 +1,65 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 3,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 28650,
+    "ns": 0,
+    "title": "Stoichiometry",
+    "index": 1,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-12-18T19:26:56Z",
+    "lastrevid": 1388473491,
+    "length": 37382,
+    "fullurl": "https://en.wikipedia.org/wiki/Stoichiometry",
+    "editurl": "https://en.wikipedia.org/w/index.php?title=Stoichiometry&action=edit",
+    "canonicalurl": "https://en.wikipedia.org/wiki/Stoichiometry",
+    "extract": "Stoichiometry ( ) is the relationships between the quantities of reactants and products before, during and after chemical reactions.\nStoichiometry is based on the law of conservation of mass; the total mass of reactants must equal the total mass of products, so the relationship between reactants and products must form a ratio of positive integers."
+   },
+   {
+    "pageid": 3764207,
+    "ns": 0,
+    "title": "Pfitzner–Moffatt oxidation",
+    "index": 3,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-12-16T20:10:55Z",
+    "lastrevid": 1367977343,
+    "length": 3022,
+    "fullurl": "https://en.wikipedia.org/wiki/Pfitzner%E2%80%93Moffatt_oxidation",
+    "editurl": "https://en.wikipedia.org/w/index.php?title=Pfitzner%E2%80%93Moffatt_oxidation&action=edit",
+    "canonicalurl": "https://en.wikipedia.org/wiki/Pfitzner%E2%80%93Moffatt_oxidation",
+    "extract": "The Pfitzner–Moffatt oxidation, sometimes referred to as simply the Moffatt oxidation, is a chemical reaction for the oxidation of primary and secondary alcohols to aldehydes and ketones, respectively.  The oxidant is a combination of dimethyl sulfoxide (DMSO) and dicyclohexylcarbodiimide (DCC)."
+   },
+   {
+    "pageid": 4411204,
+    "ns": 0,
+    "title": "Ecological stoichiometry",
+    "index": 2,
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-11-22T23:48:03Z",
+    "lastrevid": 1313904977,
+    "length": 12370,
+    "fullurl": "https://en.wikipedia.org/wiki/Ecological_stoichiometry",
+    "editurl": "https://en.wikipedia.org/w/index.php?title=Ecological_stoichiometry&action=edit",
+    "canonicalurl": "https://en.wikipedia.org/wiki/Ecological_stoichiometry",
+    "extract": "Ecological stoichiometry (more broadly referred to as biological stoichiometry) considers how the balance of energy and elements influences living systems. Similar to chemical stoichiometry, ecological stoichiometry is founded on constraints of mass balance as they apply to organisms and their interactions in ecosystems."
+   }
+  ]
+ },
+ "limits": {
+  "extracts": 20
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "kind": "youtube#videoListResponse",
+ "etag": "u3gDQq1wHTHf1kQyDxYwJk9FkHc",
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "etag-video-FSyAehMdpyI",
+   "id": "FSyAehMdpyI",
+   "snippet": {
+    "publishedAt": "2013-02-11T20:24:01Z",
+    "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+    "title": "The Nucleus: Crash Course Chemistry #1",
+    "description": "Hank Green kicks off Crash Course Chemistry with a look at the nucleus.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/FSyAehMdpyI/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/FSyAehMdpyI/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/FSyAehMdpyI/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     }
+    },
+    "channelTitle": "CrashCourse",
+    "tags": [
+     "chemistry"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "localized": {
+     "title": "The Nucleus: Crash Course Chemistry #1",
+     "description": "Hank Green kicks off Crash Course Chemistry with a look at the nucleus."
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "PT10M11S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "etag-video-0RRVV4Diomg",
+   "id": "0RRVV4Diomg",
+   "snippet": {
+    "publishedAt": "2013-03-05T00:30:02Z",
+    "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+    "title": "The Periodic Table: Crash Course Chemistry #4",
+    "description": "Hank gives us a tour of the most important table ever.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/0RRVV4Diomg/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/0RRVV4Diomg/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/0RRVV4Diomg/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     }
+    },
+    "channelTitle": "CrashCourse",
+    "tags": [
+     "chemistry"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "localized": {
+     "title": "The Periodic Table: Crash Course Chemistry #4",
+     "description": "Hank gives us a tour of the most important table ever."
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "PT11M21S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "etag-video-ccLicense01",
+   "id": "ccLicense01",
+   "snippet": {
+    "publishedAt": "2021-09-01T12:00:00Z",
+    "channelId": "UC0000000000000000000001",
+    "title": "Balancing Equations & Stoichiometry",
+    "description": "A worked example, released under Creative Commons.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/ccLicense01/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/ccLicense01/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/ccLicense01/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     }
+    },
+    "channelTitle": "Open Chemistry Lab",
+    "tags": [
+     "chemistry"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "localized": {
+     "title": "Balancing Equations & Stoichiometry",
+     "description": "A worked example, released under Creative Commons."
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "PT8M2S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "creativeCommon",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "etag-video-liveStream1",
+   "id": "liveStream1",
+   "snippet": {
+    "publishedAt": "2026-12-22T18:00:00Z",
+    "channelId": "UC0000000000000000000002",
+    "title": "Chemistry Study With Me (LIVE)",
+    "description": "Live now.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/liveStream1/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/liveStream1/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/liveStream1/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     }
+    },
+    "channelTitle": "Study Stream",
+    "tags": [
+     "chemistry"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "live",
+    "localized": {
+     "title": "Chemistry Study With Me (LIVE)",
+     "description": "Live now."
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "P0D",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   }
+  }
+ ],
+ "pageInfo": {
+  "totalResults": 4,
+  "resultsPerPage": 4
+ }
+}

@@ -41,7 +41,8 @@ public enum SchemaV1: VersionedSchema {
         public var resumePoint: ResumePoint?
         public var buildJobID: String?
         public var packageVersion: Int = 1
-        public var placementResult: PlacementResult?
+        /// Use `placement` (ModelAccessors) to read and write it.
+        public var placementResult: PlacementRecord?
         public var previousCourseID: UUID?
         public var nextCourseID: UUID?
         @Relationship(deleteRule: .cascade, inverse: \Module.course) public var modules: [Module]? = []

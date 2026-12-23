@@ -115,6 +115,15 @@ public struct QuizDTO: Codable, Hashable, Sendable, Identifiable {
     /// Gate quizzes draw this many questions from the pool; nil means every question.
     public var questionCount: Int?
     public var questions: [QuizQuestion]
+
+    public init(id: String, kind: QuizKind, passThreshold: Double = 0.8, questionCount: Int? = nil,
+                questions: [QuizQuestion]) {
+        self.id = id
+        self.kind = kind
+        self.passThreshold = passThreshold
+        self.questionCount = questionCount
+        self.questions = questions
+    }
 }
 
 public struct CardDTO: Codable, Hashable, Sendable, Identifiable {
@@ -209,6 +218,11 @@ public struct CourseInfoDTO: Codable, Hashable, Sendable {
 public struct PlacementResult: Codable, Hashable, Sendable {
     public var score: Double
     public var knownObjectiveIDs: [String]
+
+    public init(score: Double, knownObjectiveIDs: [String] = []) {
+        self.score = score
+        self.knownObjectiveIDs = knownObjectiveIDs
+    }
 
     enum CodingKeys: String, CodingKey {
         case score

@@ -24,6 +24,25 @@ enum PreviewData {
     }
 
     static var course: Course { store.mostRecentCourse()! }
+
+    /// The bundled sample course as a package, for the draft review.
+    static let samplePackage: CoursePackage = PolymathApp.bundledSamplePackage()!
+
+    /// Mock services, with the mock server saved in Settings, for the builder's monitor.
+    static let builderEnvironment = AppEnvironment.mock(latency: .zero, connected: true,
+                                                        packageProvider: PolymathApp.bundledSamplePackage)
+    private static let builderSettings = builderEnvironment.makeServerSettings()
+    private static var monitors: [ObjectIdentifier: BuildMonitor] = [:]
+
+    /// One build monitor per preview store, so a preview can put builds in a known state.
+    static func builds(_ store: Store) -> BuildMonitor {
+        if let monitor = monitors[ObjectIdentifier(store)] { return monitor }
+        let settings = builderSettings
+        let monitor = BuildMonitor(environment: builderEnvironment, credentials: { settings.savedCredentials },
+                                   store: store)
+        monitors[ObjectIdentifier(store)] = monitor
+        return monitor
+    }
 }
 
 extension View {
@@ -38,5 +57,7 @@ extension View {
             .environment(ServerStatus(credentials: { nil }, makeClient: env.makeAPIClient))
             .environment(Router())
             .environment(ActivityTracker())
+            .environment(PreviewData.builds(store))
+            .environment(DeepLinkInbox())
     }
 }

@@ -2,16 +2,53 @@ import PolymathCore
 import PolymathData
 import SwiftUI
 
-/// A course in the Courses grid: symbol, title, progress ring, mastery, the next lesson and Resume.
+/// A course in the Courses grid: symbol, title, progress ring, mastery, the next lesson and Resume. A draft shows
+/// its build's status and opens the build progress or review.
 struct CourseCard: View {
     let course: Course
     let zoom: Namespace.ID
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
+    @Environment(BuildMonitor.self) private var builds
     @State private var confirmDelete = false
+    @State private var confirmDiscard = false
     @State private var actionError: String?
 
     var body: some View {
+        if course.status == .draft { draftCard } else { courseCard }
+    }
+
+    private var draftCard: some View {
+        NavigationLink(value: Route.build(course.id)) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                Image(systemName: "sparkles")
+                    .font(.title2)
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+                Text(course.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                DraftStatusLine(course: course)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("course.card.\(course.title)")
+        .padding(Spacing.l)
+        .glassSurface(cornerRadius: Radius.card)
+        .contextMenu {
+            Button("Discard draft…", systemImage: "trash", role: .destructive) { confirmDiscard = true }
+        }
+        .confirmationDialog("Discard \(course.title)?", isPresented: $confirmDiscard, titleVisibility: .visible) {
+            Button("Discard draft", role: .destructive) { builds.discard(course) }
+        } message: {
+            Text("The draft and its build are deleted. This can't be undone.")
+        }
+    }
+
+    @ViewBuilder private var courseCard: some View {
         let progress = course.progress
         VStack(alignment: .leading, spacing: Spacing.m) {
             NavigationLink(value: Route.course(course.id)) {

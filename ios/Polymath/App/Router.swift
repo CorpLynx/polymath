@@ -9,6 +9,8 @@ enum AppTab: Hashable {
 enum Route: Hashable {
     case course(UUID)
     case lesson(UUID)
+    /// A draft course's build progress, then its review.
+    case build(UUID)
 }
 
 /// Selected tab and each tab's navigation path, so any screen (onboarding, Resume, Next lesson) can navigate.
@@ -17,6 +19,7 @@ final class Router {
     var tab: AppTab = .today
     var todayPath: [Route] = []
     var coursesPath: [Route] = []
+    var buildPath: [Route] = []
     /// A highlight the next lesson to open should scroll to (from Notes).
     var focusHighlight: UUID?
 
@@ -24,7 +27,8 @@ final class Router {
         switch tab {
         case .today: todayPath
         case .courses: coursesPath
-        case .study, .build: []
+        case .build: buildPath
+        case .study: []
         }
     }
 
@@ -32,7 +36,8 @@ final class Router {
         switch tab {
         case .today: todayPath = path
         case .courses: coursesPath = path
-        case .study, .build: break
+        case .build: buildPath = path
+        case .study: break
         }
     }
 
@@ -40,6 +45,12 @@ final class Router {
     func showCourse(_ id: UUID, lesson: UUID? = nil) {
         tab = .courses
         coursesPath = [.course(id)] + (lesson.map { [.lesson($0)] } ?? [])
+    }
+
+    /// Shows a draft's build progress (or its review) on the Build tab.
+    func showBuild(_ draftID: UUID) {
+        tab = .build
+        buildPath = [.build(draftID)]
     }
 
     /// Replaces the lesson on top of a tab's stack (Next lesson), or pushes it if a lesson isn't on top.

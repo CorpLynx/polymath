@@ -13,6 +13,22 @@ public struct ResumePoint: Codable, Hashable, Sendable {
     }
 }
 
+/// A placement result as a course stores it. SwiftData stores a single struct attribute field by field under its
+/// property names, and `PlacementResult`'s wire names (`knownObjectiveIds`) differ from them, which traps on save.
+public struct PlacementRecord: Codable, Hashable, Sendable {
+    public var score: Double
+    public var knownObjectiveIDs: [String]
+
+    public init(score: Double, knownObjectiveIDs: [String]) {
+        self.score = score
+        self.knownObjectiveIDs = knownObjectiveIDs
+    }
+
+    public init(_ result: PlacementResult) {
+        self.init(score: result.score, knownObjectiveIDs: result.knownObjectiveIDs)
+    }
+}
+
 /// One answer in a quiz attempt. `overridden` is set when the learner taps "I was right".
 public struct AnswerRecord: Codable, Hashable, Sendable {
     public var questionID: String

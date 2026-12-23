@@ -58,13 +58,15 @@ private func client(_ handler: @escaping StubURLProtocol.Handler) throws -> Live
     }
 
     @Test func keepsOtherProblemsWhole() async throws {
-        let api = try client { _ in (503, problem("provider_unavailable", 503)) }
+        // Slugs the app has no special handling for (provider_unavailable and the other builder slugs do: see
+        // BuilderAPITests).
+        let api = try client { _ in (500, problem("internal_error", 500)) }
         do {
             _ = try await api.providers()
             Issue.record("expected an error")
         } catch {
             guard case .server(let p) = error else { Issue.record("got \(error)"); return }
-            #expect(p.type == "provider_unavailable" && p.status == 503)
+            #expect(p.type == "internal_error" && p.status == 500)
         }
     }
 

@@ -1,0 +1,192 @@
+{
+ "count": 44,
+ "next": "https://gutendex.com/books/?languages=en%2Cla&page=2&search=caesar",
+ "previous": null,
+ "results": [
+  {
+   "id": 6400,
+   "title": "The Lives of the Twelve Caesars, Complete",
+   "authors": [
+    {
+     "name": "Suetonius",
+     "birth_year": null,
+     "death_year": null
+    }
+   ],
+   "summaries": [
+    "\"The Lives of the Twelve Caesars, Complete\" by Suetonius is a set of twelve biographies written in 121 CE. This ancient work chronicles the lives of Julius Caesar and the first eleven Roman emperors, from Augustus through Domitian. Suetonius served as personal secretary to Emperor Hadrian when he composed these intimate portraits. Drawing on official archives, personal letters, and contemporary ac"
+   ],
+   "editors": [
+    {
+     "name": "Forester, Thomas",
+     "birth_year": null,
+     "death_year": null
+    }
+   ],
+   "translators": [
+    {
+     "name": "Thomson, Alexander, M.D.",
+     "birth_year": null,
+     "death_year": null
+    }
+   ],
+   "subjects": [
+    "Emperors -- Rome -- Biography -- Early works to 1800",
+    "Rome -- History -- Empire, 30 B.C.-284 A.D."
+   ],
+   "bookshelves": [
+    "Category: Biographies",
+    "Category: History - Ancient"
+   ],
+   "languages": [
+    "en"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/6400.html.images",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/6400.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/6400.kf8.images",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/6400.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/6400/pg6400.cover.medium.jpg",
+    "application/octet-stream": "https://www.gutenberg.org/files/6400/6400-0.zip",
+    "text/plain; charset=us-ascii": "https://www.gutenberg.org/files/6400/6400.txt",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/6400.txt.utf-8"
+   },
+   "download_count": 6841
+  },
+  {
+   "id": 10657,
+   "title": "\"De Bello Gallico\" and Other Commentaries",
+   "authors": [
+    {
+     "name": "Caesar, Julius",
+     "birth_year": -99,
+     "death_year": -43
+    }
+   ],
+   "summaries": [
+    "\"De Bello Gallico\" and Other Commentaries by Julius Caesar is a historical account written in the late 1st century BC. The work details Julius Caesar's military campaigns, particularly his conquests in Gaul, where he sought to expand Roman influence and assert control over various tribes. Through a first-person narrative, Caesar not only documents tactical maneuvers but also provides insight into "
+   ],
+   "editors": [],
+   "translators": [
+    {
+     "name": "McDevitte, W. A. (William Alexander)",
+     "birth_year": null,
+     "death_year": null
+    }
+   ],
+   "subjects": [
+    "Gaul -- History -- Gallic Wars, 58-51 B.C.",
+    "Rome -- History -- Civil War, 49-48 B.C."
+   ],
+   "bookshelves": [
+    "Category: History - Ancient",
+    "Category: History - Warfare",
+    "Classical Antiquity"
+   ],
+   "languages": [
+    "en"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/10657.html.images",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/10657.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/10657.kf8.images",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/10657.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/10657/pg10657.cover.medium.jpg",
+    "application/octet-stream": "https://www.gutenberg.org/cache/epub/10657/pg10657-h.zip",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/10657.txt.utf-8",
+    "text/plain; charset=us-ascii": "https://www.gutenberg.org/files/10657/10657-0.txt"
+   },
+   "download_count": 4368
+  },
+  {
+   "id": 1522,
+   "title": "Julius Caesar",
+   "authors": [
+    {
+     "name": "Shakespeare, William",
+     "birth_year": 1564,
+     "death_year": 1616
+    }
+   ],
+   "summaries": [
+    "\"Julius Caesar\" by William Shakespeare is a historical tragedy written and first performed in 1599. The play dramatizes the conspiracy to assassinate the Roman dictator Julius Caesar and the civil war that follows. Though named after Caesar, the work centers on Brutus, whose struggle between personal loyalty and public duty drives the narrative. As conspirators strike and political rhetoric inflam"
+   ],
+   "editors": [],
+   "translators": [],
+   "subjects": [
+    "Assassins -- Drama",
+    "Brutus, Marcus Junius, 85 B.C.?-42 B.C. -- Drama",
+    "Caesar, Julius -- Assassination -- Drama",
+    "Conspiracies -- Drama",
+    "Rome -- History -- Civil War, 43-31 B.C. -- Drama",
+    "Tragedies (Drama)"
+   ],
+   "bookshelves": [
+    "Category: British Literature",
+    "Category: Classics of Literature",
+    "Category: Plays/Films/Dramas"
+   ],
+   "languages": [
+    "en"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/1522.html.images",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/1522.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/1522.kf8.images",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/1522.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/1522/pg1522.cover.medium.jpg",
+    "application/octet-stream": "https://www.gutenberg.org/cache/epub/1522/pg1522-h.zip",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/1522.txt.utf-8",
+    "text/plain; charset=us-ascii": "https://www.gutenberg.org/files/1522/1522-0.txt"
+   },
+   "download_count": 4161
+  },
+  {
+   "id": 218,
+   "title": "C. Iuli Caesaris De Bello Gallico, I-IV",
+   "authors": [
+    {
+     "name": "Caesar, Julius",
+     "birth_year": -99,
+     "death_year": -43
+    }
+   ],
+   "summaries": [
+    "\"C. Iuli Caesaris De Bello Gallico, I-IV\" by Julius Caesar is a first-hand account written between 58-50 BC. Caesar narrates his nine-year campaign to conquer Gaul, describing battles against Celtic and Germanic peoples who resisted Roman expansion. Written in third person, this military commentary details conflicts from the Helvetii migration through the mass revolt led by Vercingetorix. Caesar's"
+   ],
+   "editors": [],
+   "translators": [],
+   "subjects": [
+    "Gaul -- History -- Gallic Wars, 58-51 B.C."
+   ],
+   "bookshelves": [
+    "Category: History - Ancient",
+    "Category: History - Warfare",
+    "Classical Antiquity"
+   ],
+   "languages": [
+    "la"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/218.html.images",
+    "text/html; charset=iso-8859-1": "https://www.gutenberg.org/files/218/218-h/218-h.htm",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/218.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/218.kf8.images",
+    "text/plain; charset=iso-8859-1": "https://www.gutenberg.org/files/218/218.txt",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/218.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/218/pg218.cover.medium.jpg",
+    "application/octet-stream": "https://www.gutenberg.org/cache/epub/218/pg218-h.zip",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/218.txt.utf-8"
+   },
+   "download_count": 1760
+  }
+ ]
+}

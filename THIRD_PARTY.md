@@ -88,7 +88,7 @@ The bundled sample course links to and cites these sources without copying them.
 
 | Source | Use | License |
 | --- | --- | --- |
-| OpenStax *Chemistry 2e* (Flowers, Theopold, Langley, Robinson) | Core text, linked by section | CC BY 4.0 |
+| OpenStax *Chemistry 2e* (Flowers, Theopold, Langley, Robinson) | Core text, linked by section, not copied | CC BY-NC-SA 4.0 |
 | PhET Interactive Simulations, University of Colorado Boulder | Linked simulations | CC BY 4.0 |
 | Crash Course Chemistry (YouTube) | Embedded videos, not stored | Standard YouTube License |
 

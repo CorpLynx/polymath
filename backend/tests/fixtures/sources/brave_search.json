@@ -1,0 +1,191 @@
+{
+ "type": "search",
+ "query": {
+  "original": "stoichiometry",
+  "show_strict_warning": false,
+  "is_navigational": false,
+  "is_news_breaking": false,
+  "spellcheck_off": true,
+  "country": "us",
+  "bad_results": false,
+  "should_fallback": false,
+  "postal_code": "",
+  "city": "",
+  "header_country": "",
+  "more_results_available": true,
+  "state": ""
+ },
+ "mixed": {
+  "type": "mixed",
+  "main": [
+   {
+    "type": "web",
+    "index": 0,
+    "all": false
+   },
+   {
+    "type": "web",
+    "index": 1,
+    "all": false
+   },
+   {
+    "type": "web",
+    "index": 2,
+    "all": false
+   },
+   {
+    "type": "web",
+    "index": 3,
+    "all": false
+   },
+   {
+    "type": "web",
+    "index": 4,
+    "all": false
+   }
+  ],
+  "top": [],
+  "side": []
+ },
+ "web": {
+  "type": "search",
+  "results": [
+   {
+    "title": "<strong>Stoichiometry</strong> (article) | Khan Academy",
+    "url": "https://www.khanacademy.org/science/chemistry/chemical-reactions-stoichiome/stoichiometry-ideal/a/stoichiometry",
+    "is_source_local": false,
+    "is_source_both": false,
+    "description": "<strong>Stoichiometry</strong> is the relationship between the amounts of reactants and products in a chemical reaction.",
+    "page_age": "2023-03-14T00:00:00",
+    "profile": {
+     "name": "Khan Academy",
+     "url": "https://www.khanacademy.org/science/chemistry/chemical-reactions-stoichiome/stoichiometry-ideal/a/stoichiometry",
+     "long_name": "khanacademy.org",
+     "img": "https://imgs.search.brave.com/favicon.png"
+    },
+    "language": "en",
+    "family_friendly": true,
+    "type": "search_result",
+    "subtype": "generic",
+    "is_live": false,
+    "meta_url": {
+     "scheme": "https",
+     "netloc": "khanacademy.org",
+     "hostname": "www.khanacademy.org",
+     "favicon": "https://imgs.search.brave.com/favicon.png",
+     "path": " › science › chemistry › chemical-reactions-stoichiome › stoichiometry-ideal › a › stoichiometry"
+    },
+    "age": "2023-03-14"
+   },
+   {
+    "title": "Stoichiometry Workbook: Amazon.com: Books",
+    "url": "https://www.amazon.com/dp/0000000000",
+    "is_source_local": false,
+    "is_source_both": false,
+    "description": "Buy Stoichiometry Workbook on Amazon.com. FREE SHIPPING on qualified orders.",
+    "page_age": "2022-01-05T00:00:00",
+    "profile": {
+     "name": "Amazon",
+     "url": "https://www.amazon.com/dp/0000000000",
+     "long_name": "amazon.com",
+     "img": "https://imgs.search.brave.com/favicon.png"
+    },
+    "language": "en",
+    "family_friendly": true,
+    "type": "search_result",
+    "subtype": "generic",
+    "is_live": false,
+    "meta_url": {
+     "scheme": "https",
+     "netloc": "amazon.com",
+     "hostname": "www.amazon.com",
+     "favicon": "https://imgs.search.brave.com/favicon.png",
+     "path": " › dp › 0000000000"
+    },
+    "age": "2022-01-05"
+   },
+   {
+    "title": "Stoichiometry - Library Genesis",
+    "url": "https://libgen.rs/search.php?req=stoichiometry",
+    "is_source_local": false,
+    "is_source_both": false,
+    "description": "Download books for free.",
+    "page_age": "2024-06-01T00:00:00",
+    "profile": {
+     "name": "libgen.rs",
+     "url": "https://libgen.rs/search.php?req=stoichiometry",
+     "long_name": "libgen.rs",
+     "img": "https://imgs.search.brave.com/favicon.png"
+    },
+    "language": "en",
+    "family_friendly": true,
+    "type": "search_result",
+    "subtype": "generic",
+    "is_live": false,
+    "meta_url": {
+     "scheme": "https",
+     "netloc": "libgen.rs",
+     "hostname": "libgen.rs",
+     "favicon": "https://imgs.search.brave.com/favicon.png",
+     "path": " › search.php"
+    },
+    "age": "2024-06-01"
+   },
+   {
+    "title": "Stoichiometry - Chemistry for Massive Creatures - YouTube",
+    "url": "https://www.youtube.com/watch?v=UL1jmJaUkaQ",
+    "is_source_local": false,
+    "is_source_both": false,
+    "description": "Crash Course Chemistry #6.",
+    "page_age": "2013-03-19T00:00:00",
+    "profile": {
+     "name": "YouTube",
+     "url": "https://www.youtube.com/watch?v=UL1jmJaUkaQ",
+     "long_name": "youtube.com",
+     "img": "https://imgs.search.brave.com/favicon.png"
+    },
+    "language": "en",
+    "family_friendly": true,
+    "type": "search_result",
+    "subtype": "generic",
+    "is_live": false,
+    "meta_url": {
+     "scheme": "https",
+     "netloc": "youtube.com",
+     "hostname": "www.youtube.com",
+     "favicon": "https://imgs.search.brave.com/favicon.png",
+     "path": " › watch"
+    },
+    "age": "2013-03-19"
+   },
+   {
+    "title": "4.3: Reaction Stoichiometry - Chemistry LibreTexts",
+    "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/04%3A_Stoichiometry_of_Chemical_Reactions/4.03%3A_Reaction_Stoichiometry",
+    "is_source_local": false,
+    "is_source_both": false,
+    "description": "A balanced chemical equation may be used to describe a reaction&#x27;s <strong>stoichiometry</strong>.",
+    "page_age": "2022-09-08T00:00:00",
+    "profile": {
+     "name": "Chemistry LibreTexts",
+     "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/04%3A_Stoichiometry_of_Chemical_Reactions/4.03%3A_Reaction_Stoichiometry",
+     "long_name": "chem.libretexts.org",
+     "img": "https://imgs.search.brave.com/favicon.png"
+    },
+    "language": "en",
+    "family_friendly": true,
+    "type": "search_result",
+    "subtype": "generic",
+    "is_live": false,
+    "meta_url": {
+     "scheme": "https",
+     "netloc": "chem.libretexts.org",
+     "hostname": "chem.libretexts.org",
+     "favicon": "https://imgs.search.brave.com/favicon.png",
+     "path": " › Bookshelves › General_Chemistry › Chemistry_2e_(OpenStax) › 04%3A_Stoichiometry_of_Chemical_Reactions › 4.03%3A_Reaction_Stoichiometry"
+    },
+    "age": "2022-09-08"
+   }
+  ],
+  "family_friendly": true
+ }
+}

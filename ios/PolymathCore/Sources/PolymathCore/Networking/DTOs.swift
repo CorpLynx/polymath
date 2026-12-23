@@ -32,5 +32,61 @@ public struct Problem: Codable, Hashable, Sendable {
     public var title: String
     public var status: Int
     public var detail: String?
+    /// Field problems, for `invalid_brief` (and request validation).
+    public var errors: [FieldProblem]?
     public var retryAfter: Int?
+
+    public init(type: String, title: String, status: Int, detail: String? = nil, errors: [FieldProblem]? = nil,
+                retryAfter: Int? = nil) {
+        self.type = type
+        self.title = title
+        self.status = status
+        self.detail = detail
+        self.errors = errors
+        self.retryAfter = retryAfter
+    }
+
+    enum CodingKeys: String, CodingKey { case type, title, status, detail, errors, retryAfter }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        type = try c.decode(String.self, forKey: .type)
+        title = try c.decode(String.self, forKey: .title)
+        status = try c.decode(Int.self, forKey: .status)
+        detail = try c.decodeIfPresent(String.self, forKey: .detail)
+        // A malformed list shouldn't hide the problem itself.
+        errors = (try? c.decodeIfPresent([FieldProblem].self, forKey: .errors)) ?? nil
+        retryAfter = try c.decodeIfPresent(Int.self, forKey: .retryAfter)
+    }
+}
+
+/// One entry of a problem's `errors`: `{"loc": ["brief", "dailyMinutes"], "msg": "..."}`. Path parts can be
+/// strings or list indexes on the wire; both are kept as strings.
+public struct FieldProblem: Codable, Hashable, Sendable {
+    public var loc: [String]
+    public var msg: String
+
+    public init(loc: [String], msg: String) {
+        self.loc = loc
+        self.msg = msg
+    }
+
+    /// The field the problem is about: the last name in `loc` (list indexes skipped).
+    public var field: String? { loc.last { Int($0) == nil } }
+
+    enum CodingKeys: String, CodingKey { case loc, msg }
+
+    private struct PathPart: Decodable {
+        let value: String
+        init(from decoder: any Decoder) throws {
+            let c = try decoder.singleValueContainer()
+            if let int = try? c.decode(Int.self) { value = String(int) } else { value = try c.decode(String.self) }
+        }
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        loc = try c.decodeIfPresent([PathPart].self, forKey: .loc)?.map(\.value) ?? []
+        msg = try c.decode(String.self, forKey: .msg)
+    }
 }

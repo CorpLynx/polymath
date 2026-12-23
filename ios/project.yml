@@ -63,6 +63,10 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: com.corplynx.polymath
             CFBundleURLSchemes: [polymath]
+        # Background app refresh polls unfinished course builds and posts "Your course draft is ready" (until the
+        # backend sends APNs pushes). The identifier matches BuildBackground.refreshIdentifier.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.corplynx.polymath.build-refresh]
         # Plain HTTP only to local-network servers (development); ServerAddress enforces the same rule.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true

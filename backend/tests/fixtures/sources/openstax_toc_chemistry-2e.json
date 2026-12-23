@@ -1,0 +1,102 @@
+{
+ "title": "Chemistry 2e",
+ "revised": "2026-07-08T18:00:54+00:00",
+ "tree": {
+  "id": "7fccc9cf-9b71-44f6-800b-f9457fd64335@3be4b60",
+  "title": "Chemistry 2e",
+  "contents": [
+   {
+    "id": "138634ed-6ed0-4edb-b13d-b78d388028b0@",
+    "title": "<span data-type=\"\" itemprop=\"\" class=\"os-text\">Preface</span>",
+    "toc_type": "book-content",
+    "toc_target_type": "preface",
+    "slug": "preface"
+   },
+   {
+    "id": "da9a3ba3-df5e-5a7c-85a1-2ceb4533d65d@3be4b60",
+    "title": "<span class=\"os-number\"><span class=\"os-part-text\">Chapter </span>1</span>\n<span class=\"os-divider\"> </span>\n<span class=\"os-text\" data-type=\"\" itemprop=\"\">Essential Ideas</span>",
+    "toc_type": "chapter",
+    "contents": [
+     {
+      "id": "0d8fa7a1-89a1-46a8-b340-aa25a6093908@",
+      "title": "<span data-type=\"\" itemprop=\"\" class=\"os-text\">Introduction</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "intro",
+      "slug": "1-introduction"
+     },
+     {
+      "id": "e4d0a888-2602-4b89-ae08-c1abd498a239@",
+      "title": "<span class=\"os-number\">1.1</span><span class=\"os-divider\"> </span><span data-type=\"\" itemprop=\"\" class=\"os-text\">Chemistry in Context</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "numbered-section",
+      "slug": "1-1-chemistry-in-context"
+     },
+     {
+      "id": "7d9dde51-8917-4f91-8cbb-24f7712c80dd@",
+      "title": "<span class=\"os-number\">1.2</span><span class=\"os-divider\"> </span><span data-type=\"\" itemprop=\"\" class=\"os-text\">Phases and Classification of Matter</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "numbered-section",
+      "slug": "1-2-phases-and-classification-of-matter"
+     },
+     {
+      "id": "dfdd5419-1eac-4c06-a0af-e73023e6b015@",
+      "title": "<span class=\"os-number\">1.3</span><span class=\"os-divider\"> </span><span data-type=\"\" itemprop=\"\" class=\"os-text\">Physical and Chemical Properties</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "numbered-section",
+      "slug": "1-3-physical-and-chemical-properties"
+     }
+    ],
+    "slug": "1-essential-ideas"
+   },
+   {
+    "id": "9c6d4115-0cd0-5d6b-baaf-19c29a6b31f3@3be4b60",
+    "title": "<span class=\"os-number\"><span class=\"os-part-text\">Chapter </span>2</span>\n<span class=\"os-divider\"> </span>\n<span class=\"os-text\" data-type=\"\" itemprop=\"\">Atoms, Molecules, and Ions</span>",
+    "toc_type": "chapter",
+    "contents": [
+     {
+      "id": "b49c3d38-7dfb-4979-ba45-12fdd44f2cc8@",
+      "title": "<span data-type=\"\" itemprop=\"\" class=\"os-text\">Introduction</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "intro",
+      "slug": "2-introduction"
+     },
+     {
+      "id": "3c9c47d2-06f5-42b3-ba17-2248cc3dd7a9@",
+      "title": "<span class=\"os-number\">2.1</span><span class=\"os-divider\"> </span><span data-type=\"\" itemprop=\"\" class=\"os-text\">Early Ideas in Atomic Theory</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "numbered-section",
+      "slug": "2-1-early-ideas-in-atomic-theory"
+     },
+     {
+      "id": "bd29edc8-a139-456b-bc95-cee49b2fa5b1@",
+      "title": "<span class=\"os-number\">2.2</span><span class=\"os-divider\"> </span><span data-type=\"\" itemprop=\"\" class=\"os-text\">Evolution of Atomic Theory</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "numbered-section",
+      "slug": "2-2-evolution-of-atomic-theory"
+     },
+     {
+      "id": "e82ac421-e027-4ba2-8c34-2b8bdde7f3dc@",
+      "title": "<span class=\"os-number\">2.3</span><span class=\"os-divider\"> </span><span data-type=\"\" itemprop=\"\" class=\"os-text\">Atomic Structure and Symbolism</span>",
+      "toc_type": "book-content",
+      "toc_target_type": "numbered-section",
+      "slug": "2-3-atomic-structure-and-symbolism"
+     }
+    ],
+    "slug": "2-atoms-molecules-and-ions"
+   }
+  ],
+  "slug": "chemistry-2e"
+ },
+ "slug": "chemistry-2e",
+ "id": "7fccc9cf-9b71-44f6-800b-f9457fd64335",
+ "version": "3be4b60",
+ "license": {
+  "url": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "name": "Creative Commons Attribution-NonCommercial-ShareAlike License"
+ },
+ "language": "en",
+ "content": "",
+ "repo_schema_version": 1,
+ "style_name": "chemistry",
+ "style_href": "../resources/styles/webview-generic.css"
+}

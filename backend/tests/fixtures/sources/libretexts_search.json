@@ -1,0 +1,141 @@
+{
+ "err": false,
+ "numResults": 344,
+ "results": [
+  {
+   "bookID": "chem-342361",
+   "title": "The Video Textbook of General Chemistry (Farmer)",
+   "author": "",
+   "affiliation": "",
+   "library": "chem",
+   "subject": "General Chemistry",
+   "location": "central",
+   "course": "",
+   "program": "",
+   "license": "",
+   "thumbnail": "https://chem.libretexts.org/@api/deki/pages/342361/files/=mindtouch.page%2523thumbnail",
+   "links": {
+    "online": "https://chem.libretexts.org/Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)",
+    "pdf": "https://downloads.libretexts.org/api/v1/download/chem-342361/pdf",
+    "buy": "https://commons.libretexts.org/store/product/chem-342361",
+    "zip": "https://downloads.libretexts.org/api/v1/download/chem-342361/pages",
+    "files": "https://downloads.libretexts.org/api/v1/download/chem-342361/publication",
+    "lms": "https://downloads.libretexts.org/api/v1/download/chem-342361/thincc"
+   },
+   "summary": "Welcome to The Video Textbook of General Chemistry. The map contains links to over 260 videos which discuss all the topics covered during a year-long general chemistry course. The videos are designed to be included into other Libretext projects and to help students understand general chemistry.",
+   "lastUpdated": "Wed, 04 Aug 2021 23:31:44 GMT",
+   "rating": 4.5,
+   "libraryTags": [
+    "article:topic-category",
+    "coverpage:yes",
+    "Farmer Bookmap",
+    "General Chemistry",
+    "General Chemistry Videos",
+    "showtoc:no",
+    "videos"
+   ],
+   "thumbnailIsAnimated": false,
+   "projectTags": [],
+   "courseNormalized": "",
+   "publicAssets": 0,
+   "instructorAssets": 0,
+   "lastSyncedAt": "2026-10-06T20:49:17.190Z",
+   "syncedBy": "conductor",
+   "exportInfo": {
+    "isCompiled": true,
+    "lastCompiled": 1787130618605,
+    "compiledBy": "shapeshift"
+   },
+   "shelfPath": "Bookshelves/General_Chemistry/The_Video_Textbook_of_General_Chemistry_(Farmer)"
+  },
+  {
+   "bookID": "chem-78699",
+   "title": "Chemistry - Atoms First",
+   "author": "OpenSTAX",
+   "affiliation": "",
+   "library": "chem",
+   "subject": "General Chemistry",
+   "location": "central",
+   "course": "",
+   "program": "",
+   "license": "ccby",
+   "thumbnail": "https://chem.libretexts.org/@api/deki/pages/78699/files/=mindtouch.page%2523thumbnail",
+   "links": {
+    "online": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_-_Atoms_First_1e_(OpenSTAX)",
+    "pdf": "https://downloads.libretexts.org/api/v1/download/chem-78699/pdf",
+    "buy": "https://commons.libretexts.org/store/product/chem-78699",
+    "zip": "https://downloads.libretexts.org/api/v1/download/chem-78699/pages",
+    "files": "https://downloads.libretexts.org/api/v1/download/chem-78699/publication",
+    "lms": "https://downloads.libretexts.org/api/v1/download/chem-78699/thincc"
+   },
+   "summary": "",
+   "lastUpdated": "Tue, 24 Dec 2024 02:23:37 GMT",
+   "libraryTags": [
+    "article:topic-category",
+    "authorname:openstax",
+    "coverpage:yes",
+    "license:ccby",
+    "lulu@Chemistry - Atoms First@OpenSTAX@@Chemistry - Atoms First",
+    "showtoc:no"
+   ],
+   "thumbnailIsAnimated": false,
+   "projectTags": [],
+   "courseNormalized": "",
+   "publicAssets": 0,
+   "instructorAssets": 0,
+   "lastSyncedAt": "2026-10-06T20:49:17.190Z",
+   "syncedBy": "conductor",
+   "exportInfo": {
+    "contentPageCount": 1371,
+    "compiledBy": "legacy"
+   },
+   "shelfPath": "Bookshelves/General_Chemistry/Chemistry_-_Atoms_First_1e_(OpenSTAX)"
+  },
+  {
+   "bookID": "chem-21655",
+   "title": "Chemistry - The Central Science",
+   "author": "LibreTexts",
+   "affiliation": " ",
+   "library": "chem",
+   "subject": "General Chemistry",
+   "location": "central",
+   "course": "",
+   "program": "",
+   "license": "ccbyncsa",
+   "thumbnail": "https://chem.libretexts.org/@api/deki/pages/21655/files/=mindtouch.page%2523thumbnail",
+   "links": {
+    "online": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)",
+    "pdf": "https://downloads.libretexts.org/api/v1/download/chem-21655/pdf",
+    "buy": "https://commons.libretexts.org/store/product/chem-21655",
+    "zip": "https://downloads.libretexts.org/api/v1/download/chem-21655/pages",
+    "files": "https://downloads.libretexts.org/api/v1/download/chem-21655/publication",
+    "lms": "https://downloads.libretexts.org/api/v1/download/chem-21655/thincc"
+   },
+   "summary": "This Textmap is designed for the two-semester general chemistry course and has been developed to meet the scope and sequence of most general chemistry courses. The organization follows the textbook \"Chemistry: the Central Science\" by Brown et al., but the content differs in detail.",
+   "lastUpdated": "Tue, 24 Dec 2024 02:21:41 GMT",
+   "rating": 4.5,
+   "libraryTags": [
+    "article:topic-category",
+    "coverpage:yes",
+    "license:ccbyncsa",
+    "licenseversion:40",
+    "lulu@Chemistry - The Central Science@LibreTexts@ @Chemistry - The Central Science"
+   ],
+   "thumbnailIsAnimated": false,
+   "projectTags": [
+    "General Chemistry"
+   ],
+   "courseNormalized": "",
+   "publicAssets": 0,
+   "instructorAssets": 0,
+   "lastSyncedAt": "2026-10-06T20:49:17.190Z",
+   "syncedBy": "conductor",
+   "exportInfo": {
+    "isCompiled": true,
+    "lastCompiled": 1787134507553,
+    "compiledBy": "shapeshift"
+   },
+   "shelfPath": "Bookshelves/General_Chemistry/Map:_Chemistry_-_The_Central_Science_(Brown_et_al.)"
+  }
+ ]
+}

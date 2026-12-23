@@ -5,24 +5,32 @@ import SwiftUI
 
 @main
 struct PolymathApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     private let environment: AppEnvironment
     private let launch: LaunchResult
     @State private var serverSettings: ServerSettingsModel
     @State private var router = Router()
     @State private var serverStatus: ServerStatus
     @State private var activity = ActivityTracker()
+    @State private var builds: BuildMonitor?
 
     init() {
-        let environment = AppEnvironment.fromLaunchArguments()
+        // The mock server's finished builds are the bundled sample course, retitled after the brief's topic.
+        let environment = AppEnvironment.fromLaunchArguments(packageProvider: Self.bundledSamplePackage)
         self.environment = environment
         let settings = environment.makeServerSettings()
         _serverSettings = State(initialValue: settings)
         _serverStatus = State(initialValue: ServerStatus(credentials: { settings.savedCredentials },
                                                          makeClient: environment.makeAPIClient))
         launch = LaunchResult.open(environment: environment)
+        if case .ready(let store) = launch {
+            _builds = State(initialValue: BuildMonitor(environment: environment,
+                                                       credentials: { settings.savedCredentials }, store: store))
+        }
     }
 
     var body: some Scene {
+        let builds = builds
         WindowGroup {
             Group {
                 switch launch {
@@ -30,6 +38,8 @@ struct PolymathApp: App {
                     RootTabView()
                         .environment(store)
                         .modelContainer(store.container)
+                        .environment(builds)
+                        .environment(appDelegate.deepLinks)
                         .onAppear { activity.attach(store) }
                 case .failed(let message):
                     StoreFailureView(message: message)
@@ -42,6 +52,17 @@ struct PolymathApp: App {
             .environment(activity)
             .preferredColorScheme(Self.forcedColorScheme)
         }
+        // Polls unfinished builds while the app is in the background (BuildMonitor.didEnterBackground asks for it).
+        .backgroundTask(.appRefresh(BuildBackground.refreshIdentifier)) {
+            await builds?.backgroundRefresh()
+        }
+    }
+
+    nonisolated static let bundledSamplePackage: @Sendable () -> CoursePackage? = {
+        guard let url = Bundle.main.url(forResource: "SampleCourse", withExtension: "json"),
+              let data = try? Data(contentsOf: url)
+        else { return nil }
+        return try? CoursePackage.decode(from: data)
     }
 
     /// `--appearance dark|light` (UI tests and screenshots); nil follows the system.

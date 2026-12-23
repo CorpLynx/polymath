@@ -8,6 +8,8 @@ struct RootTabView: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     @Environment(ActivityTracker.self) private var activity
+    @Environment(BuildMonitor.self) private var builds
+    @Environment(DeepLinkInbox.self) private var deepLinks
     @Environment(\.scenePhase) private var scenePhase
     @State private var showSettings = false
     @State private var showOnboarding = false
@@ -29,7 +31,9 @@ struct RootTabView: View {
                 StudyView()
             }
             Tab("Build", systemImage: "sparkles", value: AppTab.build) {
-                BuildView()
+                NavigationStack(path: $router.buildPath) {
+                    BuilderView(showSettings: $showSettings)
+                }
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
@@ -53,26 +57,52 @@ struct RootTabView: View {
         .onAppear {
             if store.profile().onboardingCompletedAt == nil { showOnboarding = true }
         }
-        .onOpenURL { url in
-            // polymath://connect?server=…&token=… from the admin CLI's QR code opens Settings pre-filled.
-            if !showOnboarding, serverSettings.apply(connectLink: url) {
-                showSettings = true
-            } else if url.scheme == "polymath", url.host() == "session" {
-                router.tab = .today  // reminder notifications open Today, where Start session is
-            }
+        .onOpenURL(perform: open)
+        .onChange(of: deepLinks.pending, initial: true) { _, url in
+            guard let url else { return }
+            deepLinks.pending = nil
+            open(url)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { activity.didEnterBackground() }
-            if phase == .background { Task { await NotificationService.reschedule(store: store) } }
+            if phase == .background {
+                builds.didEnterBackground()
+                Task { await NotificationService.reschedule(store: store) }
+            }
         }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
+            // Every return to the foreground checks the builds in flight and resumes their event streams.
+            builds.didBecomeActive()
             store.mergeDuplicateStudyDays()
             await NotificationService.reschedule(store: store)
             await serverStatus.check()
         }
         .onChange(of: showSettings) { _, open in
             if !open { Task { await serverStatus.check() } }
+        }
+    }
+}
+
+extension RootTabView {
+    /// polymath:// links: connect (the admin CLI's QR code), session (reminders), build/{jobId} (build finished).
+    private func open(_ url: URL) {
+        guard url.scheme == "polymath" else { return }
+        if !showOnboarding, serverSettings.apply(connectLink: url) {
+            showSettings = true  // opens Settings pre-filled
+            return
+        }
+        switch url.host() {
+        case "session":
+            router.tab = .today  // where Start session is
+        case "build":
+            guard let jobID = url.pathComponents.dropFirst().first, let course = store.course(buildJobID: jobID) else {
+                router.tab = .build
+                return
+            }
+            if course.status == .draft { router.showBuild(course.id) } else { router.showCourse(course.id) }
+        default:
+            break
         }
     }
 }
@@ -96,6 +126,7 @@ extension View {
             switch route {
             case .course(let id): CoursePageView(courseID: id, tab: tab).zoomTransition(id: id, in: zoom)
             case .lesson(let id): LessonView(lessonID: id, tab: tab)
+            case .build(let id): BuildProgressView(draftID: id)
             }
         }
     }

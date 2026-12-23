@@ -357,17 +357,39 @@ private struct CourseLibraryView: View {
 }
 
 struct SourceRow: View {
-    let source: Source
+    let title: String
+    let kind: SourceKind
+    let provider: SourceProvider
+    let access: SourceAccess
     var locators: [String] = []
+
+    init(source: Source, locators: [String] = []) {
+        self.init(title: source.title, kind: source.kind, provider: source.provider, access: source.access,
+                  locators: locators)
+    }
+
+    /// A source from a package that isn't imported yet (the draft review).
+    init(source: SourceDTO, locators: [String] = []) {
+        self.init(title: source.title, kind: source.kind, provider: source.provider, access: source.access,
+                  locators: locators)
+    }
+
+    init(title: String, kind: SourceKind, provider: SourceProvider, access: SourceAccess, locators: [String]) {
+        self.title = title
+        self.kind = kind
+        self.provider = provider
+        self.access = access
+        self.locators = locators
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.m) {
             Image(systemName: symbol).foregroundStyle(.secondary).frame(width: 24).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(source.title).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                Text(title).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
                 HStack(spacing: Spacing.s) {
-                    Text(source.provider.displayName).font(.caption).foregroundStyle(.secondary)
-                    AccessBadge(access: source.access)
+                    Text(provider.displayName).font(.caption).foregroundStyle(.secondary)
+                    AccessBadge(access: access)
                 }
                 if !locators.isEmpty {
                     Text("Used: \(locators.joined(separator: ", "))").font(.caption).foregroundStyle(.secondary)
@@ -382,7 +404,7 @@ struct SourceRow: View {
     }
 
     private var symbol: String {
-        switch source.kind {
+        switch kind {
         case .textbook, .book: "book.closed"
         case .video: "play.rectangle"
         case .paper: "doc.text"

@@ -1,0 +1,30 @@
+{
+ "query": "stoichiometry",
+ "answer": null,
+ "images": [],
+ "results": [
+  {
+   "title": "Stoichiometry | Definition, Formula, & Facts | Britannica",
+   "url": "https://www.britannica.com/science/stoichiometry",
+   "content": "stoichiometry, in chemistry, the determination of the proportions in which elements or compounds react with one another.",
+   "score": 0.81025416,
+   "raw_content": null
+  },
+  {
+   "title": "Stoichiometry for Dummies (PDF) - Z-Library",
+   "url": "https://z-lib.io/book/12345",
+   "content": "Download the book for free.",
+   "score": 0.61,
+   "raw_content": null
+  },
+  {
+   "title": "Chemistry Workbook For Dummies | Bookshop.org",
+   "url": "https://bookshop.org/p/books/chemistry-workbook-for-dummies/123",
+   "content": "Buy a copy and support local bookstores.",
+   "score": 0.52,
+   "raw_content": null
+  }
+ ],
+ "response_time": 1.67,
+ "request_id": "123e4567-e89b-12d3-a456-426614174111"
+}

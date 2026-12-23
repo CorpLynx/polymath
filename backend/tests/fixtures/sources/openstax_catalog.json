@@ -1,0 +1,362 @@
+{
+ "meta": {
+  "total_count": 4
+ },
+ "items": [
+  {
+   "id": 207,
+   "meta": {
+    "slug": "biology-2e",
+    "type": "books.Book",
+    "detail_url": "https://openstax.org/apps/cms/api/v2/pages/207/",
+    "html_url": "https://openstax.org/details/books/biology-2e",
+    "first_published_at": "2018-03-09T15:44:46.846000-06:00",
+    "locale": "en"
+   },
+   "title": "Biology 2e",
+   "book_state": "live",
+   "cnx_id": "8d50a0af-948b-4204-a71d-4826cba765b8",
+   "book_subjects": [
+    {
+     "id": 220,
+     "meta": {
+      "type": "books.BookSubjects"
+     },
+     "subject_name": "Science",
+     "subject_page_content": "Simple to use, simple to adopt. Our science textbooks are de",
+     "subject_search_description": "Science"
+    }
+   ],
+   "description": "<p data-block-key=\"0w1zf\"><i>Biology 2e</i> is designed to cover the scope and sequence requirements of a typical two-semester biology course for science majors. The text provides comprehensive coverage of foundational research and core biology concepts through an evolutionary lens. <i>Biology</i> includes rich features that engage students in scientific inquiry, highlight careers in the biological sciences, and offer everyday applications. The book also includes various types of practice and homework questions that help students understand—and apply—key concepts.</p><p data-block-key=\"aj5fg\"><br/>The 2nd edition has been revised to incorporate clearer, more current, and more dynamic explanations, while maintaining the same organization as the first edition. Art and illustrations have been substantially improved, and the textbook features additional assessments and related resources. The first edition of <i>Biology</i> by OpenStax is available in web view <a href=\"https://cnx.org/contents/GFy_h8cu\">here</a>.<br/></p><p data-block-key=\"dxtwt\"></p>",
+   "publish_date": "2018-03-28",
+   "authors": [
+    {
+     "type": "author",
+     "value": {
+      "name": "Mary Ann Clark",
+      "university": "Texas Wesleyan University",
+      "country": "",
+      "senior_author": true,
+      "display_at_top": true
+     },
+     "id": "272afdff-9859-4bb1-9507-f0fbd1e767e8"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Matthew Douglas",
+      "university": "Grand Rapids Community College",
+      "country": "",
+      "senior_author": true,
+      "display_at_top": true
+     },
+     "id": "bb8c61c6-2734-4bb6-ab9f-4880bdb03af7"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Jung Choi",
+      "university": "Georgia Institute of Technology",
+      "country": "",
+      "senior_author": true,
+      "display_at_top": true
+     },
+     "id": "93cfb77d-acc6-441e-9db5-87129579972a"
+    }
+   ],
+   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "webview_rex_link": "https://openstax.org/books/biology-2e/pages/1-introduction"
+  },
+  {
+   "id": 43,
+   "meta": {
+    "slug": "chemistry",
+    "type": "books.Book",
+    "detail_url": "https://openstax.org/apps/cms/api/v2/pages/43/",
+    "html_url": "https://openstax.org/details/books/chemistry",
+    "first_published_at": "2016-03-09T09:57:39.246931-06:00",
+    "locale": "en"
+   },
+   "title": "Chemistry",
+   "book_state": "retired",
+   "cnx_id": "85abf193-2bd2-4908-8563-90b8a7ac8df6",
+   "book_subjects": [
+    {
+     "id": 161,
+     "meta": {
+      "type": "books.BookSubjects"
+     },
+     "subject_name": "Science",
+     "subject_page_content": "Simple to use, simple to adopt. Our science textbooks are de",
+     "subject_search_description": "Science"
+    }
+   ],
+   "description": "<p data-block-key=\"u4aen\"><i>Chemistry</i> is designed to meet the scope and sequence requirements of the two-semester general chemistry course. The textbook provides an important opportunity for students to learn the core concepts of chemistry and understand how those concepts apply to their lives and the world around them. The book also includes a number of innovative features, including interactive exercises and real-world applications, designed to enhance student learning.<br/></p>",
+   "publish_date": "2015-03-11",
+   "authors": [
+    {
+     "type": "author",
+     "value": {
+      "name": "Paul Flowers",
+      "university": "University of North Carolina at Pembroke",
+      "country": "",
+      "senior_author": true,
+      "display_at_top": true
+     },
+     "id": "76a0f0a4-7c82-44a1-b27f-f7f55969a57b"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Don Frantz",
+      "university": "Wilfrid Laurier University",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "d7f39656-8288-4126-a8e8-fd32bd1b8fc1"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Paul Hooker",
+      "university": "Westminster College",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "b100ff89-9ba4-46b1-b774-e49a648dfa47"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "George Kaminski",
+      "university": "Worcester Polytechnic Institute",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "da4ac9a5-a345-46a8-a414-6b8ba54d743e"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Jennifer Look",
+      "university": "Mercer University",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "12cb6d66-0204-41c7-b881-8afe3c89bb68"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Carol Martinez",
+      "university": "Central New Mexico Community College",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "c321effb-6ea4-4936-9fdf-4f16b5d2be40"
+    }
+   ],
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "webview_rex_link": ""
+  },
+  {
+   "id": 298,
+   "meta": {
+    "slug": "chemistry-2e",
+    "type": "books.Book",
+    "detail_url": "https://openstax.org/apps/cms/api/v2/pages/298/",
+    "html_url": "https://openstax.org/details/books/chemistry-2e",
+    "first_published_at": "2019-02-14T10:31:54.509000-06:00",
+    "locale": "en"
+   },
+   "title": "Chemistry 2e",
+   "book_state": "live",
+   "cnx_id": "7fccc9cf-9b71-44f6-800b-f9457fd64335",
+   "book_subjects": [
+    {
+     "id": 219,
+     "meta": {
+      "type": "books.BookSubjects"
+     },
+     "subject_name": "Science",
+     "subject_page_content": "Simple to use, simple to adopt. Our science textbooks are de",
+     "subject_search_description": "Science"
+    }
+   ],
+   "description": "<p data-block-key=\"r55x3\"><i>Chemistry 2e</i> is designed to meet the scope and sequence requirements of the two-semester general chemistry course. The textbook provides an important opportunity for students to learn the core concepts of chemistry and understand how those concepts apply to their lives and the world around them. The book also includes a number of innovative features, including interactive exercises and real-world applications, designed to enhance student learning. The second edition has been revised to incorporate clearer, more current, and more dynamic explanations, while maintaining the same organization as the first edition. Substantial improvements have been made in the figures, illustrations, and example exercises that support the text narrative. Changes made in<i> Chemistry 2e</i> are described in the preface to help instructors transition to the second edition. The first edition of <i>Chemistry</i> by OpenStax is available in web view <a href=\"https://openstax.org/books/chemistry/pages/1-introduction\">here</a>.</p>",
+   "publish_date": "2019-02-14",
+   "authors": [
+    {
+     "type": "author",
+     "value": {
+      "name": "Paul Flowers",
+      "university": "University of North Carolina at Pembroke",
+      "country": "",
+      "senior_author": true,
+      "display_at_top": true
+     },
+     "id": "7f108e91-9011-46b4-bf6b-53d1d6f6e5ce"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Don Frantz",
+      "university": "Wilfrid Laurier University",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "6893bec3-18cc-4369-a06a-01cbb438afd1"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Paul Hooker",
+      "university": "Westminster College",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "feaf7122-4d2e-49be-a20a-c09e004ef88d"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "George Kaminski",
+      "university": "Worcester Polytechnic Institute",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "4e353475-1232-4309-a9b3-a4f9a2818a7e"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Jennifer Look",
+      "university": "Mercer University",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "a9a54e6f-2cce-4645-9e39-1c2f31ba9c94"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Carol Martinez",
+      "university": "Central New Mexico Community College",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "98ca36b1-59fd-4efd-b961-c530d1d88acf"
+    }
+   ],
+   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "webview_rex_link": "https://openstax.org/books/chemistry-2e/pages/1-introduction"
+  },
+  {
+   "id": 299,
+   "meta": {
+    "slug": "chemistry-atoms-first-2e",
+    "type": "books.Book",
+    "detail_url": "https://openstax.org/apps/cms/api/v2/pages/299/",
+    "html_url": "https://openstax.org/details/books/chemistry-atoms-first-2e",
+    "first_published_at": "2019-02-14T09:43:18.022000-06:00",
+    "locale": "en"
+   },
+   "title": "Chemistry: Atoms First 2e",
+   "book_state": "live",
+   "cnx_id": "d9b85ee6-c57f-4861-8208-5ddf261e9c5f",
+   "book_subjects": [
+    {
+     "id": 19,
+     "meta": {
+      "type": "books.BookSubjects"
+     },
+     "subject_name": "Science",
+     "subject_page_content": "Simple to use, simple to adopt. Our science textbooks are de",
+     "subject_search_description": "Science"
+    }
+   ],
+   "description": "<p data-block-key=\"psew1\"><i>Chemistry: Atoms First 2e</i> is a peer-reviewed, openly licensed introductory textbook produced through a collaborative publishing partnership between OpenStax and the University of Connecticut and UConn Undergraduate Student Government Association.<br/><br/> This text is an atoms-first adaptation of OpenStax <i>Chemistry 2e</i>. The intention of “atoms-first” involves a few basic principles: first, it introduces atomic and molecular structure much earlier than the traditional approach, and it threads these themes through subsequent chapters. This approach may be chosen as a way to delay the introduction of material such as stoichiometry that students traditionally find abstract and difficult, thereby allowing students time to acclimate their study skills to chemistry. Additionally, it gives students a basis for understanding the application of quantitative principles to the chemistry that underlies the entire course. It also aims to center the study of chemistry on the atomic foundation that many will expand upon in a later course covering organic chemistry, easing that transition when the time arrives.<br/></p><p data-block-key=\"nbohc\">The second edition has been revised to incorporate clearer, more current, and more dynamic explanations, while maintaining the same organization as the first edition. Substantial improvements have been made in the figures, illustrations, and example exercises that support the text narrative. The first edition of <i>Chemistry: Atoms First</i> by OpenStax is available in web view <a href=\"https://openstax.org/books/chemistry-atoms-first/pages/1-introduction\">here</a>.</p>",
+   "publish_date": "2019-02-14",
+   "authors": [
+    {
+     "type": "author",
+     "value": {
+      "name": "Jennifer Look",
+      "university": "Mercer University",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "e6e95d35-a6c3-48f4-8087-afbf873566bd"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Paul Flowers",
+      "university": "University of North Carolina at Pembroke",
+      "country": "",
+      "senior_author": true,
+      "display_at_top": true
+     },
+     "id": "37ff3f55-be64-403b-adfe-d798484c61cc"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Allison Soult",
+      "university": "University of Kentucky",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "47fdf370-b206-48f5-ad62-db4f77195da5"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Simon Bott",
+      "university": "University of Houston",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "9c36e5c0-ec25-4893-9790-259f48609f6e"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Donald Carpenetti",
+      "university": "Craven Community College",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "90343400-4dc8-4a2a-9eb0-5d4de4eb98c4"
+    },
+    {
+     "type": "author",
+     "value": {
+      "name": "Andrew Eklund",
+      "university": "Alfred University",
+      "country": "",
+      "senior_author": false,
+      "display_at_top": false
+     },
+     "id": "6264f90e-a3ec-43ff-983d-6e53e63ef6a4"
+    }
+   ],
+   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "webview_rex_link": "https://openstax.org/books/chemistry-atoms-first-2e/pages/1-introduction"
+  }
+ ]
+}

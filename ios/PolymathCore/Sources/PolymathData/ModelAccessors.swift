@@ -22,6 +22,12 @@ extension Course {
 
     public var status: CourseStatus { lifecycle.status }
 
+    /// The placement check's result, from the brief or the package.
+    public var placement: PlacementResult? {
+        get { placementResult.map { PlacementResult(score: $0.score, knownObjectiveIDs: $0.knownObjectiveIDs) } }
+        set { placementResult = newValue.map(PlacementRecord.init) }
+    }
+
     public var orderedModules: [Module] { (modules ?? []).sorted { $0.order < $1.order } }
     public var orderedSources: [Source] { (sources ?? []).sorted { ($0.isCore ? 0 : 1, $0.title) < ($1.isCore ? 0 : 1, $1.title) } }
     public var allLessons: [Lesson] { orderedModules.flatMap(\.orderedLessons) }

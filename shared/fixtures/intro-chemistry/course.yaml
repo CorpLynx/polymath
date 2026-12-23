@@ -21,7 +21,7 @@ sources:
     url: "https://openstax.org/details/books/chemistry-2e"
     provider: openstax
     access: freeFullText
-    license: "CC BY 4.0"
+    license: "CC BY-NC-SA 4.0"
     is_core: true
     ai_summary: "A free, peer-reviewed introductory college chemistry textbook from Rice University's OpenStax. This course follows its chapters on atoms, bonding and reactions."
     sections: ["§1.2", "§2.1", "§2.3", "§2.5", "§3.1", "§4.1", "§4.3", "§4.4", "§6.4", "§7.1", "§7.2", "§7.3", "§7.6"]

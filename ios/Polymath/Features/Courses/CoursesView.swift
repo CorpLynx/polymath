@@ -45,6 +45,7 @@ struct CoursesView: View {
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Spacing.xl) {
+                        ExpiredDraftsNotice()
                         ForEach(sections) { section in
                             VStack(alignment: .leading, spacing: Spacing.m) {
                                 Text(section.title)

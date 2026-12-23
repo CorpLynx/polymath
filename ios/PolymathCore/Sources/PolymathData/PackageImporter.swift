@@ -32,7 +32,7 @@ public struct LivePackageImporter: PackageImporter {
         course.accentHue = info.accentHue
         course.language = info.language
         course.packageVersion = package.schemaVersion
-        course.placementResult = package.placement
+        course.placement = package.placement
         context.insert(course)
 
         course.sources = package.sources.map { dto in

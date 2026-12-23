@@ -1,0 +1,106 @@
+{
+ "numFound": 4924,
+ "start": 0,
+ "numFoundExact": true,
+ "num_found": 4924,
+ "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+ "q": "latin grammar",
+ "offset": null,
+ "docs": [
+  {
+   "author_name": [
+    "Basil L. Gildersleeve"
+   ],
+   "ebook_access": "public",
+   "edition_count": 25,
+   "first_publish_year": 1867,
+   "ia": [
+    "gildersleeveslat00gilduoft",
+    "gildersleeveslat00gildrich",
+    "latingrammar00gild",
+    "alatingrammar00mlgoog"
+   ],
+   "isbn": [
+    "0312473559",
+    "9780865163539",
+    "0486469123",
+    "0333092155"
+   ],
+   "key": "/works/OL1528663W",
+   "language": [
+    "eng",
+    "lat"
+   ],
+   "lending_edition_s": "OL7245339M",
+   "title": "Latin grammar"
+  },
+  {
+   "author_name": [
+    "Paul T. Comeau",
+    "Richard A. LaFleur"
+   ],
+   "ebook_access": "borrowable",
+   "edition_count": 12,
+   "first_publish_year": 1979,
+   "ia": [
+    "workbookforwheel00paul_0",
+    "workbookforwheel00paul"
+   ],
+   "isbn": [
+    "0065015207",
+    "9780062734716",
+    "0062734717",
+    "9780060956424"
+   ],
+   "key": "/works/OL279477W",
+   "language": [
+    "lat",
+    "eng"
+   ],
+   "lending_edition_s": "OL7293019M",
+   "title": "Workbook for Wheelock's Latin Grammar"
+  },
+  {
+   "author_name": [
+    "Frederic M. Wheelock"
+   ],
+   "ebook_access": "borrowable",
+   "edition_count": 2,
+   "first_publish_year": 1992,
+   "ia": [
+    "wheelockslatingr00whee"
+   ],
+   "isbn": [
+    "9780064671446",
+    "0064671445",
+    "9780064671774",
+    "0064671771"
+   ],
+   "key": "/works/OL2411454W",
+   "language": [
+    "eng"
+   ],
+   "lending_edition_s": "OL1454018M",
+   "title": "Wheelock's Latin grammar"
+  },
+  {
+   "author_name": [
+    "William Gardner Hale"
+   ],
+   "ebook_access": "no_ebook",
+   "edition_count": 15,
+   "first_publish_year": 1966,
+   "isbn": [
+    "034231064X",
+    "9780344280092",
+    "9780342964475",
+    "034296447X"
+   ],
+   "key": "/works/OL12595100W",
+   "language": [
+    "eng"
+   ],
+   "title": "A latin grammar"
+  }
+ ]
+}
