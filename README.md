@@ -8,6 +8,8 @@ An iPhone app that turns any subject into a structured course with spaced review
 
 ## Status
 
+Current state and next steps: [`docs/STATUS.md`](docs/STATUS.md).
+
 M0 and M2 are done. M1 is done except iCloud sync, which waits for the Apple Developer team to become active.
 
 | M2 item | State |

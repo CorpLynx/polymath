@@ -145,3 +145,57 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 
 - **SchemaV1 is still being extended** (new fields for check results, per-course minutes, sessions, catch-up, attempt misses, review phase and day). Nothing has shipped and no CloudKit schema is deployed, so this is safe until the first TestFlight build. After that, changes go into SchemaV2.
 - **`SampleLatin.json`** (one module, 19 cards, 12 of them typed, reverse vocabulary cards, gloss blocks, Caesar's first sentence) is a test fixture, not a second course the app installs. Its D'Ooge locators were checked against the Gutenberg text.
+
+## M3 so far: sources, provider layer, intake, iOS Build tab
+
+### Sources (`backend/app/sources/`)
+
+- **Endpoints:**
+  - OpenStax CMS catalog, searched locally because its own search only matches titles; contents from the archive API.
+  - LibreTexts Commons `books-v2` search and table of contents.
+  - Open Library `search.json`; `ebook_access` decides Borrow, Free or Buy.
+  - Gutendex, arXiv's Atom export API, and the MediaWiki API for Wikipedia and Wikibooks.
+  - YouTube Data API v3 search plus `videos.list`, and Brave or Tavily for web search.
+  - Fixtures for the public APIs are trimmed real recordings. The YouTube, Brave and Tavily fixtures follow their documentation, because no keys were available to record them.
+- **OpenStax candidates link to the first page of the online reader.** The `/details/books/…` page is rendered by JavaScript and always has the title "OpenStax", so it can't pass the title check. It's kept in `extra.details_url`.
+- **Chemistry 2e is now CC BY-NC-SA 4.0** (OpenStax relicensed the 2e editions). The sample course and THIRD_PARTY.md are corrected. The course only links to it.
+- **Gutendex is currently too slow** (65–166 s, with 503s) for the 10 s timeout, so the Gutenberg adapter returns nothing in practice. Open question: a longer timeout just for it, or the Gutenberg catalog files.
+- **Denylist:** sites are matched by name under any TLD plus their subdomains, plus exact domains, taken from Wikipedia's articles on Anna's Archive, LibGen, Z-Library and Sci-Hub, plus PDF piracy sites and torrent indexes. Matching is on domain labels, so lookalikes like `zlib.net` and `scihub.copernicus.eu` aren't blocked. Every redirect hop is checked, so a denied site is never contacted.
+- **Verification:**
+  - Pages: HTTP 200 within 5 redirects; only the first 512 KB is read. The page title (og:title, `<title>` or `<h1>`) must match: at least 60% of the candidate's words, or one " | " part that's at least 80% the candidate's words. Titles whose numbers conflict never match.
+  - Paywall markers flag only sources that aren't Buy.
+  - Status codes: 404/410 → not found, 402 → paywalled, other errors → unreachable.
+  - Videos must be 2 minutes to 2 hours. With an API key they need uploaded captions; without one, YouTube's oEmbed checks embeddability only.
+- **Cache:** responses are trimmed before caching, keyed by adapter plus a hash of the URL and non-secret parameters, with no keys in keys or logs. Failures aren't cached. Searches last 24 hours and metadata 30 days.
+- **Licenses:** sources without a known license (Open Library, arXiv) never have their text stored. Wikibooks uses the `wikipedia` provider value.
+
+### Provider layer (`backend/app/providers/`)
+
+- **Claude models:** the spec's 5.5 names are current. `claude-sonnet-5-6` and `claude-opus-5-6` exist; staying on 5.5 is the owner's call.
+- **Structured output uses Claude's native JSON outputs** (`output_config.format`), not forced tool use: Sonnet and Opus 5.5 reject forced `tool_choice`. Within the structured-output limits (at most 24 optional and 16 nullable properties, no maps, no min/max constraints), `providers/schema.py` sends every property as required and moves constraints into the field descriptions. A test checks every prompt's schema. Pydantic validates the result, with one repair call that sends the errors back.
+- **No sampling parameters for Claude:** API version 2026-10-21 removed `temperature`. The request timeout grows with `max_tokens`.
+- **Retries:** 3 tries on 408, 409, 429, 5xx and connection errors. A `retry-after` over 20 s is passed up as `retryAfter` in a 503 rather than waited for. Errors reach clients only as `provider_unavailable` or `capability_missing`, never with provider text.
+- **Other request settings:** web search tool `web_search_20260318`; prompt caching on the system block; `fallback_chain` in providers.yaml.
+- **SDK 2.x runs on httpx2** (Pydantic's fork). Tests use a small respx bridge, and a test fixture blocks real network calls.
+- **Usage:** one JSON log line per model call with provider, model, role, prompt name and version, latency and tokens, never bodies. `UsageMeter` stops a build before it would pass `MAX_BUILD_TOKENS`, counting the full `max_tokens` up front.
+
+### Prompts and intake
+
+- **Prompt files** are Markdown with front matter (`version`), a cacheable `# System` part with no placeholders, and `# Input`. Untrusted text (web pages, sources, user files, the learner's messages) goes in escaped `<data name="…">` tags.
+- **Topic safety has two layers:** a narrow keyword check on intent before any model call, then the model's `declined` field. A model refusal also becomes `topic_declined`, whose detail gives the reason and a safe alternative.
+- **The server enforces the intake rules:** at most 8 questions (after 8 it finishes once the brief is valid), asks for the first missing field if the model says done too early, and cleans patches (text capped, minutes clamped to 5–240).
+- **Placement:** questions sorted easy to hard, ids `placement-q1…`, and "I don't know" last on every choice question.
+- **Rate limits:** a per-token sliding window shared by intake and placement (`AI_REQUESTS_PER_MINUTE`, default 30).
+
+### iOS Build tab
+
+- **A build in flight is a draft course** (status `.draft`) holding the job ID. One `BuildMonitor` follows every draft: it fetches the job, then streams events from the last event ID, and resumes after a relaunch or a return to the foreground. Accept imports the package as a new active course and deletes the draft. An expired job removes its draft with a notice.
+- **SSE client** is hand-written on `URLSession.bytes` (the built-in line reader drops the blank lines that separate events). It reconnects with `Last-Event-ID` after a drop or 30 s of silence, and gives up after 5 failed connections in a row.
+- **Build-finished notification:** permission is asked at the first Build. Going to the background keeps the stream alive for about 30 s and also schedules `com.corplynx.polymath.build-refresh` (at least 5 minutes later) to poll and notify. Each outcome is notified once, and tapping opens `polymath://build/{jobId}`. The simulator doesn't run background refresh, so that path is covered only by a unit test.
+- **Placement result storage:** a course stores `PlacementRecord`. SwiftData stores a single Codable struct field by field under its property names, so `PlacementResult`'s custom coding keys crashed on save.
+- **Job IDs are checked before they go into a URL,** because deep links are untrusted.
+- **Mock builder** (`--mock-api`): a scripted intake, a placement quiz and an 8-stage build that returns the sample course retitled. Topics with "(fail)" fail `write_module`; "(budget)" pauses at `outline`. Extra launch arguments: `--mock-connected` and `--mock-build-seconds N`.
+- **Open:**
+  - The brief form requires a goal but the backend's `Brief` doesn't.
+  - The app treats a paused `needs_input` build as finished.
+  - There's no Settings toggle for build notifications yet.
