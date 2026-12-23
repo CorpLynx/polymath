@@ -96,7 +96,8 @@ final class BuilderUITests: XCTestCase {
         XCTAssertTrue(app.textFields["brief.topic"].waitForExistence(timeout: 5))
         tapWhenReady(app.buttons["brief.build"])
         let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in self.progressShown(app) }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 15), .completed, "the build's progress")
+        // Generous: on CI's slow simulators the first check can wait many seconds for the app to go idle.
+        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 45), .completed, "the build's progress")
     }
 
     /// Taps Build in an app that asks for notification permission first, and allows it. The build starts once the
