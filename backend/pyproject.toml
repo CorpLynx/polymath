@@ -49,6 +49,7 @@ ignore = ["S101"]  # assert is fine in tests
 "tests/*" = ["S105", "S106", "E501"]  # fixture secrets; long inline test data
 # Pydantic copies field defaults per instance, so mutable defaults on models are safe.
 "app/schemas/*" = ["RUF012"]
+"app/pipeline/stages/*" = ["RUF012"]
 "alembic/*" = ["I"]
 
 [tool.mypy]

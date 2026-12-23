@@ -44,6 +44,38 @@ SAMPLE_INPUTS: dict[str, dict[str, Any]] = {
         ],
         "previous": "",
     },
+    "curriculum_map": {"brief": {"topic": "Film photography", "level": "beginner"}},
+    "source_rank": {
+        "candidates": [
+            {"candidateId": "openstax:x", "kind": "textbook", "access": "freeFullText", "parts": ["§1"]},
+            {"candidateId": "youtube:y", "kind": "video", "access": "freeFullText", "parts": []},
+        ]
+    },
+    "outline": {
+        "brief": {"topic": "Film photography"},
+        "objectives": {"objectives": [{"id": "obj-1", "text": "Load a camera.", "cluster": "Basics"}]},
+        "sources": [{"id": "core", "kind": "textbook", "isCore": True, "parts": ["ch. 1"]}],
+        "revision_notes": [],
+    },
+    "lesson_writer": {
+        "lesson": {
+            "id": "m1-l1",
+            "kind": "practice",
+            "title": "Loading film",
+            "objectiveIds": ["obj-1"],
+            "sourceRefs": [{"sourceId": "core", "locator": "ch. 1"}],
+        },
+        "objectives": [{"id": "obj-1", "text": "Load a camera.", "bloomLevel": "apply"}],
+        "sources": [{"id": "core", "kind": "textbook", "parts": ["ch. 1"]}],
+        "course_title": "Film photography",
+        "revision_notes": [],
+    },
+    "gate_quiz": {
+        "question_count": "8",
+        "pool_size": "16",
+        "objectives": [{"id": "obj-1", "text": "Load a camera."}, {"id": "obj-2", "text": "Meter light."}],
+        "revision_notes": [],
+    },
     "cards_from_selection": {
         "selection": "A mole is the amount of substance that contains 6.022e23 particles. Avogadro's number "
         "links the atomic scale to grams. Molar mass is the mass of one mole of a substance."

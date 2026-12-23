@@ -15,6 +15,14 @@ from typing import Any
 
 from app.providers.base import CompletionRequest
 from app.providers.fake_fixtures.intake_turn import intake_turn
+from app.providers.fake_fixtures.pipeline import (
+    critic,
+    curriculum_map,
+    gate_quiz,
+    lesson_writer,
+    outline,
+    source_rank,
+)
 from app.providers.fake_fixtures.study import cards_from_selection, critique, grade, tutor
 
 FIXTURES_DIR = Path(__file__).resolve().parent
@@ -27,6 +35,12 @@ GENERATORS: dict[str, Generator] = {
     "critique": critique,
     "cards_from_selection": cards_from_selection,
     "tutor": tutor,
+    "curriculum_map": curriculum_map,
+    "source_rank": source_rank,
+    "outline": outline,
+    "lesson_writer": lesson_writer,
+    "gate_quiz": gate_quiz,
+    "critic": critic,
 }
 
 

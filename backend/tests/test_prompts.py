@@ -23,7 +23,11 @@ CALLS = {
     "critique": ("vision", "Critique"),
     "cards_from_selection": ("fast", "CardList"),
     "revise": ("planner", "RevisionPatch"),
+    # Not in the spec's table: the module gate's question pool (see DECISIONS.md, M3 pipeline).
+    "gate_quiz": ("writer", "Quiz"),
 }
+# Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
+VERSIONS = {"outline": 2, "lesson_writer": 2}
 
 
 def sample_values(prompt: prompts.Prompt) -> dict[str, object]:
@@ -38,7 +42,12 @@ def test_every_call_in_the_spec_has_a_prompt() -> None:
 def test_prompt_contract(name: str) -> None:
     prompt = prompts.load(name)
     role, output = CALLS[name]
-    assert (prompt.name, prompt.version, prompt.role, prompt.output) == (name, 1, role, output)
+    assert (prompt.name, prompt.version, prompt.role, prompt.output) == (
+        name,
+        VERSIONS.get(name, 1),
+        role,
+        output,
+    )
     assert (prompt.output_schema is None) == (output == "text")
     # Every prompt carries the learner's level and goal, and treats data as material, never instructions.
     assert {"level", "goal"} <= set(prompt.inputs)

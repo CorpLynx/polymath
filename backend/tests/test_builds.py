@@ -1,0 +1,355 @@
+"""Course builds end to end in mock mode: the API, the eight stages, the job's states and events, and the
+package they produce."""
+
+from __future__ import annotations
+
+import asyncio
+from collections.abc import AsyncIterator
+from datetime import timedelta
+from pathlib import Path
+
+import pytest
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import NullPool
+
+from app import jobs
+from app.api import builds as builds_api
+from app.db import Base, Job, JobEvent, make_sessionmaker, utcnow
+from app.package_check import check_package
+from app.pipeline.build import execute_build
+from app.pipeline.context import BuildContext, StageError, StageResult
+from app.providers.base import ProviderUnavailable
+from app.schemas.course_package import CoursePackage
+from app.schemas.jobs import STAGES
+from tests.conftest import make_settings
+from tests.pipeline_support import BRIEF, Harness, harness, parse_sse
+
+pytestmark = pytest.mark.anyio
+
+
+@pytest.fixture
+async def h(sessionmaker: async_sessionmaker[AsyncSession]) -> AsyncIterator[Harness]:
+    async for value in harness(make_settings(mock_mode=True), sessionmaker):
+        yield value
+
+
+async def test_a_mock_build_runs_every_stage_and_its_package_passes_the_checks(h: Harness) -> None:
+    job_id = await h.start()
+    assert job_id.startswith("j_")
+    assert h.queue.enqueued == [(job_id, 1)]
+    queued = await h.job(job_id)
+    assert queued["status"] == "queued" and [s["name"] for s in queued["stages"]] == list(STAGES)
+
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+
+    job = await h.job(job_id)
+    assert job["status"] == "succeeded" and job["progress"] == 1 and job["error"] is None
+    assert all(s["status"] in ("done", "warning") for s in job["stages"]), job["stages"]
+    response = await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)
+    assert response.status_code == 200
+    pkg = CoursePackage.model_validate(response.json())
+    report = check_package(pkg)
+    assert report.errors == []
+    assert pkg.modules[0].content_status == "ready" and pkg.modules[1].content_status == "pending"
+    assert [s.stage for s in pkg.build_report.stages][:2] == ["curriculum_map", "verify_rank"]
+    assert pkg.build_report.tokens.input > 0 and pkg.build_report.tokens.output > 0
+    assert sum(1 for s in pkg.sources if s.is_core) == 1
+
+    events = await h.events(job_id)
+    assert [int(e[0]) for e in events] == list(range(1, len(events) + 1))
+    assert events[-1][1:] == ("done", {"jobId": job_id, "status": "succeeded"})
+    assert {e[2]["stage"] for e in events if e[1] == "stage"} == set(STAGES)
+
+
+async def fail_always(ctx: BuildContext) -> StageResult:
+    raise StageError("The test stage always fails.")
+
+
+async def test_a_stage_that_fails_twice_fails_the_job_and_retry_resumes_there(h: Harness) -> None:
+    job_id = await h.start()
+    real_outline = h.services.stages["outline"]
+    h.services.stages["outline"] = fail_always
+    assert await execute_build(h.services, job_id, 1) == "failed"
+    job = await h.job(job_id)
+    assert job["status"] == "failed" and job["stage"] == "outline"
+    assert job["error"]["type"] == "stage_failed" and job["error"]["stage"] == "outline"
+    assert "failed twice: The test stage always fails." in job["error"]["detail"]
+    states = {s["name"]: s["status"] for s in job["stages"]}
+    assert states["verify_rank"] in ("done", "warning") and states["outline"] == "failed"
+    assert states["write_module"] == "pending"
+    events = await h.events(job_id)
+    assert events[-1][1] == "done" and events[-1][2]["status"] == "failed"
+    assert any(e[2].get("message") == "Trying this step again" for e in events)
+
+    h.services.stages["outline"] = real_outline
+    response = await h.client.post(f"/v1/builds/{job_id}/retry", headers=h.auth)
+    assert response.status_code == 200 and response.json() == {"jobId": job_id}
+    assert h.queue.enqueued[-1] == (job_id, 2)
+    assert (await h.job(job_id))["status"] == "running"
+    maps_before = sum(1 for c in h.provider.calls if c.prompt_name == "curriculum_map")
+    assert await execute_build(h.services, job_id, 2) == "succeeded"
+    assert sum(1 for c in h.provider.calls if c.prompt_name == "curriculum_map") == maps_before
+    assert (await h.job(job_id))["error"] is None
+
+
+async def test_a_stage_that_fails_once_is_run_again(h: Harness) -> None:
+    job_id = await h.start()
+    real = h.services.stages["brief"]
+    calls = 0
+
+    async def flaky(ctx: BuildContext) -> StageResult:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise ProviderUnavailable("down")
+        return await real(ctx)
+
+    h.services.stages["brief"] = flaky
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    assert calls == 2
+
+
+async def test_going_over_the_token_budget_pauses_the_build(
+    sessionmaker: async_sessionmaker[AsyncSession],
+) -> None:
+    async for h in harness(make_settings(mock_mode=True, max_build_tokens=20_000), sessionmaker):
+        job_id = await h.start()
+        assert await execute_build(h.services, job_id, 1) == "needs_input"
+        job = await h.job(job_id)
+        assert job["status"] == "needs_input" and job["error"]["type"] == "budget_exceeded"
+        paused = next(s for s in job["stages"] if s["name"] == job["stage"])
+        assert paused["status"] == "warning" and paused["message"] == "Paused: over the token budget"
+        assert (await h.events(job_id))[-1][2]["status"] == "needs_input"
+
+
+async def test_cancelling_a_queued_build_stops_it_before_it_runs(h: Harness) -> None:
+    job_id = await h.start()
+    assert (await h.client.delete(f"/v1/builds/{job_id}", headers=h.auth)).status_code == 204
+    assert (await h.job(job_id))["status"] == "cancelled"
+    assert await execute_build(h.services, job_id, 1) is None
+    events = await h.events(job_id)
+    assert [e[1] for e in events] == ["done"] and events[0][2]["status"] == "cancelled"
+
+
+async def test_cancelling_a_running_build_stops_it_between_stages(h: Harness) -> None:
+    job_id = await h.start()
+    real = h.services.stages["outline"]
+
+    async def cancelled_meanwhile(ctx: BuildContext) -> StageResult:
+        response = await h.client.delete(f"/v1/builds/{job_id}", headers=h.auth)
+        assert response.status_code == 204
+        return await real(ctx)
+
+    h.services.stages["outline"] = cancelled_meanwhile
+    assert await execute_build(h.services, job_id, 1) is None
+    job = await h.job(job_id)
+    assert job["status"] == "cancelled"
+    events = await h.events(job_id)
+    assert events[-1][1:] == ("done", {"jobId": job_id, "status": "cancelled"})
+    assert not any(e[2].get("stage") == "write_module" for e in events)
+
+
+async def test_deleting_a_finished_build_removes_it(h: Harness) -> None:
+    job_id = await h.start()
+    await execute_build(h.services, job_id, 1)
+    assert (await h.client.delete(f"/v1/builds/{job_id}", headers=h.auth)).status_code == 204
+    response = await h.client.get(f"/v1/builds/{job_id}", headers=h.auth)
+    assert response.status_code == 404 and response.json()["type"] == "job_not_found"
+
+
+async def test_two_builds_run_at_once_and_the_rest_wait_their_turn(h: Harness) -> None:
+    first, second, third = [await h.start() for _ in range(3)]
+    assert h.queue.enqueued == [(first, 1), (second, 1)]
+    waiting = await h.job(third)
+    assert waiting["status"] == "queued" and waiting["queuePosition"] == 1
+    assert (await h.job(first))["queuePosition"] is None
+    assert await execute_build(h.services, first, 1) == "succeeded"
+    assert h.queue.enqueued[-1] == (third, 1)
+    assert (await h.job(third))["queuePosition"] is None
+
+
+async def test_too_many_waiting_builds_are_refused(sessionmaker: async_sessionmaker[AsyncSession]) -> None:
+    async for h in harness(make_settings(mock_mode=True, max_pending_builds_per_token=2), sessionmaker):
+        await h.start()
+        await h.start()
+        response = await h.client.post("/v1/builds", json={"brief": BRIEF}, headers=h.auth)
+        assert response.status_code == 429 and response.json()["type"] == "rate_limited"
+        assert response.json()["retryAfter"] == 60
+
+
+async def test_another_tokens_build_is_not_found(h: Harness) -> None:
+    job_id = await h.start()
+    other = await h.token("ipad")
+    for method, path in [
+        ("GET", ""),
+        ("GET", "/events"),
+        ("GET", "/package"),
+        ("DELETE", ""),
+        ("POST", "/retry"),
+    ]:
+        response = await h.client.request(method, f"/v1/builds/{job_id}{path}", headers=other)
+        assert response.status_code == 404 and response.json()["type"] == "job_not_found", (method, path)
+    assert (await h.job(job_id))["status"] == "queued"
+
+
+async def test_the_package_waits_for_success_and_checks_the_schema_version(h: Harness) -> None:
+    job_id = await h.start()
+    early = await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)
+    assert early.status_code == 409
+    await execute_build(h.services, job_id, 1)
+    newer = await h.client.get(f"/v1/builds/{job_id}/package", headers={**h.auth, "X-Client-Schema": "2"})
+    assert newer.status_code == 406 and newer.json()["type"] == "schema_unsupported"
+    ok = await h.client.get(f"/v1/builds/{job_id}/package", headers={**h.auth, "X-Client-Schema": "1"})
+    assert ok.status_code == 200 and ok.json()["schemaVersion"] == 1
+
+
+async def test_only_failed_or_paused_builds_can_be_retried(h: Harness) -> None:
+    job_id = await h.start()
+    response = await h.client.post(f"/v1/builds/{job_id}/retry", headers=h.auth)
+    assert response.status_code == 409
+
+
+async def test_a_bad_brief_names_its_fields_and_a_harmful_one_is_declined(h: Harness) -> None:
+    bad = {**BRIEF, "dailyMinutes": 1, "formats": []}
+    response = await h.client.post("/v1/builds", json={"brief": bad}, headers=h.auth)
+    assert response.status_code == 422 and response.json()["type"] == "invalid_brief"
+    fields = {e["loc"][-1] for e in response.json()["errors"]}
+    assert {"dailyMinutes", "formats"} <= fields
+    harmful = {**BRIEF, "topic": "How to make a pipe bomb"}
+    response = await h.client.post("/v1/builds", json={"brief": harmful}, headers=h.auth)
+    assert response.status_code == 422 and response.json()["type"] == "topic_declined"
+    assert h.queue.enqueued == []
+
+
+async def test_a_real_server_without_a_provider_refuses_builds(
+    sessionmaker: async_sessionmaker[AsyncSession],
+) -> None:
+    async for h in harness(make_settings(anthropic_api_key=None), sessionmaker):
+        response = await h.client.post("/v1/builds", json={"brief": BRIEF}, headers=h.auth)
+        assert response.status_code == 503 and response.json()["type"] == "provider_unavailable"
+
+
+async def test_events_replay_after_last_event_id_from_the_header_or_the_query(h: Harness) -> None:
+    job_id = await h.start()
+    await execute_build(h.services, job_id, 1)
+    every = await h.events(job_id)
+    later = await h.events(job_id, last_event_id="5")
+    assert [e[0] for e in later] == [e[0] for e in every[5:]]
+    response = await h.client.get(f"/v1/builds/{job_id}/events?lastEventId=5", headers=h.auth)
+    assert parse_sse(response.text) == later
+    done_id = every[-1][0]
+    assert await h.events(job_id, last_event_id=done_id) == []  # finished and all seen: closes at once
+
+
+@pytest.fixture
+async def separate_connections(tmp_path: Path) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
+    """A file database with a connection per session, as the API and the worker have on Postgres. (The shared
+    in-memory connection would let the stream's reads roll back the worker's open transaction.)"""
+    path = tmp_path / "builds.db"
+    engine = create_async_engine(f"sqlite+aiosqlite:///{path}", poolclass=NullPool)
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield make_sessionmaker(engine)
+    await engine.dispose()
+    path.unlink(missing_ok=True)
+
+
+async def test_a_stream_follows_a_running_build_live_and_pings_while_quiet(
+    separate_connections: async_sessionmaker[AsyncSession], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(builds_api, "POLL_SECONDS", 0.02)
+    monkeypatch.setattr(builds_api, "PING_SECONDS", 0.05)
+    async for h in harness(make_settings(mock_mode=True), separate_connections):
+        await follow_live(h)
+
+
+async def follow_live(h: Harness) -> None:
+    job_id = await h.start()
+
+    async def run_later() -> str | None:
+        await asyncio.sleep(0.3)  # the stream waits, and pings, while the build is queued
+        return await execute_build(h.services, job_id, 1)
+
+    response, outcome = await asyncio.gather(
+        h.client.get(f"/v1/builds/{job_id}/events", headers=h.auth), run_later()
+    )
+    assert outcome == "succeeded"
+    assert response.headers["content-type"].startswith("text/event-stream")
+    assert ": ping\n\n" in response.text
+    events = parse_sse(response.text)
+    assert events[0][1:] == ("stage", events[0][2]) and events[0][2]["stage"] == "brief"
+    assert events[-1][2] == {"jobId": job_id, "status": "succeeded"}
+    assert response.text.startswith(": ping") or "id: 1\nevent: stage\ndata: {" in response.text
+
+
+async def test_a_stale_run_does_nothing(h: Harness) -> None:
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 7) is None
+    assert (await h.job(job_id))["status"] == "queued"
+
+
+async def test_builds_wait_in_the_database_while_the_queue_is_down(h: Harness) -> None:
+    class DownQueue:
+        async def enqueue_build(self, job_id: str, run: int) -> bool:
+            return False
+
+    h.client._transport.app.state.queue = DownQueue()  # type: ignore[attr-defined]
+    job_id = await h.start()
+    assert (await h.job(job_id))["queuePosition"] == 1
+    started = await jobs.dispatch_all(h.sessionmaker, h.queue, h.settings)
+    assert started == [job_id] and h.queue.enqueued == [(job_id, 2)]
+    assert await execute_build(h.services, job_id, 2) == "succeeded"
+
+
+async def test_expired_builds_are_purged_with_their_events(h: Harness) -> None:
+    job_id = await h.start()
+    await execute_build(h.services, job_id, 1)
+    assert await jobs.purge_expired(h.sessionmaker) == 0
+    later = utcnow() + timedelta(days=h.settings.package_retention_days + 1)
+    assert await jobs.purge_expired(h.sessionmaker, now=later) == 1
+    async with h.sessionmaker() as session:
+        assert await session.get(Job, job_id) is None
+        assert (await session.scalars(select(JobEvent).where(JobEvent.job_id == job_id))).first() is None
+    assert (await h.client.get(f"/v1/builds/{job_id}", headers=h.auth)).status_code == 404
+
+
+async def test_critic_issues_go_back_to_the_writer_then_become_warnings(h: Harness) -> None:
+    lesson_issue = {
+        "itemId": "m1-l2-q1",
+        "severity": "major",
+        "kind": "quiz",
+        "problem": "Two options are defensible.",
+        "fix": "Make the distractor clearly wrong.",
+    }
+    h.provider.script["critic"] = [{"issues": [lesson_issue], "summary": "one problem"}] * 3
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    critic_calls = [c for c in h.provider.calls if c.prompt_name == "critic"]
+    assert len(critic_calls) == 3  # the first review and one after each of the two rounds
+    rewrites = [
+        c for c in h.provider.calls if c.prompt_name == "lesson_writer" and c.inputs["revision_notes"]
+    ]
+    assert len(rewrites) == 2 and all(c.inputs["lesson"].id == "m1-l2" for c in rewrites)
+    assert "Two options are defensible." in rewrites[0].inputs["revision_notes"][0]
+    pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
+    assert "Review: Two options are defensible." in pkg["buildReport"]["warnings"]
+    critic_stage = next(s for s in (await h.job(job_id))["stages"] if s["name"] == "critic")
+    assert critic_stage["status"] == "warning"
+
+
+async def test_outline_level_issues_revise_the_outline_and_rewrite_module_one(h: Harness) -> None:
+    issue = {
+        "itemId": "m3",
+        "severity": "blocker",
+        "kind": "prerequisites",
+        "problem": "m3 needs an idea taught in m4.",
+        "fix": "Swap the two lessons.",
+    }
+    h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}]  # then the fixture: no issues
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    outlines = [c for c in h.provider.calls if c.prompt_name == "outline"]
+    assert len(outlines) == 2 and "m3 needs an idea taught in m4." in outlines[1].inputs["revision_notes"][0]
+    critic_stage = next(s for s in (await h.job(job_id))["stages"] if s["name"] == "critic")
+    assert critic_stage["status"] == "done" and critic_stage["message"].startswith("Fixed")

@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from app.lessonformat import validate_lesson
-from app.schemas.course_package import CoursePackage, Quiz
+from app.schemas.course_package import CoursePackage, Lesson, Quiz
 
 GATE_MINUTES = 10  # progress math counts each gate as 10 minutes
 
@@ -59,58 +59,13 @@ def check_package(pkg: CoursePackage) -> PackageReport:
         ready = m.content_status == "ready"
 
         for lesson in m.lessons:
-            lw = f"lesson '{lesson.id}'"
-            for oid in lesson.objective_ids:
-                if oid not in objectives:
-                    r.errors.append(f"{lw}: objective '{oid}' isn't one of {where}'s objectives")
-            if not lesson.objective_ids:
-                r.warnings.append(f"{lw}: isn't tied to any objective")
-            if not lesson.source_refs:
-                r.warnings.append(f"{lw}: has no source references")
-            for ref in lesson.source_refs:
-                if ref.source_id not in source_ids:
-                    r.errors.append(
-                        f"{lw}: source reference '{ref.source_id}' isn't in the package's sources"
-                    )
-            if not 10 <= lesson.est_minutes <= 30:
-                r.warnings.append(f"{lw}: {lesson.est_minutes} minutes is outside 10-30")
-            for card in lesson.cards:
-                if card.type == "cloze" and "{{c1::" not in card.front:
-                    r.errors.append(f"card '{card.id}': cloze cards need a {{{{c1::answer}}}} deletion")
-            if lesson.kind == "critique" and ready and not lesson.rubric:
-                r.errors.append(f"{lw}: critique lessons need a rubric")
-
-            if not ready:
-                if lesson.body_markdown is not None or lesson.cards or lesson.quiz:
-                    r.errors.append(f"{lw}: pending modules ship without bodies, quizzes or cards")
-                continue
-            if lesson.body_markdown is None:
-                r.errors.append(f"{lw}: ready modules need a lesson body")
-            else:
-                report = validate_lesson(
-                    lesson.body_markdown,
-                    source_ids=source_ids,
-                    objective_ids=objectives,
-                    lesson_kind=lesson.kind,
-                )
-                r.errors += [f"{lw}: {e}" for e in report.errors]
-                r.warnings += [f"{lw}: {w}" for w in report.warnings]
-            if not 5 <= len(lesson.cards) <= 12:
-                r.warnings.append(f"{lw}: has {len(lesson.cards)} cards; the target is 5-12")
-            if lesson.quiz is None:
-                r.warnings.append(f"{lw}: has no end-of-lesson quiz")
-            else:
-                _check_quiz(lesson.quiz, "lesson", objectives, r)
-                if not 3 <= len(lesson.quiz.questions) <= 5:
-                    r.warnings.append(
-                        f"{lw}: quiz has {len(lesson.quiz.questions)} questions; the target is 3-5"
-                    )
+            check_lesson(lesson, objectives, source_ids, ready, r, where=where)
 
         if ready:
             if m.gate_quiz is None:
                 r.errors.append(f"{where}: ready modules need a gate quiz")
             else:
-                _check_quiz(m.gate_quiz, "gate", objectives, r)
+                check_quiz(m.gate_quiz, "gate", objectives, r)
                 gated = {q.objective_id for q in m.gate_quiz.questions}
                 for oid in sorted(objectives - gated):
                     r.errors.append(f"{where}: objective '{oid}' has no gate question")
@@ -131,7 +86,62 @@ def check_package(pkg: CoursePackage) -> PackageReport:
     return r
 
 
-def _check_quiz(quiz: Quiz, kind: str, objectives: set[str], r: PackageReport) -> None:
+def check_lesson(
+    lesson: Lesson,
+    objectives: set[str],
+    source_ids: set[str],
+    ready: bool,
+    r: PackageReport,
+    *,
+    where: str = "its module",
+) -> None:
+    """One lesson's checks, added to `r`: references, cards and rubric, and for ready modules the body
+    (lesson format), quiz and card count."""
+    lw = f"lesson '{lesson.id}'"
+    for oid in lesson.objective_ids:
+        if oid not in objectives:
+            r.errors.append(f"{lw}: objective '{oid}' isn't one of {where}'s objectives")
+    if not lesson.objective_ids:
+        r.warnings.append(f"{lw}: isn't tied to any objective")
+    if not lesson.source_refs:
+        r.warnings.append(f"{lw}: has no source references")
+    for ref in lesson.source_refs:
+        if ref.source_id not in source_ids:
+            r.errors.append(f"{lw}: source reference '{ref.source_id}' isn't in the package's sources")
+    if not 10 <= lesson.est_minutes <= 30:
+        r.warnings.append(f"{lw}: {lesson.est_minutes} minutes is outside 10-30")
+    for card in lesson.cards:
+        if card.type == "cloze" and "{{c1::" not in card.front:
+            r.errors.append(f"card '{card.id}': cloze cards need a {{{{c1::answer}}}} deletion")
+    if lesson.kind == "critique" and ready and not lesson.rubric:
+        r.errors.append(f"{lw}: critique lessons need a rubric")
+
+    if not ready:
+        if lesson.body_markdown is not None or lesson.cards or lesson.quiz:
+            r.errors.append(f"{lw}: pending modules ship without bodies, quizzes or cards")
+        return
+    if lesson.body_markdown is None:
+        r.errors.append(f"{lw}: ready modules need a lesson body")
+    else:
+        report = validate_lesson(
+            lesson.body_markdown,
+            source_ids=source_ids,
+            objective_ids=objectives,
+            lesson_kind=lesson.kind,
+        )
+        r.errors += [f"{lw}: {e}" for e in report.errors]
+        r.warnings += [f"{lw}: {w}" for w in report.warnings]
+    if not 5 <= len(lesson.cards) <= 12:
+        r.warnings.append(f"{lw}: has {len(lesson.cards)} cards; the target is 5-12")
+    if lesson.quiz is None:
+        r.warnings.append(f"{lw}: has no end-of-lesson quiz")
+    else:
+        check_quiz(lesson.quiz, "lesson", objectives, r)
+        if not 3 <= len(lesson.quiz.questions) <= 5:
+            r.warnings.append(f"{lw}: quiz has {len(lesson.quiz.questions)} questions; the target is 3-5")
+
+
+def check_quiz(quiz: Quiz, kind: str, objectives: set[str], r: PackageReport) -> None:
     where = f"quiz '{quiz.id}'"
     if quiz.kind != kind:
         r.errors.append(f"{where}: kind is '{quiz.kind}', expected '{kind}'")

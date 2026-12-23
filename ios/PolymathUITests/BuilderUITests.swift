@@ -97,8 +97,9 @@ final class BuilderUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [either], timeout: 30), .completed, "the build's progress")
         guard allow.exists else { return }
         allow.tap()
+        // Tapping Allow can wait 15 s for SpringBoard to settle on CI before the app is checked again.
         let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in progressShown() }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 15), .completed, "the build's progress")
+        XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 40), .completed, "the build's progress")
     }
 
     func testFullFlowFromIntakeToAnAcceptedCourse() {
