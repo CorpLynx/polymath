@@ -55,7 +55,7 @@ targets:
     info:
       path: Polymath/Info.plist
       properties:
-        CFBundleDisplayName: Polymath
+        CFBundleDisplayName: Eratos
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # Pine, the first color of the launch animation, so the hand-off is seamless.
