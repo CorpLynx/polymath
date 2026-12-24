@@ -14,6 +14,7 @@ struct OnboardingView: View {
     @Environment(Store.self) private var store
     @Environment(ServerSettingsModel.self) private var server
     @Environment(SyncMonitor.self) private var sync: SyncMonitor?
+    @Environment(DeepLinkInbox.self) private var deepLinks: DeepLinkInbox?
     @State private var step: Step = .welcome
     @State private var welcomePage = 0
     @State private var dailyGoal = 20
@@ -34,6 +35,10 @@ struct OnboardingView: View {
                 }
             }
             .padding()
+            // A polymath://connect link (the admin CLI's QR code) filled in the server: show it.
+            .onChange(of: deepLinks?.connectLinks ?? 0, initial: true) { _, count in
+                if count > 0, step != .server { withAnimation { step = .server } }
+            }
             .toolbar {
                 if step == .welcome {
                     ToolbarItem(placement: .topBarTrailing) {

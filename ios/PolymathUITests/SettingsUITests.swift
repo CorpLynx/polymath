@@ -71,6 +71,22 @@ final class SettingsUITests: XCTestCase {
         XCTAssertTrue(status.label.contains("Connected"), status.label)
     }
 
+    func testConnectLinkDuringOnboardingFillsTheConnectStep() throws {
+        app.terminate()
+        app.launchArguments = ["--mock-api", "--in-memory-store"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.skip"].waitForExistence(timeout: 10))
+        let link = try XCTUnwrap(URL(string: "polymath://connect?server=https%3A%2F%2Fpolymath.example.com&token=pm_demo"))
+        app.open(link)
+        let field = app.textFields["onboarding.serverURL"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "https://polymath.example.com")
+        app.buttons["onboarding.test"].tap()
+        let status = app.descendants(matching: .any)["onboarding.status"].firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        XCTAssertTrue(status.label.contains("Connected"), status.label)
+    }
+
     func testSaveKeepsValuesAfterReopening() {
         openSettings()
         fill(url: "Polymath.Example.com/", token: "pm_demo")

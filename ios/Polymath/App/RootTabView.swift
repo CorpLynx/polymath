@@ -88,8 +88,14 @@ extension RootTabView {
     /// polymath:// links: connect (the admin CLI's QR code), session (reminders), build/{jobId} (build finished).
     private func open(_ url: URL) {
         guard url.scheme == "polymath" else { return }
-        if !showOnboarding, serverSettings.apply(connectLink: url) {
-            showSettings = true  // opens Settings pre-filled
+        if serverSettings.apply(connectLink: url) {
+            // Opens Settings pre-filled, or during onboarding its Connect step, which shows the same fields.
+            // On a cold launch the link can arrive before onboarding is shown, so ask the profile too.
+            if showOnboarding || store.profile().onboardingCompletedAt == nil {
+                deepLinks.connectLinks += 1
+            } else {
+                showSettings = true
+            }
             return
         }
         switch url.host() {

@@ -7,6 +7,9 @@ import UserNotifications
 @MainActor @Observable
 final class DeepLinkInbox {
     var pending: URL?
+    /// Bumped when a polymath://connect link fills in the server settings during onboarding, so onboarding can
+    /// go to its Connect step.
+    var connectLinks = 0
 }
 
 /// Routes taps on local notifications (study reminders, build finished) to the deep link they carry.
