@@ -170,6 +170,13 @@ class OutlineModule(APIModel):
         )
 
 
+class ObjectiveWording(APIModel):
+    """A clearer wording for an objective from the curriculum map (same id, new text)."""
+
+    id: str
+    text: str
+
+
 class Outline(APIModel):
     title: str  # course title
     subject: str
@@ -177,6 +184,17 @@ class Outline(APIModel):
     accent_hue: float = Field(ge=0, le=1)
     modules: list[OutlineModule] = Field(min_length=1)
     hours_warning: str | None = None  # set when the lessons need more time than the target date allows
+    # Set when reviewer notes flag an objective's wording; the package uses these texts instead.
+    reworded_objectives: list[ObjectiveWording] = []
+
+    def reword(self, graph: ObjectiveGraph) -> ObjectiveGraph:
+        """The objective graph with this outline's rewordings applied."""
+        texts = {w.id: w.text for w in self.reworded_objectives if w.text.strip()}
+        if not texts:
+            return graph
+        return ObjectiveGraph(
+            objectives=[o.model_copy(update={"text": texts.get(o.id, o.text)}) for o in graph.objectives]
+        )
 
     def lesson_minutes(self) -> int:
         return sum(lesson.est_minutes for module in self.modules for lesson in module.lessons)
@@ -265,14 +283,18 @@ IssueKind = Literal[
     "copyright",
     "safety",
     "format",
+    "style",
     "other",
 ]
+# Which part of the item the issue is about. Style issues in titles and objectives go back to the outline.
+IssuePart = Literal["title", "objective", "heading", "body", "caption", "card", "quiz", "other"]
 
 
 class CriticIssue(APIModel):
     item_id: str  # the objective, module, lesson, question or card the issue is about
     severity: Severity
     kind: IssueKind
+    part: IssuePart = "other"
     problem: str
     fix: str  # what to change, specifically; the critic never rewrites content itself
 

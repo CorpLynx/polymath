@@ -46,6 +46,11 @@ def outline_problems(graph: ObjectiveGraph, source_ids: set[str]) -> Any:
                     problems.append(f"{lesson.id}: estMinutes must be 10 to 25, not {lesson.est_minutes}")
             if module.is_capstone and index != len(outline.modules) - 1:
                 problems.append(f"{module.id}: only the last module is the capstone")
+        problems += [
+            f"rewordedObjectives: {w.id} isn't an objective"
+            for w in outline.reworded_objectives
+            if w.id not in objectives
+        ]
         if outline.modules and not outline.modules[-1].is_capstone:
             problems.append("the last module must be a capstone with isCapstone true")
         problems += [f"objective {oid} isn't in any module" for oid in objectives if oid not in first_module]

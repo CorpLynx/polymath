@@ -6,12 +6,12 @@ from __future__ import annotations
 import pytest
 
 from app.pipeline.stages.brief import classify, normalize
-from app.pipeline.stages.critic import target
+from app.pipeline.stages.critic import target, to_rewrite
 from app.pipeline.stages.curriculum_map import drop_known, known
 from app.pipeline.stages.outline import hours_warning, outline_problems
 from app.pipeline.stages.package import finish, long_quotes, risky_word, scrub_links
 from app.pipeline.stages.verify_rank import pick_core, slug, to_source
-from app.pipeline.stages.write_module import gate_size, renumber_gate, renumber_lesson
+from app.pipeline.stages.write_module import gate_size, renumber_gate, renumber_lesson, substance_changes
 from app.schemas.course_package import (
     Card,
     CourseInfo,
@@ -31,6 +31,7 @@ from app.schemas.pipeline import (
     GraphObjective,
     LessonContent,
     ObjectiveGraph,
+    ObjectiveWording,
     Outline,
     OutlineLesson,
     OutlineModule,
@@ -348,3 +349,79 @@ def test_finishing_drops_denied_sources_and_flags_problems() -> None:
     assert "“Mixing paints” mentions solvents but has no safety note." in warnings
     assert "Removed 1 links to sites that aren't allowed." in warnings
     assert cleaned.build_report.warnings == warnings
+
+
+def test_style_issues_in_titles_and_objectives_go_to_the_outline_and_the_rest_to_the_lesson() -> None:
+    o = outline_of(module("m1", ["o1", "o2"]), module("m2", ["o3"], capstone=True))
+
+    def style(item: str, part: str) -> CriticIssue:
+        return CriticIssue.model_validate(
+            {"item_id": item, "severity": "major", "kind": "style", "part": part, "problem": "p", "fix": "f"}
+        )
+
+    assert target(style("m1-l1", "title"), o) == "outline"
+    assert target(style("o1", "objective"), o) == "outline"
+    assert target(style("m1-l1", "heading"), o) == "m1-l1"
+    assert target(style("m1-l2-c3", "card"), o) == "m1-l2"
+
+
+def test_after_an_outline_revision_only_changed_lessons_are_rewritten() -> None:
+    before = outline_of(module("m1", ["o1", "o2"]), module("m2", ["o3"], capstone=True))
+    retitled = before.model_copy(deep=True)
+    retitled.modules[0].lessons[0].title = "A plainer title"
+    assert to_rewrite(before, retitled, set()) == set()
+    assert to_rewrite(before, retitled, {"m1-l2"}) == {"m1-l2"}
+    reworded = retitled.model_copy(update={"reworded_objectives": [ObjectiveWording(id="o2", text="Do it")]})
+    assert to_rewrite(before, reworded, set()) == {"m1-l2", "gate"}
+    resummarized = before.model_copy(deep=True)
+    resummarized.modules[0].lessons[0].summary = "Now covers more"
+    assert to_rewrite(before, resummarized, set()) == {"m1-l1"}
+
+
+def test_reworded_objectives_replace_the_graphs_text() -> None:
+    o = outline_of(module("m1", ["o1"])).model_copy(
+        update={"reworded_objectives": [ObjectiveWording(id="o1", text="Balance a combustion reaction")]}
+    )
+    assert [x.text for x in o.reword(GRAPH).objectives][:2] == ["Balance a combustion reaction", "Do"]
+    assert outline_of(module("m1", ["o1"])).reword(GRAPH) is GRAPH
+
+
+def draft(body: str, answer: str = "a") -> LessonContent:
+    question = QuizQuestion(
+        id="q", type="mcq", prompt="P", options=["a", "b"], answer=answer, explanation="E", objective_id="o1"
+    )
+    return LessonContent(
+        lesson_id="l", body_markdown=body, quiz=Quiz(id="q", kind="lesson", questions=[question]), cards=[]
+    )
+
+
+BODY = """Objective: count atoms.
+
+## Counting atoms
+
+Each atom counts once [[cite:chem @ ch. 4]].
+
+```python
+print(2 + 2)
+```
+
+```check
+type: mcq
+prompt: "Which?"
+options: ["a", "b"]
+answer: "a"
+explanation: "Because."
+objective: o1
+```
+"""
+
+
+def test_a_wording_only_rewrite_must_keep_citations_code_and_answers() -> None:
+    reworded = BODY.replace("Each atom counts once", "Every atom is counted one time")
+    assert substance_changes(draft(BODY), draft(reworded)) == []
+    assert substance_changes(draft(BODY), draft(BODY.replace("ch. 4", "ch. 5"))) == ["citations"]
+    assert substance_changes(draft(BODY), draft(BODY.replace("2 + 2", "2 + 3"))) == ["code blocks"]
+    assert substance_changes(draft(BODY), draft(BODY.replace('answer: "a"', 'answer: "b"'))) == [
+        "check answers"
+    ]
+    assert substance_changes(draft(BODY), draft(BODY, answer="b")) == ["quiz answers"]

@@ -29,7 +29,37 @@ CALLS = {
     "eval_rubric": ("planner", "EvalRubric"),
 }
 # Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
-VERSIONS = {"outline": 2, "lesson_writer": 2, "eval_rubric": 2}
+VERSIONS = {"outline": 3, "lesson_writer": 3, "eval_rubric": 2, "critic": 2} | dict.fromkeys(
+    [
+        "curriculum_map",
+        "placement",
+        "cards_from_selection",
+        "tutor",
+        "grade",
+        "critique",
+        "intake_turn",
+        "revise",
+        "gate_quiz",
+    ],
+    2,
+)
+# Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the
+# critic and the eval rubric carry it to judge by.
+STYLED = {
+    "curriculum_map",
+    "outline",
+    "lesson_writer",
+    "placement",
+    "cards_from_selection",
+    "tutor",
+    "grade",
+    "critique",
+    "intake_turn",
+    "revise",
+    "gate_quiz",
+    "critic",
+    "eval_rubric",
+}
 
 
 def sample_values(prompt: prompts.Prompt) -> dict[str, object]:
@@ -136,7 +166,7 @@ def test_request_builds_a_completion_request() -> None:
     assert (req.role, req.prompt_name, req.prompt_version, req.max_tokens) == (
         "vision",
         "critique",
-        "1",
+        str(prompt.version),
         4000,
     )
     assert req.system == prompt.system and req.response_schema is prompt.output_schema
@@ -196,3 +226,18 @@ def test_parse_reads_front_matter_and_sections() -> None:
 def test_parse_rejects_malformed_prompts(source: str, message: str) -> None:
     with pytest.raises(PromptError, match=message):
         parse("x", source)
+
+
+def test_the_writing_standard_is_in_every_prompt_that_writes_for_learners() -> None:
+    standard = (prompts.PROMPTS_DIR / "_style.md").read_text().strip()
+    assert "_style" not in prompts.names()
+    for name in prompts.names():
+        system = prompts.load(name).system
+        assert (standard in system) == (name in STYLED), name
+        assert "@include" not in system
+
+
+def test_a_missing_include_is_an_error() -> None:
+    source = "---\nversion: 1\nrole: fast\noutput: text\ninputs:\n  x: text\n---\n# System\n@include _nope\n# Input\n{x}\n"
+    with pytest.raises(PromptError, match="includes _nope"):
+        parse("broken", source)

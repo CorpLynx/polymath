@@ -113,7 +113,7 @@ def assemble(ctx: BuildContext, outline: Outline, content: ModuleContent) -> Cou
     b = ctx.output("brief", BriefOutput)
     graph = ctx.output("curriculum_map", ObjectiveGraph)
     verified = ctx.output("verify_rank", Verified)
-    modules = outline.to_modules(graph)
+    modules = outline.to_modules(outline.reword(graph))
     written = {c.lesson_id: c for c in content.lessons}
     first = modules[0]
     modules[0] = first.model_copy(

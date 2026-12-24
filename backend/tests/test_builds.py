@@ -7,6 +7,7 @@ import asyncio
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 from sqlalchemy import select
@@ -19,9 +20,11 @@ from app.db import Base, Job, JobEvent, make_sessionmaker, utcnow
 from app.package_check import check_package
 from app.pipeline.build import execute_build
 from app.pipeline.context import BuildContext, StageError, StageResult
+from app.pipeline.stages import write_module as write_module_stage
 from app.providers.base import ProviderUnavailable
 from app.schemas.course_package import CoursePackage
 from app.schemas.jobs import STAGES
+from app.schemas.pipeline import LessonContent
 from tests.conftest import make_settings
 from tests.pipeline_support import BRIEF, Harness, harness, parse_sse
 
@@ -353,3 +356,59 @@ async def test_outline_level_issues_revise_the_outline_and_rewrite_module_one(h:
     assert len(outlines) == 2 and "m3 needs an idea taught in m4." in outlines[1].inputs["revision_notes"][0]
     critic_stage = next(s for s in (await h.job(job_id))["stages"] if s["name"] == "critic")
     assert critic_stage["status"] == "done" and critic_stage["message"].startswith("Fixed")
+
+
+async def test_title_style_issues_revise_the_outline_and_keep_the_written_lessons(h: Harness) -> None:
+    issue = {
+        "itemId": "m1-l1",
+        "severity": "major",
+        "kind": "style",
+        "part": "title",
+        "problem": "The title is a metaphor.",
+        "fix": "Name the topic.",
+    }
+    h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}]
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    outlines = [c for c in h.provider.calls if c.prompt_name == "outline"]
+    assert len(outlines) == 2 and "The title is a metaphor." in outlines[1].inputs["revision_notes"][0]
+    writers = [c for c in h.provider.calls if c.prompt_name == "lesson_writer"]
+    assert len(writers) == 3  # module 1's three lessons, written once: only the title changed
+
+
+async def test_a_style_rewrite_that_changes_an_answer_is_rejected(
+    h: Harness, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = write_module_stage.write_lesson
+
+    async def changes_the_answer(*args: Any, **kwargs: Any) -> LessonContent:
+        content = await real(*args, **kwargs)
+        previous = kwargs.get("previous", args[5] if len(args) > 5 else None)
+        if previous is not None:
+            content.quiz.questions[0].answer = "a different answer"
+        return content
+
+    monkeypatch.setattr(write_module_stage, "write_lesson", changes_the_answer)
+    issue = {
+        "itemId": "m1-l2",
+        "severity": "major",
+        "kind": "style",
+        "part": "body",
+        "problem": "Ends a paragraph with a slogan.",
+        "fix": "State the fact.",
+    }
+    h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}] * 3
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    rewrites = [
+        c for c in h.provider.calls if c.prompt_name == "lesson_writer" and c.inputs["revision_notes"]
+    ]
+    assert len(rewrites) == 2 and all(c.inputs["previous_draft"] for c in rewrites)
+    async with h.sessionmaker() as session:
+        job = await session.get(Job, job_id)
+        assert job is not None
+        assert job.stage_outputs["critic"]["output"]["rejectedRepairs"] == ["m1-l2", "m1-l2"]
+    pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
+    lesson = pkg["modules"][0]["lessons"][1]
+    assert lesson["quiz"]["questions"][0]["answer"] != "a different answer"
+    assert "Review: Ends a paragraph with a slogan." in pkg["buildReport"]["warnings"]

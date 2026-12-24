@@ -29,10 +29,15 @@ class CriticOutput(APIModel):
     rounds: int = 0
     leftover: list[CriticIssue] = []
     summary: str = ""
+    # Lessons whose wording-only rewrite changed citations, code or answers, so the earlier draft was kept.
+    rejected_repairs: list[str] = []
 
 
 def target(issue: CriticIssue, outline: Outline) -> str:
-    """The module 1 lesson id the issue is about, "gate" for the gate pool, or "outline" for anything else."""
+    """The module 1 lesson id the issue is about, "gate" for the gate pool, or "outline" for anything else.
+    Style issues in titles and objectives go to the outline, which writes them."""
+    if issue.kind == "style" and issue.part in ("title", "objective"):
+        return "outline"
     module = outline.modules[0]
     item = issue.item_id
     if item == f"{module.id}-gate" or item.startswith(f"{module.id}-g"):
@@ -43,13 +48,33 @@ def target(issue: CriticIssue, outline: Outline) -> str:
     return "outline"
 
 
+def to_rewrite(before: Outline, after: Outline, noted: set[str]) -> set[str]:
+    """After an outline revision: the module 1 lessons (and "gate") whose content must be written again.
+    A lesson keeps its content when only its title changed and no note is about it; a reworded objective
+    or a changed summary, kind, length or source rewrites it."""
+    old = {les.id: les for les in before.modules[0].lessons}
+    reworded = {w.id for w in after.reworded_objectives}
+    module = after.modules[0]
+    redo = set(noted)
+    for lesson in module.lessons:
+        earlier = old.get(lesson.id)
+        same = earlier is not None and earlier.model_dump(exclude={"title"}) == lesson.model_dump(
+            exclude={"title"}
+        )
+        if not same or reworded & set(lesson.objective_ids):
+            redo.add(lesson.id)
+    if module.objective_ids != before.modules[0].objective_ids or reworded & set(module.objective_ids):
+        redo.add("gate")
+    return redo
+
+
 def note(issue: CriticIssue) -> str:
     return f"{issue.item_id} ({issue.kind}, {issue.severity}): {issue.problem} Fix: {issue.fix}"
 
 
 async def review(ctx: BuildContext, outline: Outline, content: ModuleContent) -> CriticReport:
     b = ctx.output("brief", BriefOutput)
-    graph = ctx.output("curriculum_map", ObjectiveGraph)
+    graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
     verified = ctx.output("verify_rank", Verified)
     draft = assemble(ctx, outline, content)
     findings = check_package(draft)
@@ -78,6 +103,7 @@ async def run(ctx: BuildContext) -> StageResult:
     rounds = 0
     report = CriticReport()
     leftover: list[CriticIssue] = []
+    rejected: list[str] = []
     for attempt in range(MAX_ROUNDS + 1):
         await ctx.say("Reviewing the draft" if attempt == 0 else f"Reviewing the fixes (round {attempt})")
         report = await review(ctx, outline, content)
@@ -89,17 +115,37 @@ async def run(ctx: BuildContext) -> StageResult:
             break
         rounds += 1
         by_target: dict[str, list[str]] = {}
+        kinds: dict[str, set[str]] = {}
         for issue in blocking:
-            by_target.setdefault(target(issue, outline), []).append(note(issue))
+            where = target(issue, outline)
+            by_target.setdefault(where, []).append(note(issue))
+            kinds.setdefault(where, set()).add(issue.kind)
+        style_only = {where for where, k in kinds.items() if k == {"style"}}
+        noted = set(by_target) - {"outline"}
         if "outline" in by_target:
             await ctx.say(f"Revising the outline (round {rounds})")
-            outline = await write_outline(ctx, [note(i) for i in blocking])
-            content = await write_module(ctx, outline, notes=by_target)
+            revised = await write_outline(ctx, by_target["outline"])
+            redo = to_rewrite(outline, revised, noted)
+            outline = revised
         else:
-            await ctx.say(f"Fixing {len(by_target)} parts of module 1 (round {rounds})")
-            content = await write_module(ctx, outline, notes=by_target, only=set(by_target), previous=content)
+            redo = noted
+        await ctx.say(f"Fixing {len(redo)} parts of module 1 (round {rounds})")
+        content = await write_module(
+            ctx,
+            outline,
+            notes=by_target,
+            only=redo,
+            previous=content,
+            style_only=style_only,
+            rejected=rejected,
+        )
     output = CriticOutput(
-        outline=outline, module=content, rounds=rounds, leftover=leftover, summary=report.summary
+        outline=outline,
+        module=content,
+        rounds=rounds,
+        leftover=leftover,
+        summary=report.summary,
+        rejected_repairs=rejected,
     )
     warnings = [f"Review: {issue.problem}" for issue in leftover[:MAX_LEFTOVER_WARNINGS]]
     if not rounds and not leftover:

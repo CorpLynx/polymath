@@ -9,8 +9,13 @@ question, card and rubric id, so ids are unique across the package whatever the 
 from __future__ import annotations
 
 import asyncio
+import logging
+from collections import Counter
 from typing import Any
 
+import yaml
+
+from app.lessonformat import CITE, FENCE, KNOWN_BLOCKS
 from app.package_check import PackageReport, check_lesson, check_quiz
 from app.pipeline.context import BuildContext, StageResult
 from app.pipeline.stages.brief import BriefOutput
@@ -19,6 +24,8 @@ from app.providers.structured import Check
 from app.schemas.base import APIModel
 from app.schemas.course_package import Quiz
 from app.schemas.pipeline import LessonContent, ObjectiveGraph, Outline, OutlineLesson, OutlineModule
+
+log = logging.getLogger("polymath.pipeline")
 
 PARALLEL_LESSONS = 3
 MIN_GATE, MAX_GATE = 8, 15
@@ -96,6 +103,62 @@ def gate_check(module_id: str, objectives: set[str], count: int) -> Check[Quiz]:
     return check
 
 
+def fenced_blocks(markdown: str) -> list[tuple[str, str]]:
+    """(info word, body) of each fenced block, in order."""
+    blocks: list[tuple[str, str]] = []
+    lines = markdown.splitlines()
+    i = 0
+    while i < len(lines):
+        opening = FENCE.match(lines[i])
+        if not opening:
+            i += 1
+            continue
+        marker, info = opening.group("marker"), opening.group("info").strip()
+        body: list[str] = []
+        i += 1
+        while i < len(lines):
+            closing = FENCE.match(lines[i])
+            if closing and closing.group("marker")[0] == marker[0] and not closing.group("info").strip():
+                break
+            body.append(lines[i])
+            i += 1
+        blocks.append((info.split()[0] if info else "", "\n".join(body)))
+        i += 1
+    return blocks
+
+
+def _check_answers(markdown: str) -> list[str]:
+    answers = []
+    for kind, body in fenced_blocks(markdown):
+        if kind == "check":
+            try:
+                data = yaml.safe_load(body)
+            except yaml.YAMLError:
+                data = None
+            answers.append(repr(data.get("answer")) if isinstance(data, dict) else body)
+    return answers
+
+
+def substance_changes(before: LessonContent, after: LessonContent) -> list[str]:
+    """What a wording-only (style) rewrite must not change: citations, code blocks, check answers and the
+    quiz's answer key. Empty when they all match."""
+    changes = []
+    cites = [
+        Counter((m.group(1), (m.group(2) or "").strip()) for m in CITE.finditer(c.body_markdown))
+        for c in (before, after)
+    ]
+    if cites[0] != cites[1]:
+        changes.append("citations")
+    code = [[b for b in fenced_blocks(c.body_markdown) if b[0] not in KNOWN_BLOCKS] for c in (before, after)]
+    if code[0] != code[1]:
+        changes.append("code blocks")
+    if _check_answers(before.body_markdown) != _check_answers(after.body_markdown):
+        changes.append("check answers")
+    if [q.answer for q in before.quiz.questions] != [q.answer for q in after.quiz.questions]:
+        changes.append("quiz answers")
+    return changes
+
+
 def module_for_prompt(module: OutlineModule) -> dict[str, Any]:
     return {
         "id": module.id,
@@ -130,10 +193,15 @@ def lesson_sources(lesson: OutlineLesson, verified: Verified) -> list[dict[str, 
 
 
 async def write_lesson(
-    ctx: BuildContext, outline: Outline, module: OutlineModule, lesson: OutlineLesson, notes: list[str]
+    ctx: BuildContext,
+    outline: Outline,
+    module: OutlineModule,
+    lesson: OutlineLesson,
+    notes: list[str],
+    previous: LessonContent | None = None,
 ) -> LessonContent:
     b = ctx.output("brief", BriefOutput)
-    graph = ctx.output("curriculum_map", ObjectiveGraph)
+    graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
     verified = ctx.output("verify_rank", Verified)
     objectives = graph.by_id()
     content = await ctx.structured(
@@ -148,6 +216,7 @@ async def write_lesson(
             "objectives": [objectives[o].to_objective() for o in module.objective_ids if o in objectives],
             "sources": lesson_sources(lesson, verified),
             "revision_notes": notes,
+            "previous_draft": previous if previous is not None and notes else "",
         },
         LessonContent,
         check=lesson_check(lesson, set(module.objective_ids), {v.source.id for v in verified.sources}),
@@ -155,9 +224,9 @@ async def write_lesson(
     return renumber_lesson(content, lesson.id)
 
 
-async def write_gate(ctx: BuildContext, module: OutlineModule, notes: list[str]) -> Quiz:
+async def write_gate(ctx: BuildContext, outline: Outline, module: OutlineModule, notes: list[str]) -> Quiz:
     b = ctx.output("brief", BriefOutput)
-    graph = ctx.output("curriculum_map", ObjectiveGraph)
+    graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
     objectives = graph.by_id()
     count = gate_size(len(module.objective_ids))
     quiz = await ctx.structured(
@@ -188,10 +257,16 @@ async def write_module(
     notes: dict[str, list[str]] | None = None,
     only: set[str] | None = None,
     previous: ModuleContent | None = None,
+    style_only: set[str] | None = None,
+    rejected: list[str] | None = None,
 ) -> ModuleContent:
     """Writes module 1. With `only`, rewrites just those lesson ids (and "gate"), keeping the rest of
-    `previous`. `notes` holds reviewer notes per lesson id (and "gate")."""
+    `previous`; a rewrite gets its earlier draft. `notes` holds reviewer notes per lesson id (and "gate").
+    For lessons in `style_only` (every note is about wording), a rewrite that changes citations, code, check
+    answers or the quiz's answer key is rejected: the earlier draft stays and the lesson id goes in
+    `rejected`."""
     notes = notes or {}
+    style_only = style_only or set()
     module = outline.modules[0]
     kept = {c.lesson_id: c for c in previous.lessons} if previous else {}
     todo = [les for les in module.lessons if only is None or les.id in only or les.id not in kept]
@@ -200,8 +275,18 @@ async def write_module(
 
     async def one(lesson: OutlineLesson) -> LessonContent:
         nonlocal done
+        earlier = kept.get(lesson.id)
         async with gate:
-            content = await write_lesson(ctx, outline, module, lesson, notes.get(lesson.id, []))
+            content = await write_lesson(ctx, outline, module, lesson, notes.get(lesson.id, []), earlier)
+        if (
+            earlier is not None
+            and lesson.id in style_only
+            and (changed := substance_changes(earlier, content))
+        ):
+            log.warning("style rewrite rejected", extra={"lesson": lesson.id, "changed": changed})
+            if rejected is not None:
+                rejected.append(lesson.id)
+            content = earlier
         done += 1
         await ctx.say(f"Wrote lesson {done} of {len(todo)}")
         return content
@@ -212,7 +297,7 @@ async def write_module(
         gate_quiz = previous.gate_quiz  # it's written from the outline, so rewritten lessons don't change it
     else:
         await ctx.say("Writing the module's gate quiz")
-        gate_quiz = await write_gate(ctx, module, notes.get("gate", []))
+        gate_quiz = await write_gate(ctx, outline, module, notes.get("gate", []))
     return ModuleContent(lessons=lessons, gate_quiz=gate_quiz)
 
 

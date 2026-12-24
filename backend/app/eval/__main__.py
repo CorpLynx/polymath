@@ -3,6 +3,7 @@
     python -m app.eval run                     the five golden briefs with the configured provider
     python -m app.eval run --no-network        FakeProvider and fixed sources, offline (the CI smoke run)
     python -m app.eval run --provider anthropic --rubric --only photography writing-poetry
+    python -m app.eval style --runs 5          the real critic on the style fixtures, five times each
 
 Results go to backend/eval/results/<date>[-<label>].json (or --out) and are compared with the previous run.
 The exit code is 0 only when every course builds and passes every check.
@@ -24,6 +25,7 @@ import httpx
 from app.config import Settings
 from app.eval.golden import by_name
 from app.eval.run import RESULTS_DIR, EvalSetup, build, compare, previous_results, summary, to_json
+from app.eval.style import FIXTURES, run_style_eval, style_json, style_summary
 from app.logs import configure_logging
 from app.providers.base import LLMProvider
 from app.providers.fake import FakeProvider
@@ -44,7 +46,33 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
     run.add_argument("--label", help="added to the results file name: <date>-<label>.json")
     run.add_argument("--save-packages", action="store_true", help="also save each course package")
+    style = sub.add_parser("style", help="run the critic on the style fixtures (eval/fixtures)")
+    style.add_argument("--runs", type=int, default=5, help="critic runs per fixture")
+    style.add_argument("--provider", help="provider name (default: the server's default provider)")
+    style.add_argument("--no-network", action="store_true", help="FakeProvider (checks the harness only)")
+    style.add_argument("--fixtures", type=Path, default=FIXTURES, help="folder with the two fixture files")
+    style.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
     return parser
+
+
+async def _style(args: argparse.Namespace) -> int:
+    provider: LLMProvider
+    if args.no_network:
+        provider = FakeProvider()
+    else:
+        router = ProviderRegistry.from_settings(eval_settings()).router(args.provider)
+        if router is None:
+            print(
+                "No AI provider is configured: set ANTHROPIC_API_KEY, or use --no-network.", file=sys.stderr
+            )
+            return 2
+        provider = router
+    results = await run_style_eval(provider, args.runs, args.fixtures)
+    args.out.mkdir(parents=True, exist_ok=True)
+    path = args.out / f"{date.today().isoformat()}-style.json"
+    path.write_text(json.dumps(style_json(results), indent=2) + "\n")
+    print("\n".join([*style_summary(results), "", f"Saved {path}"]))
+    return 0 if all(r.run_passed(run) for r in results for run in r.runs) else 1
 
 
 def eval_settings() -> Settings:
@@ -110,7 +138,7 @@ async def _run(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    return asyncio.run(_run(args))
+    return asyncio.run(_style(args) if args.command == "style" else _run(args))
 
 
 if __name__ == "__main__":
