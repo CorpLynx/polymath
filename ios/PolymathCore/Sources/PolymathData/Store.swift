@@ -216,7 +216,8 @@ public final class Store {
     public func save() {
         do {
             if context.hasChanges { try context.save() }
-            lastError = nil
+            // Only write when it changes: the root view reads it, and every write redraws the whole app.
+            if lastError != nil { lastError = nil }
         } catch {
             lastError = String(localized: "Your changes couldn't be saved on this device.", bundle: .module)
         }

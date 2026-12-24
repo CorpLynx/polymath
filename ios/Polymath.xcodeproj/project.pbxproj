@@ -36,6 +36,7 @@
 		7D249C52EFD861833C46D196 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65DE7761F3BCB323E9959B7 /* TodayView.swift */; };
 		8054BFD63B2533EB64C729D7 /* SessionPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C50AAE6ED9ED10DEC9E89D /* SessionPlayerView.swift */; };
 		84E65E36028AB43F559A5692 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111E73BDF6D904EBFF660F89 /* AppDelegate.swift */; };
+		8557A8ED5360525F6E67C8A9 /* ScrollPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA77A9C9892E3138BAC191B1 /* ScrollPerformanceTests.swift */; };
 		88174934F22EC4B81B3990E4 /* CardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7B48E454995FB142C77C28 /* CardEditor.swift */; };
 		8D22236CCB8760AD2EB06D49 /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57452E2BE1D3F59B0777F9D6 /* ProgressRing.swift */; };
 		9DDBC5F3FEBEC9A023427791 /* BuildProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC2EA10737B34B0B3A0C663 /* BuildProgressView.swift */; };
@@ -148,6 +149,7 @@
 		F65DE7761F3BCB323E9959B7 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		F9205025D4592360D220A779 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		F969E36EEF1BA5B221F76CFD /* BuildNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildNotifications.swift; sourceTree = "<group>"; };
+		FA77A9C9892E3138BAC191B1 /* ScrollPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollPerformanceTests.swift; sourceTree = "<group>"; };
 		FBE7C9F78F047858500F2A5F /* Polymath.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Polymath.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE7305B8CE38FFF8BE5B4002 /* CourseFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseFlowUITests.swift; sourceTree = "<group>"; };
 		FF5E801AC8785842F92B3182 /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
@@ -208,6 +210,7 @@
 			children = (
 				611DCFBF60F690051826D14C /* BuilderUITests.swift */,
 				FE7305B8CE38FFF8BE5B4002 /* CourseFlowUITests.swift */,
+				FA77A9C9892E3138BAC191B1 /* ScrollPerformanceTests.swift */,
 				5956B18CA00D6F7E2D677E33 /* SettingsUITests.swift */,
 				A34DD22030E6B21A0F01966D /* StudyFlowUITests.swift */,
 			);
@@ -583,6 +586,7 @@
 			files = (
 				A281537474FE466D4F4F122C /* BuilderUITests.swift in Sources */,
 				FEB162487ED839A318667192 /* CourseFlowUITests.swift in Sources */,
+				8557A8ED5360525F6E67C8A9 /* ScrollPerformanceTests.swift in Sources */,
 				E0CE0E09AB622E795ED593C2 /* SettingsUITests.swift in Sources */,
 				B0B385129A40158F6DC63124 /* StudyFlowUITests.swift in Sources */,
 			);

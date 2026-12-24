@@ -7,15 +7,16 @@ import PolymathData
 /// Screens call `interaction(course:)` on taps, scrolls and ratings; time is written to today's StudyDay.
 @MainActor @Observable
 final class ActivityTracker {
-    private var clock = ActiveTimeClock()
-    private var courseID: UUID?
-    private var unsaved: TimeInterval = 0
-    private weak var store: Store?
-    private var flushTask: Task<Void, Never>?
+    // No view reads these, and interaction(course:) runs on every scroll report, so changing them notifies nobody.
+    @ObservationIgnored private var clock = ActiveTimeClock()
+    @ObservationIgnored private var courseID: UUID?
+    @ObservationIgnored private var unsaved: TimeInterval = 0
+    @ObservationIgnored private weak var store: Store?
+    @ObservationIgnored private var flushTask: Task<Void, Never>?
 
     /// Active seconds in the current session player run, for its summary.
-    private(set) var sessionSeconds: TimeInterval = 0
-    private var sessionRunning = false
+    @ObservationIgnored private(set) var sessionSeconds: TimeInterval = 0
+    @ObservationIgnored private var sessionRunning = false
 
     func attach(_ store: Store) {
         self.store = store

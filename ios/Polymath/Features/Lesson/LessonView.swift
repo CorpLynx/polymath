@@ -39,9 +39,9 @@ private struct LessonContent: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     @Environment(ActivityTracker.self) private var activity
+    @Environment(\.scenePhase) private var scenePhase
     @State private var phase: Phase = .loading
-    @State private var pendingSave: Task<Void, Never>?
-    @State private var latestFraction: Double?
+    @State private var position = PositionSaver()
     @State private var citation: CitationTarget?
     @State private var video: VideoRequest?
     @State private var link: IdentifiedURL?
@@ -53,8 +53,6 @@ private struct LessonContent: View {
 
     enum Phase: Equatable { case loading, ready, failed(String) }
 
-    /// Positions save at most every 2 seconds while scrolling, and immediately when the lesson closes.
-    static let saveDelay: Duration = .seconds(2)
 
     var body: some View {
         ZStack {
@@ -100,6 +98,7 @@ private struct LessonContent: View {
             activity.interaction(course: lesson.course?.id)
         }
         .onDisappear(perform: flush)
+        .onChange(of: scenePhase) { _, phase in if phase != .active { flush() } }
         .sheet(item: $citation) { CitationSheet(target: $0) }
         .sheet(item: $video) { request in
             VideoPlayerSheet(request: request) { fraction in
@@ -157,13 +156,7 @@ private struct LessonContent: View {
             }
         case .scroll(let fraction):
             activity.interaction(course: lesson.course?.id)
-            latestFraction = fraction
-            guard pendingSave == nil else { return }
-            pendingSave = Task {
-                try? await Task.sleep(for: Self.saveDelay)
-                guard !Task.isCancelled else { return }
-                flushPosition()
-            }
+            position.scrolled(to: fraction) { store.savePosition(lesson, position: $0) }
         case .cite(let sourceID, let locator):
             if let source = lesson.course?.source(packageID: sourceID) {
                 citation = CitationTarget(source: source, locator: locator)
@@ -191,17 +184,8 @@ private struct LessonContent: View {
         }
     }
 
-    private func flushPosition() {
-        pendingSave = nil
-        if let fraction = latestFraction {
-            latestFraction = nil
-            store.savePosition(lesson, position: fraction)
-        }
-    }
-
     private func flush() {
-        pendingSave?.cancel()
-        flushPosition()
+        position.flush { store.savePosition(lesson, position: $0) }
     }
 
     private var bottomBar: some View {
@@ -254,6 +238,38 @@ private struct LessonContent: View {
         .padding(.horizontal)
         .padding(.vertical, Spacing.s)
         .background(.bar)
+    }
+}
+
+/// Holds the reading position while the learner scrolls and saves it once scrolling stops.
+/// A plain class, not observable: the page reports a position four times a second, and none of that should redraw
+/// the lesson. Saving changes the lesson and its course, which redraws every screen that shows them and starts an
+/// iCloud export, so it waits for a pause instead of running every few seconds mid-scroll.
+@MainActor
+final class PositionSaver {
+    /// How long scrolling has to stop before the position is saved.
+    static let quietPeriod: Duration = .seconds(1.5)
+
+    private var latest: Double?
+    private var pending: Task<Void, Never>?
+
+    func scrolled(to fraction: Double, save: @escaping (Double) -> Void) {
+        latest = fraction
+        pending?.cancel()
+        pending = Task { [weak self] in
+            try? await Task.sleep(for: Self.quietPeriod)
+            guard !Task.isCancelled else { return }
+            self?.flush(save)
+        }
+    }
+
+    /// Saves now (the lesson is closing or the app is leaving the foreground).
+    func flush(_ save: (Double) -> Void) {
+        pending?.cancel()
+        pending = nil
+        guard let fraction = latest else { return }
+        latest = nil
+        save(fraction)
     }
 }
 

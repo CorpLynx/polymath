@@ -39,7 +39,7 @@ private struct CoursePageContent: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.xl) {
+            LazyVStack(alignment: .leading, spacing: Spacing.xl) {
                 header
                 Picker("View", selection: $segment) {
                     ForEach(CourseSegment.allCases) { Text($0.title).tag($0) }
@@ -66,16 +66,17 @@ private struct CoursePageContent: View {
     }
 
     private var header: some View {
-        GlassCard(cornerRadius: Radius.sheet, tint: course.accent.opacity(0.12)) {
+        let snapshot = course.progressSnapshot
+        return GlassCard(cornerRadius: Radius.sheet, tint: course.accent.opacity(0.12)) {
             VStack(alignment: .leading, spacing: Spacing.l) {
                 HStack(alignment: .center, spacing: Spacing.l) {
-                    ProgressRing(progress: course.progress, accent: course.accent, font: .title2)
+                    ProgressRing(progress: ProgressMath.courseProgress(snapshot), accent: course.accent, font: .title2)
                         .frame(width: 104, height: 104)
                     VStack(alignment: .leading, spacing: Spacing.xs) {
                         Text(course.title).font(.title2.bold())
                         Text("\(course.level.title) · \(course.dailyMinutes) min a day")
                             .font(.subheadline).foregroundStyle(.secondary)
-                        Text("Mastery \(ProgressMath.percent(course.mastery))%")
+                        Text("Mastery \(ProgressMath.percent(ProgressMath.mastery(snapshot)))%")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
@@ -116,7 +117,7 @@ private struct CoursePathView: View {
     @State private var expanded: Set<UUID> = []
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        LazyVStack(alignment: .leading, spacing: 0) {
             let modules = course.orderedModules
             ForEach(Array(modules.enumerated()), id: \.element.id) { index, module in
                 ModuleNode(module: module, accent: course.accent, isLast: index == modules.count - 1,
@@ -146,11 +147,13 @@ private struct ModuleNode: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(alignment: .top, spacing: Spacing.m) {
+        let lessons = module.orderedLessons
+        let state = module.state
+        return HStack(alignment: .top, spacing: Spacing.m) {
             VStack(spacing: 0) {
-                Image(systemName: module.state.symbolName)
+                Image(systemName: state.symbolName)
                     .font(.title3)
-                    .foregroundStyle(module.state == .locked ? Color.secondary : accent)
+                    .foregroundStyle(state == .locked ? Color.secondary : accent)
                     .frame(width: 32, height: 32)
                     .background(.background, in: Circle())
                 if !isLast {
@@ -167,7 +170,7 @@ private struct ModuleNode: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Module \(module.order)").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                             Text(module.title).font(.headline).multilineTextAlignment(.leading)
-                            Text("\(module.state.title) · \(module.orderedLessons.count) lessons · \(module.totalMinutes) min")
+                            Text("\(state.title) · \(lessons.count) lessons · \(lessons.reduce(0) { $0 + $1.estMinutes }) min")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -189,10 +192,10 @@ private struct ModuleNode: View {
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     VStack(spacing: Spacing.s) {
-                        ForEach(module.orderedLessons) { lesson in
-                            LessonRow(lesson: lesson, accent: accent, isOpen: module.state.isOpen && lesson.hasContent)
+                        ForEach(lessons) { lesson in
+                            LessonRow(lesson: lesson, accent: accent, isOpen: state.isOpen && lesson.hasContent)
                         }
-                        GateRow(module: module)
+                        GateRow(module: module, lessonsDone: !lessons.isEmpty && lessons.allSatisfy(\.isComplete))
                     }
                 }
             }
@@ -242,14 +245,14 @@ private struct LessonRow: View {
 
 private struct GateRow: View {
     let module: Module
+    let lessonsDone: Bool
     @Environment(Store.self) private var store
     @State private var open: Quiz?
 
     private var retakeAt: Date? { store.gateRetakeTime(module).flatMap { $0 > .now ? $0 : nil } }
 
     private var isOpen: Bool {
-        module.state.isOpen && module.gatePassedAt == nil && module.gateQuiz != nil
-            && !module.orderedLessons.isEmpty && module.orderedLessons.allSatisfy(\.isComplete) && retakeAt == nil
+        module.state.isOpen && module.gatePassedAt == nil && module.gateQuiz != nil && lessonsDone && retakeAt == nil
     }
 
     var body: some View {
@@ -320,23 +323,24 @@ private struct CourseLibraryView: View {
         }
     }
 
-    /// Locators this course's lessons use for a source, in course order.
-    private func locatorsUsed(_ source: Source) -> [String] {
-        var seen: [String] = []
-        for ref in course.allLessons.flatMap(\.sourceRefs) where ref.sourceID == source.packageID && !ref.locator.isEmpty {
-            if !seen.contains(ref.locator) { seen.append(ref.locator) }
+    /// Locators the course's lessons use, per source id, in course order (one pass over the lessons).
+    private func locatorsUsed() -> [String: [String]] {
+        var used: [String: [String]] = [:]
+        for ref in course.allLessons.flatMap(\.sourceRefs) where !ref.locator.isEmpty {
+            if !(used[ref.sourceID] ?? []).contains(ref.locator) { used[ref.sourceID, default: []].append(ref.locator) }
         }
-        return seen
+        return used
     }
 
     var body: some View {
         let grouped = Dictionary(grouping: course.orderedSources, by: group)
+        let used = locatorsUsed()
         VStack(alignment: .leading, spacing: Spacing.xl) {
             ForEach(Group.allCases.filter { grouped[$0] != nil }, id: \.self) { g in
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text(g.title).font(.headline).accessibilityAddTraits(.isHeader)
                     ForEach(grouped[g] ?? []) { source in
-                        Button { open(source) } label: { SourceRow(source: source, locators: locatorsUsed(source)) }
+                        Button { open(source) } label: { SourceRow(source: source, locators: used[source.packageID] ?? []) }
                             .buttonStyle(.plain)
                     }
                 }
@@ -424,9 +428,10 @@ private struct CourseCardsView: View {
 
     var body: some View {
         let cards = course.allCards.sorted { $0.createdAt < $1.createdAt }
-        let unlocked = course.allLessons.filter(\.isComplete).flatMap { $0.cards ?? [] }
+        let lessons = course.allLessons
+        let unlocked = lessons.filter(\.isComplete).flatMap { $0.cards ?? [] }
         let due = cards.filter { $0.isDue(at: .now) }.count
-        VStack(alignment: .leading, spacing: Spacing.m) {
+        LazyVStack(alignment: .leading, spacing: Spacing.m) {
             GlassCard {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("\(cards.count) cards").font(.headline)
@@ -446,7 +451,7 @@ private struct CourseCardsView: View {
             }
             .sheet(isPresented: $reviewing) { ReviewQueueView(courseID: course.id) }
             .sheet(isPresented: $adding) { CardEditor(lesson: course.nextLesson ?? course.allLessons.first) }
-            ForEach(course.allLessons.filter { !($0.cards ?? []).isEmpty }) { lesson in
+            ForEach(lessons.filter { !($0.cards ?? []).isEmpty }) { lesson in
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text(lesson.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach((lesson.cards ?? []).sorted { ($0.packageID ?? "") < ($1.packageID ?? "") }) { card in
