@@ -163,7 +163,23 @@ def _text(prompt: str, key: str, value: Any) -> str:
 
 
 def names() -> list[str]:
-    return sorted(p.stem for p in PROMPTS_DIR.glob("*.md"))
+    """Every prompt. Files starting with "_" are shared parts for `@include`, not prompts."""
+    return sorted(p.stem for p in PROMPTS_DIR.glob("*.md") if not p.name.startswith("_"))
+
+
+INCLUDE = re.compile(r"^@include (_[a-z][a-z0-9_]*)$", re.MULTILINE)
+
+
+def expand_includes(name: str, text: str) -> str:
+    """Replaces each `@include _part` line with prompts/_part.md (shared text such as the writing style)."""
+
+    def part(match: re.Match[str]) -> str:
+        path = PROMPTS_DIR / f"{match.group(1)}.md"
+        if not path.is_file():
+            raise PromptError(f"{name}: includes {match.group(1)}, which doesn't exist")
+        return path.read_text(encoding="utf-8").strip()
+
+    return INCLUDE.sub(part, text)
 
 
 @lru_cache(maxsize=64)
@@ -201,7 +217,7 @@ def parse(name: str, source: str) -> Prompt:
     ):
         raise PromptError(f"{name}: inputs must map names to text or data")
 
-    system, template = _sections(name, text)
+    system, template = _sections(name, expand_includes(name, text))
     if found := PLACEHOLDER.findall(system):
         raise PromptError(
             f"{name}: the System section must be static, found placeholders {sorted(set(found))}"

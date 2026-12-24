@@ -29,7 +29,7 @@ CALLS = {
     "eval_rubric": ("planner", "EvalRubric"),
 }
 # Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
-VERSIONS = {"outline": 2, "lesson_writer": 2}
+VERSIONS = {"outline": 2, "lesson_writer": 2, "eval_rubric": 2}
 
 
 def sample_values(prompt: prompts.Prompt) -> dict[str, object]:

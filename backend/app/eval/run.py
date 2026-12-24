@@ -109,6 +109,14 @@ async def grade(pkg: CoursePackage, golden: Golden, provider: LLMProvider) -> Ev
             "level": golden.brief.level,
             "goal": golden.brief.goal,
             "course": {"title": pkg.course.title, "subject": pkg.course.subject, "level": pkg.course.level},
+            "titles": [
+                {
+                    "module": m.title,
+                    "objectives": [o.text for o in m.objectives],
+                    "lessons": [les.title for les in m.lessons],
+                }
+                for m in pkg.modules
+            ],
             "lesson": lesson,
             "sources": [s for s in pkg.sources if s.id in cited or s.is_core],
         }

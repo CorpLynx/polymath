@@ -4,8 +4,8 @@
     python -m app.eval run --no-network        FakeProvider and fixed sources, offline (the CI smoke run)
     python -m app.eval run --provider anthropic --rubric --only photography writing-poetry
 
-Results go to backend/eval/results/<date>.json (or --out) and are compared with the previous run. The exit
-code is 0 only when every course builds and passes every check.
+Results go to backend/eval/results/<date>[-<label>].json (or --out) and are compared with the previous run.
+The exit code is 0 only when every course builds and passes every check.
 """
 
 from __future__ import annotations
@@ -42,6 +42,8 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--rubric", action="store_true", help="also grade each sample lesson with a model")
     run.add_argument("--only", nargs="+", metavar="NAME", help="just these golden briefs")
     run.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
+    run.add_argument("--label", help="added to the results file name: <date>-<label>.json")
+    run.add_argument("--save-packages", action="store_true", help="also save each course package")
     return parser
 
 
@@ -87,14 +89,19 @@ async def _run(args: argparse.Namespace) -> int:
         rubric=args.rubric,
     )
     results = []
+    stem = date.today().isoformat() + (f"-{args.label}" if args.label else "")
+    args.out.mkdir(parents=True, exist_ok=True)
     async with http:
         for golden in by_name(args.only):
             print(f"building {golden.name} ...", flush=True)
-            result, _ = await build(golden, setup)
+            result, pkg = await build(golden, setup)
             results.append(result)
+            if args.save_packages and pkg is not None:
+                folder = args.out / f"{stem}-packages"
+                folder.mkdir(exist_ok=True)
+                (folder / f"{golden.name}.json").write_text(pkg.model_dump_json(by_alias=True, indent=2))
     report = to_json(results, provider=provider_name, network=setup.network, today=date.today())
-    args.out.mkdir(parents=True, exist_ok=True)
-    path = args.out / f"{report['date']}.json"
+    path = args.out / f"{stem}.json"
     previous = previous_results(args.out, path)
     path.write_text(json.dumps(report, indent=2) + "\n")
     print("\n".join([*summary(results), "", *compare(report, previous), "", f"Saved {path}"]))
