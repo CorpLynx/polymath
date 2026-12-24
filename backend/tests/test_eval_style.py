@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from app.eval.style import parse_fixture, run_style_eval, strip_custom
+from app.eval.style import FIXTURES, parse_fixture, run_style_eval, strip_custom
 from app.providers.fake import FakeProvider
 
 pytestmark = pytest.mark.anyio
@@ -53,7 +53,8 @@ def test_a_fixture_becomes_a_title_objective_headings_and_body(tmp_path: Path) -
 
 
 async def test_passing_needs_the_title_objective_and_three_headings_or_nothing(tmp_path: Path) -> None:
-    (tmp_path / "style_bad_lesson.md").write_text(BAD)
+    bad_text = BAD + "\n## Forget the switch\n\nText.\n\n## Why count breaks networks\n\nText.\n"
+    (tmp_path / "style_bad_lesson.md").write_text(bad_text)
     (tmp_path / "style_good_lesson.md").write_text(
         "# VPC routing\n\nObjective: plan subnets.\n\n## Subnets\n"
     )
@@ -68,7 +69,8 @@ async def test_passing_needs_the_title_objective_and_three_headings_or_nothing(t
             "fix": "f",
         }
 
-    caught = {"issues": [issue("title"), issue("objective"), *[issue("heading")] * 3], "summary": "s"}
+    three = {**issue("heading"), "problem": "Forget the switch, AZ names lie and Why count breaks networks"}
+    caught = {"issues": [issue("title"), issue("objective"), three], "summary": "s"}
     missed = {"issues": [issue("title"), issue("heading")], "summary": "s"}
     clean = {"issues": [], "summary": "fine"}
     flagged_good = {"issues": [issue("body")], "summary": "s"}
@@ -76,3 +78,15 @@ async def test_passing_needs_the_title_objective_and_three_headings_or_nothing(t
     bad, good = await run_style_eval(provider, 2, tmp_path)
     assert [bad.run_passed(r) for r in bad.runs] == [True, False]
     assert [good.run_passed(r) for r in good.runs] == [True, False]
+
+
+def test_the_fixtures_front_matter_gives_title_and_objective() -> None:
+    fixture = parse_fixture(FIXTURES / "style_bad_lesson.md", expect_issues=True)
+    assert fixture.title == "The VPC is a router you never log in to"
+    assert fixture.objective.startswith("Predict any next hop")
+    assert fixture.headings[0] == "Forget the switch" and "AZ names lie" in fixture.headings
+    assert "```quote" not in fixture.body and "{{file" not in fixture.body and "```check" not in fixture.body
+    good = parse_fixture(FIXTURES / "style_good_lesson.md", expect_issues=False)
+    assert good.title == "VPC routing and subnet planning" and good.body.startswith(
+        "Objective: Explain how VPC"
+    )

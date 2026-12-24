@@ -4,8 +4,9 @@
   headings;
 - eval/fixtures/style_good_lesson.md must get no style issues.
 
-The fixtures' custom blocks (fenced lesson blocks such as `check`, and `:::` blocks) and `{{file}}` lines are
-left out; the rest becomes a one-lesson draft in the critic's usual input.
+A fixture has YAML front matter with its `title` and `objective` (or a `# ` title and an `Objective:`
+line). Its custom blocks (fenced lesson blocks such as `check` and `quote`, and `:::` blocks) and `{{file}}`
+lines are left out; the rest becomes a one-lesson draft in the critic's usual input.
 """
 
 from __future__ import annotations
@@ -16,16 +17,27 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from app.lessonformat import FENCE, KNOWN_BLOCKS
 from app.pipeline import prompts
 from app.providers.base import LLMProvider
 from app.providers.structured import complete_structured
-from app.schemas.course_package import Lesson, Objective
+from app.schemas.course_package import Lesson, Objective, Source
 from app.schemas.pipeline import CriticIssue, CriticReport
 
 FIXTURES = Path(__file__).resolve().parents[2] / "eval" / "fixtures"
 FILE_LINE = re.compile(r"\{\{\s*file\b[^}]*\}\}")
+CUSTOM_BLOCKS = KNOWN_BLOCKS | {"quote"}
 LESSON_ID, OBJECTIVE_ID = "m1-l1", "obj-1"
+COURSE_TITLE = "AWS networking with Terraform"  # neutral, so only the lesson's own wording is judged
+# Stub sources for the fixtures' citations, so the critic doesn't report them as unknown.
+STUB_SOURCES = {
+    "rtb": "Amazon VPC User Guide: Configure route tables",
+    "vpcug": "Amazon VPC User Guide",
+    "foreach": "Terraform language: the for_each meta-argument",
+}
+CITE_ID = re.compile(r"\[\[cite:([^\]\s@]+)")
 
 
 @dataclass
@@ -42,6 +54,7 @@ class Fixture:
 class StyleRun:
     issues: list[CriticIssue]
     error: str | None = None
+    summary: str = ""
 
     @property
     def style(self) -> list[CriticIssue]:
@@ -49,6 +62,15 @@ class StyleRun:
 
     def flagged(self, part: str) -> int:
         return sum(1 for i in self.style if i.part == part)
+
+    def headings_flagged(self, headings: list[str]) -> int:
+        """Distinct headings quoted in style issues (the critic often lists several in one issue)."""
+        text = " ".join(f"{i.problem} {i.fix}" for i in self.style).lower()
+        return sum(1 for h in headings if h.lower() in text)
+
+    @property
+    def blocking_style(self) -> list[CriticIssue]:
+        return [i for i in self.style if i.severity != "minor"]
 
 
 @dataclass
@@ -61,7 +83,8 @@ class FixtureResult:
             return False
         if not self.fixture.expect_issues:
             return not run.style
-        return run.flagged("title") >= 1 and run.flagged("objective") >= 1 and run.flagged("heading") >= 3
+        headings = run.headings_flagged(self.fixture.headings)
+        return run.flagged("title") >= 1 and run.flagged("objective") >= 1 and headings >= 3
 
 
 def strip_custom(markdown: str) -> str:
@@ -74,7 +97,7 @@ def strip_custom(markdown: str) -> str:
         line = lines[i]
         fence = FENCE.match(line)
         info = fence.group("info").strip().split()[0] if fence and fence.group("info").strip() else ""
-        if fence and info in KNOWN_BLOCKS:
+        if fence and info in CUSTOM_BLOCKS:
             marker = fence.group("marker")
             i += 1
             while i < len(lines) and not lines[i].strip().startswith(marker[:3]):
@@ -93,10 +116,21 @@ def strip_custom(markdown: str) -> str:
     return "\n".join(out).strip() + "\n"
 
 
+def front_matter(text: str) -> tuple[dict[str, Any], str]:
+    if not text.startswith("---\n"):
+        return {}, text
+    header, sep, rest = text[4:].partition("\n---\n")
+    meta = yaml.safe_load(header) if sep else None
+    return (meta, rest) if isinstance(meta, dict) else ({}, text)
+
+
 def parse_fixture(path: Path, *, expect_issues: bool) -> Fixture:
-    text = strip_custom(path.read_text(encoding="utf-8"))
-    title = next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), path.stem)
-    objective = next(
+    meta, text = front_matter(path.read_text(encoding="utf-8"))
+    text = strip_custom(text)
+    title = str(meta.get("title") or "") or next(
+        (ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), path.stem
+    )
+    objective = str(meta.get("objective") or "") or next(
         (ln.split(":", 1)[1].strip() for ln in text.splitlines() if ln.lower().startswith("objective:")), ""
     )
     headings = [ln.lstrip("#").strip() for ln in text.splitlines() if re.match(r"^#{2,4}\s", ln)]
@@ -116,12 +150,18 @@ def critic_values(fixture: Fixture) -> dict[str, Any]:
         objective_ids=[OBJECTIVE_ID],
         body_markdown=fixture.body,
     )
+    sources = [
+        Source(
+            id=sid, kind="article", title=STUB_SOURCES.get(sid, sid), provider="web", access="freeFullText"
+        )
+        for sid in dict.fromkeys(CITE_ID.findall(fixture.body))
+    ]
     outline = {
-        "title": fixture.title,
+        "title": COURSE_TITLE,
         "modules": [
             {
                 "id": "m1",
-                "title": fixture.title,
+                "title": COURSE_TITLE,
                 "objectiveIds": [OBJECTIVE_ID],
                 "lessons": [
                     {"id": LESSON_ID, "kind": "read", "title": fixture.title, "objectiveIds": [OBJECTIVE_ID]}
@@ -132,10 +172,10 @@ def critic_values(fixture: Fixture) -> dict[str, Any]:
     return {
         "level": "beginner",
         "goal": "Understand the topic well enough to use it at work",
-        "brief": {"topic": fixture.title, "level": "beginner"},
+        "brief": {"topic": COURSE_TITLE, "level": "beginner"},
         "objectives": {"objectives": [objective]},
         "draft": {"outline": outline, "module1": [lesson], "module1Gate": None},
-        "sources": [],
+        "sources": sources,
         "validator_report": {"errors": [], "warnings": []},
     }
 
@@ -146,7 +186,7 @@ async def review_once(provider: LLMProvider, fixture: Fixture) -> StyleRun:
         report, _ = await complete_structured(provider, req, CriticReport)
     except Exception as exc:
         return StyleRun([], error=type(exc).__name__)
-    return StyleRun(report.issues)
+    return StyleRun(report.issues, summary=report.summary)
 
 
 async def run_style_eval(provider: LLMProvider, runs: int, folder: Path = FIXTURES) -> list[FixtureResult]:
@@ -172,9 +212,10 @@ def style_summary(results: list[FixtureResult]) -> list[str]:
                 lines.append(f"  run {n}: error {run.error}")
                 continue
             lines.append(
-                f"  run {n}: {len(run.style)} style issues (title {run.flagged('title')}, "
-                f"objective {run.flagged('objective')}, headings {run.flagged('heading')}, "
-                f"body {run.flagged('body')}), {len(run.issues) - len(run.style)} other"
+                f"  run {n}: {len(run.style)} style issues ({len(run.blocking_style)} blocking): title "
+                f"{run.flagged('title')}, objective {run.flagged('objective')}, headings quoted "
+                f"{run.headings_flagged(r.fixture.headings)}/{len(r.fixture.headings)}, body "
+                f"{run.flagged('body')}; {len(run.issues) - len(run.style)} other issues"
             )
     return lines
 
@@ -186,7 +227,8 @@ def style_json(results: list[FixtureResult]) -> dict[str, Any]:
                 "passed": r.run_passed(run),
                 "error": run.error,
                 "styleIssues": [i.model_dump(by_alias=True) for i in run.style],
-                "otherIssues": len(run.issues) - len(run.style),
+                "otherIssues": [i.model_dump(by_alias=True) for i in run.issues if i.kind != "style"],
+                "summary": run.summary,
             }
             for run in r.runs
         ]
