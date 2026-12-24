@@ -171,9 +171,10 @@ def module_for_prompt(module: OutlineModule) -> dict[str, Any]:
     }
 
 
-def lesson_sources(lesson: OutlineLesson, verified: Verified) -> list[dict[str, Any]]:
-    """The sources a lesson may cite: the ones it references, plus the core text."""
-    wanted = {ref.source_id for ref in lesson.source_refs}
+def module_sources(module: OutlineModule, verified: Verified) -> list[dict[str, Any]]:
+    """The sources any lesson of the module may cite: the ones its lessons reference, plus the core text. The
+    same for every lesson, so it's part of the prompt's cached prefix."""
+    wanted = {ref.source_id for lesson in module.lessons for ref in lesson.source_refs}
     return [
         {
             "id": v.source.id,
@@ -185,7 +186,6 @@ def lesson_sources(lesson: OutlineLesson, verified: Verified) -> list[dict[str, 
             "access": v.source.access,
             "isCore": v.source.is_core,
             "parts": v.source.sections[:60],
-            "referencedParts": [ref.locator for ref in lesson.source_refs if ref.source_id == v.source.id],
         }
         for v in verified.sources
         if v.source.id in wanted or v.source.is_core
@@ -214,7 +214,7 @@ async def write_lesson(
             "module": module_for_prompt(module),
             "lesson": lesson,
             "objectives": [objectives[o].to_objective() for o in module.objective_ids if o in objectives],
-            "sources": lesson_sources(lesson, verified),
+            "sources": module_sources(module, verified),
             "revision_notes": notes,
             "previous_draft": previous if previous is not None and notes else "",
         },
@@ -273,9 +273,13 @@ async def write_module(
     gate = asyncio.Semaphore(PARALLEL_LESSONS)
     done = 0
 
-    async def one(lesson: OutlineLesson) -> LessonContent:
+    async def one(index: int, lesson: OutlineLesson) -> LessonContent:
         nonlocal done
         earlier = kept.get(lesson.id)
+        if index and ctx.cache_warmup_seconds:
+            # A cached prefix can be read only once the first response has started: let the first lesson
+            # write it before the others start.
+            await asyncio.sleep(ctx.cache_warmup_seconds)
         async with gate:
             content = await write_lesson(ctx, outline, module, lesson, notes.get(lesson.id, []), earlier)
         if (
@@ -291,7 +295,7 @@ async def write_module(
         await ctx.say(f"Wrote lesson {done} of {len(todo)}")
         return content
 
-    written = {c.lesson_id: c for c in await asyncio.gather(*(one(les) for les in todo))}
+    written = {c.lesson_id: c for c in await asyncio.gather(*(one(i, les) for i, les in enumerate(todo)))}
     lessons = [written.get(les.id) or kept[les.id] for les in module.lessons]
     if previous is not None and only is not None and "gate" not in only:
         gate_quiz = previous.gate_quiz  # it's written from the outline, so rewritten lessons don't change it

@@ -1,5 +1,5 @@
 ---
-version: 3
+version: 4
 role: planner
 output: CriticReport
 max_tokens: 32000
@@ -60,11 +60,12 @@ The course brief:
 The objectives:
 {objectives}
 
-The draft (outline and written content):
-{draft}
-
 The sources:
 {sources}
+@cache
+
+The draft (outline and written content):
+{draft}
 
 Lesson-format validator findings:
 {validator_report}

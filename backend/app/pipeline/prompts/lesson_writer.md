@@ -1,5 +1,5 @@
 ---
-version: 3
+version: 4
 role: writer
 output: LessonContent
 max_tokens: 16000
@@ -88,14 +88,15 @@ The course:
 This lesson's module:
 {module}
 
-The lesson to write, from the outline:
-{lesson}
-
-The objectives it teaches:
+The module's objectives:
 {objectives}
 
-The sources it may cite, with their licenses and parts:
+The sources the module's lessons may cite, with their licenses and parts:
 {sources}
+@cache
+
+The lesson to write, from the outline (its sourceRefs name the sources and parts it draws on most):
+{lesson}
 
 Reviewer notes to fix (empty for a first draft):
 {revision_notes}

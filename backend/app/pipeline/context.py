@@ -105,6 +105,9 @@ class BuildContext:
     # Progress text while a stage runs ("Writing lesson 2 of 5"); set by the runner.
     report: Callable[[str], Awaitable[None]] | None = None
     stage_records: list[StageRecord] = field(default_factory=list)  # the current stage's calls
+    # Seconds the other lessons of a module wait for the first one, so they read its cached prompt prefix
+    # (0 for mock builds and tests).
+    cache_warmup_seconds: float = 0.0
 
     def output[T: BaseModel](self, stage: StageName, model: type[T]) -> T:
         if stage not in self.outputs:

@@ -25,6 +25,10 @@ FIELD_BY_ALIAS = {to_camel(name): name for name in Brief.model_fields}
 TEXT_LIMITS = {"topic": 200, "scope": 500, "goal": 500, "reason": 500, "notes": 1000}
 
 WRAP_UP = "Thanks, that's everything I need. Check the brief and change anything that's off."
+# The opening question. It's the same for everyone, so no model writes it: the app shows it locally, and a
+# request without any learner message gets it from here (no call, no tokens).
+GREETING = "What do you want to learn? Name the subject and, if you like, which part of it."
+GREETING_REPLIES = ["Organic chemistry", "Latin for reading Caesar", "Film photography", "Linear algebra"]
 # Asked by the server when the model ends the interview with a required field still missing or invalid.
 QUESTIONS: dict[str, tuple[str, list[str]]] = {
     "topic": ("What do you want to learn? Name the subject and, if you like, which part of it.", []),

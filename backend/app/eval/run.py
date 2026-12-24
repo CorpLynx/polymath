@@ -20,7 +20,7 @@ from app.config import Settings
 from app.eval.checks import CheckResult, run_checks
 from app.eval.golden import Golden
 from app.pipeline import prompts
-from app.pipeline.build import STAGES
+from app.pipeline.build import CACHE_WARMUP_SECONDS, STAGES
 from app.pipeline.context import BuildContext
 from app.pipeline.runner import MemoryStageStore, run_stages
 from app.providers.base import LLMProvider
@@ -76,6 +76,7 @@ async def build(golden: Golden, setup: EvalSetup) -> tuple[CourseResult, CourseP
         adapters=setup.adapters,
         verify_links=setup.network,
         today=setup.today,
+        cache_warmup_seconds=CACHE_WARMUP_SECONDS if setup.network else 0.0,
     )
     store = MemoryStageStore()
     start = time.perf_counter()

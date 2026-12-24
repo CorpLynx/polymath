@@ -2,8 +2,9 @@
 
 - Structured output uses Claude's native JSON outputs (`output_config.format`), which is GA. Forced tool use
   isn't an option: Claude Sonnet and Opus 5.5 and later reject `tool_choice` "tool"/"any" with a 400.
-- The system prompt carries a `cache_control` breakpoint, so a prompt reused within five minutes is read from
-  the cache (prompts under the model's minimum, 512 tokens on 5.x models, are simply not cached).
+- The system prompt carries a `cache_control` breakpoint, and so does the end of a prompt's shared input (its
+  `@cache` line), so a prefix reused within five minutes is read from the cache (prefixes under the model's
+  minimum, 512 tokens on 5.x models, are simply not cached).
 - Web search is Claude's server-side tool; a turn the server pauses (`pause_turn`) is continued.
 - Sampling parameters aren't sent: API version 2026-10-21 (the SDK's) rejects `temperature`.
 - The SDK's own retries are off. Retries here: 3 tries in all on 408, 409, 429, 5xx (529 overloaded included)
@@ -196,7 +197,7 @@ class AnthropicProvider:
         params: dict[str, Any] = {
             "model": model,
             "max_tokens": req.max_tokens,
-            "messages": [_message(m) for m in req.messages],
+            "messages": _messages(req.messages),
             "timeout": min(max(self.timeout, req.max_tokens / TOKENS_PER_SECOND), MAX_TIMEOUT),
         }
         if req.system:
@@ -290,6 +291,20 @@ def _retry_after(headers: httpx2.Headers) -> float | None:
         return None
 
 
+# The API allows 4 cache breakpoints per request; the system prompt uses one.
+MAX_MESSAGE_BREAKPOINTS = 3
+
+
+def _messages(messages: list[Message]) -> list[dict[str, Any]]:
+    """The messages as the API takes them. Parts marked `cache` get a breakpoint; past the limit, only the
+    last ones keep theirs (the latest shared prefix is the one worth reading)."""
+    converted = [_message(m) for m in messages]
+    marked = [block for m in converted for block in m["content"] if block.pop("_cache", False)]
+    for block in marked[-MAX_MESSAGE_BREAKPOINTS:]:
+        block["cache_control"] = {"type": "ephemeral"}
+    return converted
+
+
 def _message(message: Message) -> dict[str, Any]:
     content: list[dict[str, Any]] = []
     for part in message.parts:
@@ -299,7 +314,10 @@ def _message(message: Message) -> dict[str, Any]:
                 {"type": "image", "source": {"type": "base64", "media_type": part.media_type, "data": data}}
             )
         elif part.text:
-            content.append({"type": "text", "text": part.text})
+            block: dict[str, Any] = {"type": "text", "text": part.text}
+            if part.cache:
+                block["_cache"] = True
+            content.append(block)
     return {"role": message.role, "content": content}
 
 

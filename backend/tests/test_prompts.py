@@ -29,7 +29,7 @@ CALLS = {
     "eval_rubric": ("planner", "EvalRubric"),
 }
 # Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
-VERSIONS = {"outline": 3, "lesson_writer": 3, "eval_rubric": 2, "critic": 3} | dict.fromkeys(
+VERSIONS = {"outline": 4, "lesson_writer": 4, "eval_rubric": 2, "critic": 4, "gate_quiz": 3} | dict.fromkeys(
     [
         "curriculum_map",
         "placement",
@@ -39,10 +39,11 @@ VERSIONS = {"outline": 3, "lesson_writer": 3, "eval_rubric": 2, "critic": 3} | d
         "critique",
         "intake_turn",
         "revise",
-        "gate_quiz",
     ],
     2,
 )
+# Prompts called several times per build with the same leading input: the part above `@cache` is cached.
+CACHED = {"critic", "outline", "lesson_writer", "gate_quiz"}
 # Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the
 # critic and the eval rubric carry it to judge by.
 STYLED = {
@@ -240,4 +241,29 @@ def test_the_writing_standard_is_in_every_prompt_that_writes_for_learners() -> N
 def test_a_missing_include_is_an_error() -> None:
     source = "---\nversion: 1\nrole: fast\noutput: text\ninputs:\n  x: text\n---\n# System\n@include _nope\n# Input\n{x}\n"
     with pytest.raises(PromptError, match="includes _nope"):
+        parse("broken", source)
+
+
+@pytest.mark.parametrize("name", sorted(CACHED))
+def test_shared_input_comes_first_and_is_marked_for_caching(name: str) -> None:
+    prompt = prompts.load(name)
+    shared, rest = prompt.render_parts(sample_values(prompt))
+    assert '<data name="goal">' in shared and "@cache" not in shared + rest
+    assert "revision_notes" not in shared
+    req = prompt.request(sample_values(prompt))
+    (message,) = req.messages
+    texts = [p for p in message.parts if isinstance(p, TextPart)]
+    assert [p.cache for p in texts] == [True, False] and texts[0].text == shared
+    assert "@cache" not in prompt.render(sample_values(prompt))
+
+
+def test_prompts_without_a_cache_line_send_one_uncached_part() -> None:
+    prompt = prompts.load("grade")
+    (message,) = prompt.request(sample_values(prompt)).messages
+    assert [p.cache for p in message.parts if isinstance(p, TextPart)] == [False]
+
+
+def test_a_second_cache_line_is_an_error() -> None:
+    source = "---\nversion: 1\nrole: fast\noutput: text\ninputs:\n  x: text\n---\n# System\nS\n# Input\n{x}\n@cache\nA\n@cache\nB\n"
+    with pytest.raises(PromptError, match="at most one @cache"):
         parse("broken", source)

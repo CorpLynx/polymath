@@ -1,5 +1,5 @@
 ---
-version: 2
+version: 3
 role: writer
 output: Quiz
 max_tokens: 12000
@@ -54,6 +54,7 @@ Its objectives:
 
 Its lessons (titles, summaries and what each teaches):
 {lessons}
+@cache
 
 Reviewer notes to fix (empty for a first draft):
 {revision_notes}

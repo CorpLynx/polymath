@@ -20,6 +20,9 @@ from app.schemas.providers import Capabilities, ModelRole
 class TextPart:
     text: str
     type: Literal["text"] = "text"
+    # Cache the request up to and including this part (a prompt's `@cache` line). Providers without prompt
+    # caching ignore it.
+    cache: bool = False
 
 
 @dataclass

@@ -254,9 +254,7 @@ public enum MockIntake {
         let topic = d.topic.map { $0.lowercased() } ?? "it"
         switch field {
         case .topic:
-            return IntakeTurn(message: "What do you want to learn? Name the subject and, if you like, which part of it.",
-                              suggestedReplies: ["Organic chemistry", "Latin for reading Caesar", "Film photography",
-                                                 "Linear algebra"])
+            return .greeting
         case .goal:
             return IntakeTurn(message: "Why do you want to learn \(topic), and what would you like to be able to do at the end?",
                               suggestedReplies: ["Pass a university exam", "Use it at work", "Just curious",

@@ -12,7 +12,7 @@ import httpx
 import pytest
 import respx
 
-from app.providers.anthropic import AnthropicProvider
+from app.providers.anthropic import AnthropicProvider, _messages
 from app.providers.base import (
     CompletionRequest,
     ImagePart,
@@ -356,3 +356,15 @@ async def test_streaming_errors_become_provider_unavailable(
     with pytest.raises(ProviderUnavailable) as info:
         await collect(claude.stream(turn_request()))
     assert "sk-ant" not in str(info.value)
+
+
+def test_cache_marked_parts_get_breakpoints_and_only_the_last_three_keep_them() -> None:
+    one = Message("user", [TextPart("shared", cache=True), TextPart("this call only")])
+    (converted,) = _messages([one])
+    assert converted["content"] == [
+        {"type": "text", "text": "shared", "cache_control": {"type": "ephemeral"}},
+        {"type": "text", "text": "this call only"},
+    ]
+    many = [Message("user", [TextPart(f"p{i}", cache=True)]) for i in range(5)]
+    marked = [b for m in _messages(many) for b in m["content"] if "cache_control" in b]
+    assert [b["text"] for b in marked] == ["p2", "p3", "p4"]

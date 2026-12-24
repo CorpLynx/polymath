@@ -54,15 +54,17 @@ final class IntakeModel {
         self.provider = provider
     }
 
-    var hasStarted: Bool { !messages.isEmpty || isWaiting || failure != nil }
+    /// The learner has said something (the opening question alone doesn't count).
+    var hasStarted: Bool { messages.contains { $0.role == .user } || isWaiting || failure != nil }
     var canSend: Bool { !isWaiting && !isDone && declined == nil && failure == nil }
 
     // MARK: Conversation
 
-    /// Asks the first question.
+    /// Shows the opening question. It's fixed, so it's shown here without a server call; the first call carries
+    /// the learner's first reply.
     func start() {
         guard messages.isEmpty, !isWaiting else { return }
-        requestTurn()
+        apply(.greeting)
     }
 
     func send(_ text: String) {

@@ -54,6 +54,9 @@ PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 PLACEHOLDER = re.compile(r"\{([a-z][a-z0-9_]*)\}")
 DATA_TAG = re.compile(r"<(/?)(data\b)", re.IGNORECASE)
+# In the Input section: everything above this line is the same for every call of the prompt in a build and is
+# cached (see Prompt.request).
+CACHE_MARKER = re.compile(r"\n?^@cache$\n?", re.MULTILINE)
 
 InputKind = Literal["text", "data"]
 
@@ -93,7 +96,7 @@ class Prompt:
     def output_schema(self) -> type[BaseModel] | None:
         return OUTPUT_SCHEMAS.get(self.output)
 
-    def render(self, values: Mapping[str, Any]) -> str:
+    def render(self, values: Mapping[str, Any], *, keep_marker: bool = False) -> str:
         """The user message with every placeholder filled. Raises PromptError for missing or extra values."""
         missing = sorted(set(self.inputs) - set(values))
         extra = sorted(set(values) - set(self.inputs))
@@ -103,7 +106,14 @@ class Prompt:
             key: data_block(key, value) if self.inputs[key] == "data" else _text(self.name, key, value)
             for key, value in values.items()
         }
-        return PLACEHOLDER.sub(lambda m: filled[m.group(1)], self.template)
+        text = PLACEHOLDER.sub(lambda m: filled[m.group(1)], self.template)
+        return text if keep_marker else CACHE_MARKER.sub("\n", text)
+
+    def render_parts(self, values: Mapping[str, Any]) -> list[str]:
+        """The user message split at the template's `@cache` line: the part shared by every call of this
+        prompt in a build (cached), and the rest. One part when there's no marker."""
+        text = self.render(values, keep_marker=True)
+        return [part.strip("\n") for part in CACHE_MARKER.split(text, maxsplit=1)]
 
     def request(
         self,
@@ -114,11 +124,14 @@ class Prompt:
         max_tokens: int | None = None,
     ) -> CompletionRequest:
         """A ready CompletionRequest: static system prompt, one user message (images first), this prompt's
-        schema, name and version. `values` also travel as `inputs` for the FakeProvider."""
+        schema, name and version. `values` also travel as `inputs` for the FakeProvider. With an `@cache`
+        line, the message up to it is marked for prompt caching."""
+        parts = self.render_parts(values)
+        text_parts = [TextPart(parts[0], cache=len(parts) > 1), *(TextPart(p) for p in parts[1:] if p)]
         return CompletionRequest(
             role=self.role,
             system=self.system,
-            messages=[Message("user", [*images, TextPart(self.render(values))])],
+            messages=[Message("user", [*images, *text_parts])],
             response_schema=self.output_schema,
             web_search=web_search,
             max_tokens=max_tokens or self.max_tokens,
@@ -221,6 +234,12 @@ def parse(name: str, source: str) -> Prompt:
     if found := PLACEHOLDER.findall(system):
         raise PromptError(
             f"{name}: the System section must be static, found placeholders {sorted(set(found))}"
+        )
+    if len(CACHE_MARKER.findall(template)) > 1:
+        raise PromptError(f"{name}: at most one @cache line")
+    if CACHE_MARKER.search(system):
+        raise PromptError(
+            f"{name}: @cache belongs in the Input section (the System section is always cached)"
         )
     used = set(PLACEHOLDER.findall(template))
     if used != set(inputs):

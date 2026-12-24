@@ -30,6 +30,8 @@ async def intake_turn(body: IntakeRequest, request: Request, _: AIRateLimited) -
     """One turn of the builder conversation. The app sends the whole conversation and the current draft."""
     if (declined := safety.screen_intake(body.messages, body.brief)) is not None:
         raise _declined(declined)
+    if not any(m.role == "user" for m in body.messages):
+        return IntakeTurn(message=intake.GREETING, suggested_replies=list(intake.GREETING_REPLIES))
     router_ = provider_for(request, body.provider)
     req = intake.intake_request(body, date.today())
     try:

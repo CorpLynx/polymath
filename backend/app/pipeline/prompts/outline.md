@@ -1,5 +1,5 @@
 ---
-version: 3
+version: 4
 role: planner
 output: Outline
 max_tokens: 32000
@@ -63,6 +63,7 @@ The objective graph:
 
 The ranked sources, core text first:
 {sources}
+@cache
 
 Reviewer notes to fix (empty for a first draft):
 {revision_notes}

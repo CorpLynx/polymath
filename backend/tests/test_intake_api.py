@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.admin import create_token
 from app.api.ai import structured_call
 from app.errors import ProblemError
-from app.intake import WRAP_UP
+from app.intake import GREETING, GREETING_REPLIES, WRAP_UP
 from app.main import create_app
 from app.providers.base import (
     CompletionRequest,
@@ -103,10 +103,19 @@ async def run_intake(
     return draft, body, questions
 
 
-async def test_a_full_conversation_reaches_done(api: httpx.AsyncClient, auth: dict[str, str]) -> None:
+async def test_the_opening_question_is_fixed_and_calls_no_model(
+    api: httpx.AsyncClient, auth: dict[str, str], fake: FakeProvider
+) -> None:
     first = (await api.post("/v1/intake/turn", json={"messages": []}, headers=auth)).json()
-    assert "What do you want to learn?" in first["message"] and 1 <= len(first["suggestedReplies"]) <= 4
+    assert first["message"] == GREETING and first["suggestedReplies"] == GREETING_REPLIES
     assert first["done"] is False and first["briefPatch"]["topic"] is None
+    assert fake.calls == []
+    greeted = [{"role": "assistant", "text": GREETING}]
+    again = await api.post("/v1/intake/turn", json={"messages": greeted}, headers=auth)
+    assert again.json()["message"] == GREETING and fake.calls == []
+
+
+async def test_a_full_conversation_reaches_done(api: httpx.AsyncClient, auth: dict[str, str]) -> None:
     answers = [
         "Organic chemistry, mostly reactions",
         "Pass a university exam",
@@ -260,7 +269,11 @@ async def test_provider_down_is_503_with_retry_after(
     fake.script["intake_turn"] = [
         ProviderUnavailable("Claude API returned 529 (overloaded_error)", retry_after=12.2)
     ]
-    r = await api.post("/v1/intake/turn", json={"messages": []}, headers=auth)
+    r = await api.post(
+        "/v1/intake/turn",
+        json={"messages": [{"role": "assistant", "text": GREETING}, {"role": "user", "text": "Latin"}]},
+        headers=auth,
+    )
     assert r.status_code == 503 and r.headers["content-type"] == PROBLEM
     body = r.json()
     assert (
@@ -275,7 +288,11 @@ async def test_unusable_model_output_is_503_without_the_model_text(
     api: httpx.AsyncClient, auth: dict[str, str], fake: FakeProvider
 ) -> None:
     fake.script["intake_turn"] = ["SECRET model ramble", '{"message": "SECRET again"']
-    r = await api.post("/v1/intake/turn", json={"messages": []}, headers=auth)
+    r = await api.post(
+        "/v1/intake/turn",
+        json={"messages": [{"role": "assistant", "text": GREETING}, {"role": "user", "text": "Latin"}]},
+        headers=auth,
+    )
     assert r.status_code == 503 and r.json()["type"] == "provider_unavailable"
     assert "SECRET" not in r.text and len(fake.calls) == 2  # one repair call, then give up
 
@@ -286,8 +303,15 @@ async def test_unknown_providers_fall_back_to_the_default_and_the_chain(
     down = FakeProvider(name="claude", script={"intake_turn": [ProviderUnavailable("down")]})
     backup = FakeProvider(name="backup")
     app.state.providers = ProviderRegistry({"claude": down, "backup": backup}, "claude", ["backup"])
-    r = await api.post("/v1/intake/turn", json={"messages": [], "provider": "gemini"}, headers=auth)
-    assert r.status_code == 200 and "What do you want to learn?" in r.json()["message"]
+    r = await api.post(
+        "/v1/intake/turn",
+        json={
+            "messages": [{"role": "assistant", "text": GREETING}, {"role": "user", "text": "Latin"}],
+            "provider": "gemini",
+        },
+        headers=auth,
+    )
+    assert r.status_code == 200 and r.json()["message"]
     assert len(down.calls) == 1 and len(backup.calls) == 1
 
 
@@ -296,7 +320,11 @@ async def test_no_configured_provider_is_503(
 ) -> None:
     app = create_app(make_settings(anthropic_api_key=""), sessionmaker)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
-        r = await client.post("/v1/intake/turn", json={"messages": []}, headers=auth)
+        r = await client.post(
+            "/v1/intake/turn",
+            json={"messages": [{"role": "assistant", "text": GREETING}, {"role": "user", "text": "Latin"}]},
+            headers=auth,
+        )
     assert r.status_code == 503 and r.json()["type"] == "provider_unavailable"
 
 
@@ -327,8 +355,15 @@ async def test_mock_mode_serves_intake_and_placement_from_the_fake_provider(
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         providers = (await client.get("/v1/providers", headers=auth)).json()
         assert [p["name"] for p in providers] == ["fake"]
-        r = await client.post("/v1/intake/turn", json={"messages": [], "provider": "anthropic"}, headers=auth)
-        assert r.status_code == 200 and r.json()["message"].startswith("Hi!")
+        r = await client.post(
+            "/v1/intake/turn",
+            json={
+                "messages": [{"role": "assistant", "text": GREETING}, {"role": "user", "text": "Latin"}],
+                "provider": "anthropic",
+            },
+            headers=auth,
+        )
+        assert r.status_code == 200 and r.json()["message"] and r.json()["message"] != GREETING
         r = await client.post("/v1/placement", json={"brief": {"topic": "Chemistry"}}, headers=auth)
         assert r.status_code == 200 and r.json()["kind"] == "placement"
 

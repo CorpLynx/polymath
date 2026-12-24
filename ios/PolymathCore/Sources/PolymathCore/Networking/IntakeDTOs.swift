@@ -304,6 +304,13 @@ public struct IntakeRequest: Codable, Hashable, Sendable {
 }
 
 public struct IntakeTurn: Codable, Hashable, Sendable {
+    /// The opening question, the same for everyone, so the app shows it without asking a model (the server
+    /// answers a conversation without a learner message the same way: backend/app/intake.py GREETING).
+    public static let greeting = IntakeTurn(
+        message: String(localized: "What do you want to learn? Name the subject and, if you like, which part of it.",
+                        bundle: .module),
+        suggestedReplies: ["Organic chemistry", "Latin for reading Caesar", "Film photography", "Linear algebra"])
+
     public var message: String
     /// At most four.
     public var suggestedReplies: [String]

@@ -42,6 +42,9 @@ from app.sources.fixed import FixedSourcesAdapter
 
 log = logging.getLogger("polymath.pipeline")
 
+# How long a module's other lessons wait for the first one's response to start (and its cache entry to exist).
+CACHE_WARMUP_SECONDS = 8.0
+
 STAGES: dict[StageName, Stage] = {
     "brief": brief.run,
     "curriculum_map": curriculum_map.run,
@@ -105,6 +108,7 @@ async def execute_build(services: BuildServices, job_id: str, run: int) -> JobSt
             settings=settings,
             adapters=adapters,
             verify_links=verify_links,
+            cache_warmup_seconds=0.0 if mock else CACHE_WARMUP_SECONDS,
         )
 
         async def flush(r: RecordingProvider) -> None:
