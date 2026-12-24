@@ -15,7 +15,7 @@ final class BuilderUITests: XCTestCase {
     private func launch(buildSeconds: Double = 3, store: [String] = ["--in-memory-store"],
                         askForNotifications: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--mock-api", "--mock-connected", "--skip-onboarding",
+        app.launchArguments = ["--skip-launch-animation", "--mock-api", "--mock-connected", "--skip-onboarding",
                                "--mock-build-seconds", String(buildSeconds)] + store
             + (askForNotifications ? [] : ["--skip-notification-prompt"])
         app.launch()

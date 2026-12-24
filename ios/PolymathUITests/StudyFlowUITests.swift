@@ -11,7 +11,7 @@ final class StudyFlowUITests: XCTestCase {
 
     private func launch(_ extra: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--mock-api", "--in-memory-store", "--skip-onboarding"] + extra
+        app.launchArguments = ["--skip-launch-animation", "--mock-api", "--in-memory-store", "--skip-onboarding"] + extra
         app.launch()
         return app
     }

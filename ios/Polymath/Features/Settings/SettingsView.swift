@@ -16,6 +16,14 @@ struct SettingsView: View {
                 serverSection
                 connectionSection
                 StudySettingsSection(profile: store.profile(), store: store)
+                Section("Appearance") {
+                    NavigationLink {
+                        AppIconPicker()
+                    } label: {
+                        LabeledContent("App icon", value: AppIconChoice.current(UIApplication.shared.alternateIconName).name)
+                    }
+                    .accessibilityIdentifier("settings.appIcon")
+                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)

@@ -11,7 +11,7 @@ final class CourseFlowUITests: XCTestCase {
 
     private func launch(_ extra: [String] = [], appearance: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--mock-api"] + extra
+        app.launchArguments = ["--skip-launch-animation", "--mock-api"] + extra
         if let appearance { app.launchArguments += ["--appearance", appearance] }
         app.launch()
         return app

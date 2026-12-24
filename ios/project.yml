@@ -58,7 +58,9 @@ targets:
         CFBundleDisplayName: Polymath
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: {}
+        # Pine, the first color of the launch animation, so the hand-off is seamless.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
         UISupportedInterfaceOrientations:
@@ -86,6 +88,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.corplynx.polymath
         PRODUCT_NAME: Polymath
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The logo kit's other icons, chosen in Settings → App icon (AppIconChoice).
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon-Pine AppIcon-Map AppIcon-Graphite
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # Apple's current defaults for new app targets: main-actor isolation unless stated otherwise.
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor

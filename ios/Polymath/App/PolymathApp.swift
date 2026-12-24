@@ -38,6 +38,7 @@ struct PolymathApp: App {
         let builds = builds
         let sync = sync
         WindowGroup {
+            ZStack {
             Group {
                 switch launch {
                 case .ready(let store):
@@ -51,6 +52,9 @@ struct PolymathApp: App {
                 case .failed(let message):
                     StoreFailureView(message: message)
                 }
+            }
+            // The logo animation on a fresh launch only: the overlay's state lives as long as the process.
+            LaunchAnimationOverlay()
             }
             .environment(\.appEnvironment, environment)
             .environment(serverSettings)

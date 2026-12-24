@@ -8,7 +8,7 @@ final class SettingsUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--mock-api", "--in-memory-store", "--skip-onboarding"]
+        app.launchArguments = ["--skip-launch-animation", "--mock-api", "--in-memory-store", "--skip-onboarding"]
         app.launch()
     }
 
@@ -73,7 +73,7 @@ final class SettingsUITests: XCTestCase {
 
     func testConnectLinkDuringOnboardingFillsTheConnectStep() throws {
         app.terminate()
-        app.launchArguments = ["--mock-api", "--in-memory-store"]
+        app.launchArguments = ["--skip-launch-animation", "--mock-api", "--in-memory-store"]
         app.launch()
         XCTAssertTrue(app.buttons["onboarding.skip"].waitForExistence(timeout: 10))
         let link = try XCTUnwrap(URL(string: "polymath://connect?server=https%3A%2F%2Fpolymath.example.com&token=pm_demo"))
@@ -85,6 +85,32 @@ final class SettingsUITests: XCTestCase {
         let status = app.descendants(matching: .any)["onboarding.status"].firstMatch
         XCTAssertTrue(status.waitForExistence(timeout: 5))
         XCTAssertTrue(status.label.contains("Connected"), status.label)
+    }
+
+    func testAppIconPageListsTheLogoKitIcons() {
+        openSettings()
+        let row = app.buttons["settings.appIcon"]
+        for _ in 0..<5 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        for icon in ["dark", "pine", "map", "graphite"] {
+            XCTAssertTrue(app.buttons["appIcon.\(icon)"].waitForExistence(timeout: 5), icon)
+        }
+        XCTAssertTrue(app.buttons["appIcon.dark"].isSelected)
+    }
+
+    func testAFreshLaunchPlaysTheLogoAnimationAndATapSkipsIt() {
+        app.terminate()
+        app.launchArguments = ["--mock-api", "--in-memory-store", "--skip-onboarding"]
+        app.launch()
+        let animation = app.buttons["launchAnimation"]
+        XCTAssertTrue(animation.waitForExistence(timeout: 5), "the animation plays on a fresh launch")
+        animation.tap()
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: animation)
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 5), .completed, "a tap skips it")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.navigationBars["Today"].waitForExistence(timeout: 10))
+        XCTAssertFalse(animation.exists, "no animation when coming back from the background")
     }
 
     func testSaveKeepsValuesAfterReopening() {
