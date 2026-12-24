@@ -2,7 +2,7 @@
 version: 2
 role: planner
 output: Outline
-max_tokens: 16000
+max_tokens: 32000
 inputs:
   level: text
   goal: data

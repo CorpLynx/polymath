@@ -2,7 +2,7 @@
 version: 1
 role: fast
 output: RankedSources
-max_tokens: 8000
+max_tokens: 16000
 inputs:
   level: text
   goal: data

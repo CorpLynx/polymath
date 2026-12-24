@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from app.providers.anthropic import AnthropicProvider
@@ -9,6 +11,7 @@ from app.providers.base import (
     BudgetExceeded,
     CapabilityMissing,
     CompletionRequest,
+    CompletionResult,
     ImagePart,
     Message,
     ProviderUnavailable,
@@ -127,6 +130,17 @@ async def test_structured_check_failures_get_the_repair_call() -> None:
     with pytest.raises(StructuredOutputInvalid, match="two sentences"):
         await complete_structured(provider, req(), GradeResult, check=short_feedback)
     assert len(provider.calls) == 2
+
+
+async def test_a_cut_off_reply_is_asked_again_with_more_room_not_repaired() -> None:
+    cut = CompletionResult('{"score": 0.5, "corr', None, Usage(10, 100), "a", "m", stop_reason="max_tokens")
+    provider = fake("a", cut, GOOD)
+    request = replace(req(), max_tokens=1000)
+    parsed, result = await complete_structured(provider, request, GradeResult)
+    assert parsed.feedback == GOOD["feedback"]
+    assert [c.max_tokens for c in provider.calls] == [1000, 2000]
+    assert len(provider.calls[1].messages) == len(request.messages)  # the same request, not a repair turn
+    assert result.usage.output_tokens > 100  # both calls are counted
 
 
 async def test_fenced_json_is_accepted() -> None:

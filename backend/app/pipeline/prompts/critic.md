@@ -2,7 +2,7 @@
 version: 1
 role: planner
 output: CriticReport
-max_tokens: 12000
+max_tokens: 32000
 inputs:
   level: text
   goal: data

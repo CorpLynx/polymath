@@ -25,6 +25,8 @@ from app.providers.base import (
 type Check[M: BaseModel] = Callable[[M], Sequence[str]]
 
 MAX_REPORTED_ERRORS = 30
+# The most output the retry after a cut-off reply may ask for.
+MAX_OUTPUT_TOKENS = 64_000
 FENCE = re.compile(r"^```[a-zA-Z]*\s*\n(?P<body>.*)\n```\s*$", re.DOTALL)
 
 
@@ -35,11 +37,19 @@ async def complete_structured[T: BaseModel](
     *,
     check: Check[T] | None = None,
 ) -> tuple[T, CompletionResult]:
-    """Ask for `schema`, validate, repair once. The result's usage covers both calls after a repair."""
+    """Ask for `schema`, validate, repair once. A reply cut off at max_tokens is asked for again with twice
+    the room instead (a repair would only see half an answer). The result's usage covers both calls."""
     req = replace(req, response_schema=schema)
     result = await provider.complete(req)
     usage = Usage()
     usage.add(result.usage)
+    if result.stop_reason == "max_tokens":
+        second = await provider.complete(replace(req, max_tokens=min(req.max_tokens * 2, MAX_OUTPUT_TOKENS)))
+        usage.add(second.usage)
+        parsed, errors = parse_output(second, schema, check)
+        if parsed is None:
+            raise StructuredOutputInvalid("\n".join(errors))
+        return parsed, replace(second, usage=usage)
     parsed, errors = parse_output(result, schema, check)
     if parsed is not None:
         return parsed, replace(result, usage=usage)
