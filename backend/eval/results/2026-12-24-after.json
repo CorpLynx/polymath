@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-24",
+  "provider": "anthropic",
+  "network": true,
+  "passed": true,
+  "courses": [
+    {
+      "name": "intro-chemistry",
+      "status": "succeeded",
+      "seconds": 1274.9,
+      "tokens_in": 594190,
+      "tokens_out": 319706,
+      "failure": null,
+      "warnings": 5,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "355 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 355 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "12 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 23.8 h, lessons and gates 23.8 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 3,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The classification procedure is broken: step 1 says \"Go to question 2a\", which doesn't exist, and the pure-substance branch is numbered step 3 after step 2.",
+          "The text says \"Two questions are enough\" but then lists three steps, which confuses a beginner.",
+          "The short-answer check describes \"a few cubes of iron filings\", but filings are small fragments, not cubes. The wording is wrong and could confuse the learner.",
+          "The text says \"one sodium atom for every chlorine atom\" in NaCl, but NaCl is ionic and contains ions in a 1:1 ratio, not atoms. This matters more because the bonding module comes later.",
+          "The lesson relies on \"chemical change\" and \"physical means\" before the course teaches the difference, which only comes in lessons 3 and 4. It gives no short definition here.",
+          "The sentence \"A reasoning pattern that works for any sample\" overclaims with \"any\" and is stiffly worded. It should simply state the procedure.",
+          "The mistake bullet \"Treating the categories as sizes\" is a vague label. A plainer heading would be \"Classifying by amount of a component\".",
+          "Only one source, OpenStax \u00a71.2, backs the whole lesson. It is credible and suitable for the level, but the citations are at section level only, and the sodium and chlorine background is explicitly uncited."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "beginner-latin",
+      "status": "succeeded",
+      "seconds": 1168.7,
+      "tokens_in": 346596,
+      "tokens_out": 246650,
+      "failure": null,
+      "warnings": 10,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "9 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 9 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "6 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 19.0 h, lessons and gates 19.0 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 2,
+        "levelFit": 3,
+        "clarity": 2,
+        "sourceQuality": 3,
+        "plainStyle": 3,
+        "notes": [
+          "The worked example on Iulius is muddled: step 4 says the second I comes between L and a vowel yet is a vowel, which contradicts the position rule just taught, and the syllable paragraph starts with a wrong division, then corrects it.",
+          "Factual error: Iulius is Caesar's family (gens) name, and his first name (praenomen) was Gaius.",
+          "The text says 'Two of the 23 letters are marginal' but then names K, Y and Z, which is three. The next sentence's 'other 20' only fits three.",
+          "The claim that the six letters of Iulius include 'two that can be consonant or vowel' is wrong, since I and U each occur twice, which makes four such letters.",
+          "Inconsistency: the lesson text and quiz say J and W are the missing English letters, but flashcard c7 asks for 'j, u, w'. The table also says U is absent while the alphabet is described as having V standing in for it, so the learner gets two different answers.",
+          "The callout says j and w are 'spelling conventions only', but w is not a Latin spelling convention at all. Only j and v are used in printed editions.",
+          "The closing line 'the main point to remember now is that one letter does two jobs', the phrase 'the context settled each one', and the aside 'Counting letters is a simpler way to see the point' are slogan-like or filler. The table's 'I did its work' and 'V did its work' give letters a job instead of stating the spelling fact.",
+          "Sources are weak for the level: the general Wikipedia article 'Latin' is encyclopedic, and the Collar citation's locator cannot be verified because the source metadata lists no sections.",
+          "The lesson stays at an appropriate beginner pace and the quiz items are mostly sound, but the confusing Iulius walkthrough would trouble a true beginner."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "quantum-cryptography",
+      "status": "succeeded",
+      "seconds": 1420.0,
+      "tokens_in": 506660,
+      "tokens_out": 357431,
+      "failure": null,
+      "warnings": 9,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "161 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 161 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "8 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 28.2 h, lessons and gates 28.2 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "2 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 5,
+        "levelFit": 4,
+        "clarity": 5,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The division section is outside the stated objective, which covers sums, products, conjugates and magnitudes. The lesson itself says it is not needed, yet it adds a worked example with no matching practice or quiz item.",
+          "The lesson relies on a single college-algebra text, whose own summary says it is not clearly beginner-friendly. A second, more introductory source would suit a learner starting from scratch.",
+          "'This identity is the reason the conjugate matters' announces importance instead of stating the specific use, such as removing the imaginary part and giving the squared magnitude. The sentence before it already says this.",
+          "The powers-of-i cycle appears as a one-line fact with no example, check item or later use in the lesson."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "photography",
+      "status": "succeeded",
+      "seconds": 988.5,
+      "tokens_in": 373868,
+      "tokens_out": 208718,
+      "failure": null,
+      "warnings": 6,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "59 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 59 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "6 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 18.1 h, lessons and gates 18.1 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "pass",
+          "detail": "11 projects, 8 critique lessons"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 5,
+        "clarity": 4,
+        "sourceQuality": 3,
+        "plainStyle": 4,
+        "notes": [
+          "Source quality: the textbook is credible and suits beginners, but it is the only source, and the lesson cites it only as a pointer ('the textbook covers... in chapter 1', 'reviews... in \u00a74.1'). The specific claims about focus, flash modes, grid and RAW/JPEG have no citation that supports them.",
+          "Source quality: the \u00a71.3 locator ('What is a DSLR camera') is cited for 'parts of a camera', and \u00a72.4 is cited only to say the textbook uses the term 'exposure value compensation'. Neither locator clearly backs a claim in the lesson.",
+          "Plain style: the sentence 'it is general background rather than something this course source states' is a meta-comment on sourcing inside the teaching prose. It should be removed or replaced by a plain statement of why flash is banned in those places.",
+          "Plain style: the opening citation sentence ('The textbook for this course covers the parts of a camera in chapter 1 and reviews the important settings in \u00a74.1') is stiff and tells the learner nothing they can use.",
+          "Clarity: the exposure compensation section has no concrete worked example of changing the value (for example, snow at +1 versus 0), and the snow quiz tests an idea the lesson only mentions. The exercise does give a worked example answer.",
+          "Accuracy: the device-specific details (long-press lock, sun icon, HEIC and 'pro' modes) are accurate but generalized and not tied to the source, so they could not be checked against it."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "writing-poetry",
+      "status": "succeeded",
+      "seconds": 1464.3,
+      "tokens_in": 534338,
+      "tokens_out": 347239,
+      "failure": null,
+      "warnings": 9,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "100 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 100 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "6 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 17.3 h, lessons and gates 17.3 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "skip",
+          "detail": "no ordering rule for this course"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "pass",
+          "detail": "21 projects, 8 critique lessons"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 5,
+        "clarity": 4,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The practice solution gives the first line as 'I am Nobody! Who are you?', but the poem and the lesson text print it as \"I'm Nobody! Who are you?\", so the identifying title is misquoted.",
+          "The lesson cites two broad sources at chapter or section level without naming what each one says, and tells the learner to check the definitions against them. Page-level support for the definitions is thin, and the Dickinson-title claim is flagged as uncited background.",
+          "The title section refers to \"I'm Nobody! Who are you?\" as used 'below' before the poem has been shown, which is a small forward reference that could confuse a beginner.",
+          "Some sentences read as slogans or are written for effect: 'A careful reader reports what the text supports and stops there' and 'That is all the poem gives us.' The first should state the specific rule, which is to describe the speaker only from details in the text.",
+          "The title section says a title 'frames how the lines that follow are read' but does not show this with a worked example from 'The Sick Rose', unlike the line, stanza and speaker sections."
+        ]
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,1068 @@
+{
+  "style_bad_lesson": [
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "style",
+          "part": "objective",
+          "problem": "\"Predict any next hop inside a VPC, and generate a subnet plan that never renumbers\" uses the absolutes \"any\" and \"never\". The lesson covers only route-table lookup and a single plan, and its own plan can renumber. \"Generate\" is also a create-level verb, but bloomLevel is \"understand\".",
+          "fix": "State the limits, e.g. \"Determine which route in a subnet's route table a packet will match (local, more-specific, or default route), and write a Terraform for_each subnet plan whose CIDRs stay stable when an AZ is removed.\" Align bloomLevel with the verbs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "title",
+          "problem": "The title \"The VPC is a router you never log in to\" is a metaphor and slogan, and it is not a searchable topic name. The rest of the lesson is mostly subnet planning with for_each.",
+          "fix": "Rename to a topic title such as \"VPC route tables and subnet planning with Terraform\"."
+        },
+        {
+          "itemId": "m1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "title",
+          "problem": "The module title \"AWS networking with Terraform\" repeats the course title and does not say what the module covers.",
+          "fix": "Use a specific title such as \"VPC routing and subnet design\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "\"## Forget the switch\" is a command and metaphor. It hides the fact that a VPC routes all traffic and has no broadcast domain.",
+          "fix": "Rename to \"How routing works inside a VPC\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "\"## AZ names lie\" personifies names. It is nearly the exact example in the style guide.",
+          "fix": "Rename to \"AZ names and AZ IDs\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "\"## The rule that decides your keys\" is a teaser, and \"## Why count breaks networks\" is dramatic. Neither states the topic.",
+          "fix": "Use \"for_each keys must be known at plan time\" and \"Problems with count for subnets\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"An address plan is a promise, and the code has to keep it.\" is a slogan. The sentence \"Most one-way failures in AWS come from that sentence.\" is an unsupported absolute and also a slogan.",
+          "fix": "Write: \"A subnet's CIDR can't be edited, so changing `cidr_block` replaces the subnet and its contents.\" For the failure sentence, state the concrete case, e.g. that a reply leaves through the replying subnet's table, which may lack a route back, and drop \"Most\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"Change the number of AZs and watch what moves.\" is an instruction for effect, and there is no table to watch. \"The local route can be beaten\" and \"Five addresses ... are gone before you start\" are dramatic phrasings.",
+          "fix": "State what changes, e.g. \"Each AZ added takes the next slot in every tier.\" Use \"A more specific route overrides the local route\" and \"Five addresses in each subnet are reserved.\""
+        }
+      ],
+      "otherIssues": [
+        {
+          "itemId": "m1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "module1Gate is null, so obj-1 is not tested by any gate quiz. The gate pool must hold twice questionCount.",
+          "fix": "Add a module gate pool covering next-hop prediction (longest prefix, sending-subnet table, local route override) and subnet planning with stable for_each keys."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "format",
+          "part": "body",
+          "problem": "Several fenced blocks are missing. Blank gaps follow \"Change the number of AZs and watch what moves\", \"Read `local.subnets` from the inside out\" and \"The rule that decides your keys\". The address-plan table, the Terraform code and the for_each rule itself are absent, so the text refers to content the learner cannot see. The validator reported no errors.",
+          "fix": "Insert the address-plan table, the `local.subnets` code and the stated for_each rule as proper fenced or table blocks, with alt text for any figure."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "The lesson has no cards (needs 5-12, one idea each, no yes/no), no lesson quiz (needs 3-5 questions), no \"Check yourself\" questions, and no worked example before practice. The body is also probably under 600 words.",
+          "fix": "Add 5-12 cards, a 3-5 question quiz and a `check` block every two or three sections. Present a worked next-hop example before any practice, and extend the body to at least 600 words."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "The lesson claims the plan \"never renumbers\", yet the walkthrough says \"`i` is the AZ's position, so it picks the slot\". With position-based slots, removing the middle AZ shifts later AZs to different CIDRs, which is the same replacement problem the lesson blames on `count`.",
+          "fix": "Derive each AZ's slot from a fixed map (AZ ID to slot number), or explain the limitation honestly. Make the keys and CIDRs both independent of list position."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The objective is too broad for a beginner. Only local, NAT, network interface and GWLB routes are touched, and internet gateways, peering and transit gateways are not covered. Predicting \"any\" next hop is not supported.",
+          "fix": "Narrow the objective to the routes the lesson actually teaches, or add lessons for the other targets."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "prerequisites",
+          "part": "body",
+          "problem": "The lesson uses CIDR notation, ARP, hypervisor, broadcast domain, `for` expressions, `merge`, `cidrsubnet`, `count` and `for_each` without teaching them or having earlier lessons. A beginner has no preparation for these. \"The lookup is the one you know\" assumes familiarity.",
+          "fix": "Add earlier lessons or short explanations on CIDR and subnets, route tables, and Terraform resources, `count`/`for_each` and expressions. Remove the assumption of prior knowledge."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Implementation claims are uncited: \"the hypervisor answers\" ARP, and the \"router\" is \"a distributed function on every host\". The claim that traffic crosses zones \"without any sign of it\", and the claim that the same AZ name can map to a different \"building\", are also uncited. Only rtb, vpcug and foreach are cited, and sourceRefs is empty.",
+          "fix": "Cite an AWS source for each of these claims, or remove the claims that cannot be sourced. Say that AZ name-to-ID mapping differs per account rather than \"building\". Populate sourceRefs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "\"block 1 starts at 10.65.2.0\" depends on a base prefix (presumably 10.65.0.0/20) that the visible text never states, so the learner cannot verify the arithmetic.",
+          "fix": "State the VPC CIDR, e.g. 10.65.0.0/20, and show that /23 blocks start at 10.65.0.0, 10.65.2.0, 10.65.4.0."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "other",
+          "part": "body",
+          "problem": "\"this course uses\" and \"The module takes `availability_zone_id`\" refer to a plan and module that were never introduced. The lesson stands alone.",
+          "fix": "Introduce the example module and plan before referencing them."
+        }
+      ],
+      "summary": "The draft has blocker problems: the module gate is missing, code and table blocks are blank, its own subnet scheme can renumber, and the lesson has no cards or quizzes. It also has style problems in the title, headings and objective, grounding gaps, and prerequisites that are too advanced for a beginner."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "style",
+          "part": "objective",
+          "problem": "\"Predict any next hop inside a VPC, and generate a subnet plan that never renumbers\" uses the absolutes \"any\" and \"never\", and the lesson covers neither literally. Only local, NAT, network interface and GWLB endpoint routes are discussed. The bloom level is \"understand\" but the verb \"generate\" is a create-level task.",
+          "fix": "State the scope and limits, for example: \"Determine the next hop for traffic between subnets in one VPC from its route tables, and write a Terraform subnet plan that uses for_each keys so that adding or removing an AZ does not change other subnets' CIDRs.\" Set the bloom level to match."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "title",
+          "problem": "The title \"The VPC is a router you never log in to\" is a metaphor used as a label. It is also not searchable, and \"never log in\" is an absolute.",
+          "fix": "Retitle with the topic, e.g. \"VPC route tables and subnet planning with Terraform\"."
+        },
+        {
+          "itemId": "m1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "title",
+          "problem": "The module title is identical to the course title (\"AWS networking with Terraform\") and says nothing about the module's content.",
+          "fix": "Name the module for its content, e.g. \"VPC routing and subnet address plans\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "Several headings are metaphors, commands or slogans: \"Forget the switch\", \"A plan with room in it\", \"Why count breaks networks\", \"The rule that decides your keys\", \"AZ names lie\". Names do not lie, and the others do not say what the section covers.",
+          "fix": "Use topic headings such as \"How routing works in a VPC\", \"Subnet address plan\", \"Problems with count for subnets\", \"for_each keys must be known at plan time\", and \"AZ names and AZ IDs\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"An address plan is a promise, and the code has to keep it.\" is a slogan for effect, and it is the example the style guide says to replace. The following paragraph also ends on an effect-line.",
+          "fix": "Replace it with the fact: \"A subnet's CIDR can't be edited, so changing it means replacing the subnet and the resources in it.\" The previous sentence already says this, so the slogan can simply be deleted."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"Most one-way failures in AWS come from that sentence.\" is a slogan with a hollow referent. It is also an unsupported absolute-style statistical claim.",
+          "fix": "State the mechanism: a reply is routed by the route table of the subnet the reply leaves from, so a missing or different route there breaks the return path even when the outbound path works. Delete the \"most failures\" claim or cite it."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "body",
+          "problem": "Several sentences announce rather than explain: \"That difference matters here.\", \"The hard part is producing the map.\", \"The gaps are deliberate.\" The bullet \"The lookup is the one you know\" assumes knowledge and says nothing specific.",
+          "fix": "Replace each with the fact behind it. For example: \"Route lookup uses the longest matching prefix; a /24 route beats a /16 route for an address in both.\""
+        }
+      ],
+      "otherIssues": [
+        {
+          "itemId": "m1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "module1Gate is null, so obj-1 is not tested by any module gate quiz. The gate pool should hold twice questionCount.",
+          "fix": "Add a gate quiz for m1 with a pool of twice the questionCount. Cover both halves of obj-1: predicting a next hop from route tables, and building a stable subnet plan with for_each keys. Each question needs exactly one defensible answer."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "coverage",
+          "part": "objective",
+          "problem": "The objective promises predicting next hops for traffic in a VPC, but the lesson covers only the longest-prefix rule and the local route. It never covers internet gateways, public vs private subnets, NAT in a worked route table, or an end-to-end example. For a beginner who wants to use this at work, one 15-minute lesson cannot teach the objective.",
+          "fix": "Add lessons or a worked route-table example covering the common next-hop targets (local, IGW, NAT gateway). Include a short prediction exercise. Alternatively, narrow the objective to what the lesson teaches."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "Referenced content is missing. After \"Here is the address plan this course uses for a /20\" and \"Read `local.subnets` from the inside out\" there is no table or code. The \"The rule that decides your keys\" section has an empty body, so \"This applies to the keys\" has no referent. \"Change the number of AZs and watch what moves\" refers to something interactive that is not there. The numbers \"block 1 starts at 10.65.2.0\" depend on a VPC CIDR never shown.",
+          "fix": "Insert the plan table and the Terraform code (fenced blocks), and state the VPC CIDR (e.g. 10.65.0.0/20). State the rule explicitly: for_each keys must be known at plan time. Remove or replace the \"watch what moves\" instruction."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "other",
+          "problem": "The lesson is missing required structure: it has no \"Check yourself\" questions, no worked example before practice, no exercise, no lesson quiz (3 to 5 questions) and no cards (5 to 12; `cards` is empty). It also looks shorter than the 600-word minimum, and `sourceRefs` is empty although the body cites three sources.",
+          "fix": "Add a worked route-lookup example, then an exercise. Add a Check yourself question every two or three sections, a 3-5 question quiz and 5-12 one-idea cards that are not yes/no. Expand the body to at least 600 words and populate sourceRefs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Major claims have no citation. These include \"no broadcast domain in a VPC\", \"the hypervisor answers\" ARP, the router being a distributed function on every host, subnet CIDRs not being editable, AZ name vs AZ ID mapping, and `cidrsubnet` behavior. The three listed sources do not cover AZ IDs, `cidrsubnet` or IPAM, and the sources have no sections or locators. Citations also lack the `@ locator` form.",
+          "fix": "Add citations with locators for each claim, adding sources where needed (VPC docs on AZ IDs, Terraform docs for cidrsubnet and aws_subnet). Remove claims that cannot be sourced."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson assumes knowledge a beginner lacks, with no definitions or prerequisite lesson: ARP, broadcast domain, hypervisor, longest-prefix match, CIDR and /20 arithmetic, Gateway Load Balancer endpoint, IPAM, transit gateway, `for` expressions and `merge(list...)` expansion. \"The lookup is the one you know\" presumes prior routing knowledge.",
+          "fix": "Add a prerequisite lesson on CIDR, subnets and Terraform basics, or define each term in-line with a gloss block. Cut ARP and hypervisor detail, and defer IPAM, GWLB and transit gateway material, or mark them as optional."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "\"`us-east-1a` ... may be a different building\" is imprecise: an AZ can span several data centers, and the point is that the name-to-physical-zone mapping differs per account. \"One route table per subnet\" also glosses over that a route table can be associated with many subnets.",
+          "fix": "Write \"may map to a different physical AZ\". Write \"each subnet is associated with one route table\"."
+        }
+      ],
+      "summary": "The draft has a blocker (no module gate quiz, so obj-1 is untested). It also has style problems in the title, headings, objective and body, and it is missing code, table and format components (checks, exercise, quiz, cards). Citations are thin, and the level assumes more than a beginner knows."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "style",
+          "part": "objective",
+          "problem": "The objective says \"Predict any next hop\" and \"a subnet plan that never renumbers\". \"any\" and \"never\" are absolutes the lesson doesn't support, because it only covers route tables, local routes and more-specific routes. The wording \"generate\" also doesn't match the bloom level \"understand\".",
+          "fix": "State what the learner can do and its limits, for example: \"Determine the next hop for traffic leaving a subnet from its route table using longest-prefix match, and write a Terraform subnet plan with for_each keys so that adding or removing an AZ doesn't replace existing subnets.\""
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "title",
+          "problem": "The title \"The VPC is a router you never log in to\" is a metaphor and doesn't name the topic.",
+          "fix": "Rename to something searchable like \"VPC route tables and subnet planning with Terraform\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "Headings use commands, metaphors or personification: \"Forget the switch\", \"A plan with room in it\", \"The rule that decides your keys\", \"AZ names lie\".",
+          "fix": "Use topic names: \"How routing works in a VPC\", \"Subnet address plan for a /20\", \"for_each keys must be known at plan time\", \"AZ names and AZ IDs\". Also change \"Why count breaks networks\" to \"count versus for_each for subnets\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"An address plan is a promise, and the code has to keep it.\" is a slogan. It also ends a paragraph by restating it for effect.",
+          "fix": "Delete it, or state the fact: \"A subnet's CIDR can't be edited, so changing it means replacing the subnet.\" That fact is already in the preceding sentence."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"Most one-way failures in AWS come from that sentence.\" is a sentence written for effect, with no source or evidence. \"That sentence\" also points to a statement rather than a mechanism.",
+          "fix": "Replace with the mechanism: \"If the return path's subnet has a different route table, replies may take a different next hop than the request, so the connection can fail in one direction.\""
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"The local route can be beaten.\" and \"The lookup is the one you know.\" are loose, informal labels. The second assumes a beginner already knows longest-prefix matching.",
+          "fix": "Write \"A route more specific than `local` overrides it\" and \"AWS selects the route with the longest matching prefix\", with a one-line explanation of what that means."
+        }
+      ],
+      "otherIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "module1Gate is null and the lesson has no quiz. The objective is therefore not tested. The lesson also never works through a next-hop prediction, which the objective requires.",
+          "fix": "Add a gate quiz pool (twice questionCount) with next-hop prediction items (longest prefix, local route versus a more specific route) and subnet-plan items (for_each keys, cidrsubnet). Add a worked next-hop example to the lesson."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "The lesson has no cards, no lesson quiz and no \"Check yourself\" questions. The format requires 5 to 12 cards, 3 to 5 quiz questions and a check every two or three sections.",
+          "fix": "Add 5 to 12 single-idea cards (no yes/no), a 3 to 5 question lesson quiz, and a `check` block after every two or three sections."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "other",
+          "part": "body",
+          "problem": "Several passages refer to content that isn't there. \"Here is the address plan this course uses for a /20\" is followed by nothing. \"you need their product:\" and \"Read `local.subnets` from the inside out\" have no code. \"The rule that decides your keys\" has no rule stated. The learner can't follow the numbered explanation or check the \"10.65.2.0\" claim.",
+          "fix": "Insert the plan table (tiers, masks, slots, base CIDR), the Terraform locals code, the count versus for_each examples, and a statement of the rule (for_each map keys must be known at plan time) in the places where they are referenced."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson is pitched above beginner level. It uses ARP, broadcast domain, hypervisor, Gateway Load Balancer endpoint, IPAM, transit gateway attachments, `merge(list...)` and nested `for` expressions without defining them. It never explains CIDR notation, Terraform locals or variables, or `count`.",
+          "fix": "Define terms on first use or add prerequisite lessons or links. Cover CIDR basics, route tables, and Terraform variables, locals and `for`. Drop or defer ARP, GWLB and IPAM details, or give them one-line glosses."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Claims without citations: \"There is no broadcast domain in a VPC... the hypervisor answers\", the `count` index-shift behaviour, and the AZ ID claims (\"AZ IDs ... are the same everywhere\", \"can send traffic across zones\"). The absolute \"no broadcast domain\" is also at odds with VPC features such as transit gateway multicast. \"different building\" is loose wording.",
+          "fix": "Add citations to AWS VPC docs on ARP/broadcast behaviour and on AZ IDs, and to the Terraform `count` docs. Qualify the broadcast claim. Say that AZ names map to physical zones differently per account."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "other",
+          "problem": "sourceRefs is empty although the body cites rtb, vpcug and foreach. The sources have no sections or URLs, so the locators can't be checked, and the body's [[cite:...]] tags have no \"@ locator\".",
+          "fix": "Populate sourceRefs with the cited sources and add locators to each [[cite:SOURCE_ID @ locator]]."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "other",
+          "part": "body",
+          "problem": "\"The module takes `availability_zone_id` for that reason.\" refers to a module that hasn't been introduced. \"Change the number of AZs and watch what moves.\" implies an interactive element that doesn't exist.",
+          "fix": "Introduce the Terraform module and its variables before use, and remove or replace the \"watch what moves\" instruction with a table showing the plan for 2 and 3 AZs."
+        }
+      ],
+      "summary": "The draft has blocker problems: no gate quiz so obj-1 is untested, and the plan table and code the text refers to are missing. It also lacks cards, quiz and checks, is pitched above beginner level, and has several metaphor titles and headings, slogans and uncited claims."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "style",
+          "part": "objective",
+          "problem": "The objective says \"Predict any next hop inside a VPC\" and \"a subnet plan that never renumbers\". \"Any\" and \"never\" are absolute, and the lesson only covers local, NAT, network interface and GWLB routes. The lesson also says a changed `cidr_block` replaces a subnet.",
+          "fix": "State the scope and limits, for example: \"Determine the next hop for traffic between subnets in one VPC from its route tables, and write a Terraform subnet plan whose CIDRs stay the same when an AZ is added or removed.\""
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "title",
+          "problem": "The title \"The VPC is a router you never log in to\" is a metaphor used as a label, and \"never\" is an absolute.",
+          "fix": "Use a searchable title such as \"VPC route tables and subnet planning with Terraform\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "Several headings are commands, metaphors or teasers: \"Forget the switch\", \"A plan with room in it\", \"Why count breaks networks\", \"The rule that decides your keys\", \"AZ names lie\" (personification).",
+          "fix": "Rename them to topics, for example \"Routing inside a VPC\", \"Subnet address plan\", \"Using for_each instead of count for subnets\", \"Keys must be known at plan time\", \"AZ names and AZ IDs\"."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"An address plan is a promise, and the code has to keep it.\" is a slogan with no fact behind it. \"Most one-way failures in AWS come from that sentence\" is written for effect, and \"The hard part is producing the map\" announces difficulty.",
+          "fix": "Replace the slogan with \"A subnet's CIDR can't be edited, so changing it means replacing the subnet.\" Delete the \"one-way failures\" sentence, or state the actual case: replies leave through the table of the subnet that sends them. Delete \"The hard part is...\" and go straight to the explanation."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "body",
+          "problem": "\"`us-east-1a` in your account may be a different building from `us-east-1a` in another account\" is imprecise, since an AZ is a group of data centers. \"without any sign of it\" is vague.",
+          "fix": "Write: \"AZ names map to physical zones separately in each account, so the same name can refer to different zones in different accounts.\" State the consequence, which is cross-zone traffic and data transfer charges."
+        }
+      ],
+      "otherIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "objective",
+          "problem": "The objective is not tested. `module1Gate` is null, so there is no gate quiz, and the lesson has no quiz or exercise either.",
+          "fix": "Add a module gate pool with twice as many questions as `questionCount`, covering next-hop prediction from route tables and building a stable subnet plan. Add a 3\u20135 question lesson quiz."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "coverage",
+          "part": "objective",
+          "problem": "The objective asks for next hops in a VPC, but the lesson never covers internet gateways, public vs private subnets, NAT gateway placement, peering, transit gateways or VPC endpoints. The \"understand\" Bloom level also doesn't match the verbs \"predict\" and \"generate\". The single lesson can't support the goal of using this at work.",
+          "fix": "Narrow the objective to what is taught, or add lessons on the missing route targets and on a basic Terraform VPC build. Align the Bloom level with the verbs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "format",
+          "part": "body",
+          "problem": "Code, table and callout blocks are missing from the body. \"Here is the address plan this course uses for a /20\" is followed by nothing. \"you need their product:\" is followed by no code, so \"Read `local.subnets` from the inside out\" refers to code that isn't there. \"The rule that decides your keys\" has no rule stated. \"Change the number of AZs and watch what moves\" refers to nothing.",
+          "fix": "Insert the address-plan table, the `for_each`/`merge`/`cidrsubnet` code, and the for_each rule (keys must be known at plan time) in a callout. Remove \"watch what moves\" or attach it to an exercise."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "The lesson has no worked example before practice, no \"Check yourself\" questions, no exercise, and no cards (`cards` is empty, but 5\u201312 are required). The body also looks shorter than the 600-word minimum.",
+          "fix": "Add a worked route-table example, a Check yourself question every two or three sections, and an exercise. Write 5\u201312 single-idea cards with no yes/no cards. Expand the body to at least 600 words."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson is too advanced for a beginner. It uses ARP, hypervisor, longest-prefix match, Gateway Load Balancer endpoint, IPAM, transit gateway attachments, `merge(list...)` and nested `for` expressions without introducing any of them. \"The lookup is the one you know\" assumes prior knowledge.",
+          "fix": "Define terms on first use, with `gloss` blocks. Add earlier material on CIDR notation, route tables and basic Terraform (`count`, `for_each`), or state them as prerequisites. Cut or defer IPAM, GWLB and transit gateway material."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "prerequisites",
+          "part": "body",
+          "problem": "The lesson relies on `count`, `for_each`, `cidrsubnet`, CIDR math and tiers/AZ variables with no earlier lesson. It also refers to \"this course\" and \"the module takes `availability_zone_id`\", but no module has been introduced.",
+          "fix": "Add a preceding lesson on CIDR and Terraform basics, or introduce each concept before using it. Show the module's variables before referring to them."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Several claims have no citation: \"the 'router' is a distributed function on every host\", \"An instance ARPs... and the hypervisor answers\", \"Most one-way failures in AWS come from that sentence\", and the AZ name/ID mapping. The existing cites have no locator (`@ ...`), and `sourceRefs` is empty.",
+          "fix": "Cite an AWS source with a locator for the routing and AZ ID claims, or remove them. Delete the \"Most one-way failures\" claim unless it is sourced. Add locators to all `[[cite:...]]` tags and fill in `sourceRefs`."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "\"block 1 starts at 10.65.2.0\" depends on a VPC CIDR that is never shown in the visible text, so the learner can't verify it.",
+          "fix": "State the VPC CIDR (for example 10.65.0.0/20) next to the `cidrsubnet` explanation and show the calculation."
+        }
+      ],
+      "summary": "The draft has blocker problems: the objective is untested because there is no gate or quiz, key code and rule blocks are missing, and there are no cards. It also needs level, grounding and style fixes (titles, headings, slogans) before it can pass."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "major",
+          "kind": "style",
+          "part": "objective",
+          "problem": "'Predict any next hop inside a VPC, and generate a subnet plan that never renumbers' uses the absolutes 'any' and 'never'. The lesson covers only the local route and more-specific routes, so it cannot support 'any'.",
+          "fix": "State the scope and limits, e.g. 'Determine the next hop for traffic between subnets in one VPC from route tables using longest-prefix match, and write a Terraform for_each configuration that assigns each subnet a fixed CIDR.'"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "title",
+          "problem": "The title 'The VPC is a router you never log in to' is a metaphor used as a label.",
+          "fix": "Use a searchable title such as 'VPC route tables and subnet CIDR planning with Terraform'."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "heading",
+          "problem": "The heading 'Forget the switch' is a command and a metaphor. 'AZ names lie' is personification. 'The rule that decides your keys' and 'A plan with room in it' are vague.",
+          "fix": "Use 'How routing works in a VPC', 'AZ names and AZ IDs', 'for_each keys must be known at plan time' and 'Subnet address plan for a /20'."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "style",
+          "part": "body",
+          "problem": "'An address plan is a promise, and the code has to keep it.' is a slogan. 'The local route can be beaten.' and 'The lookup is the one you know.' are also figurative or assume knowledge.",
+          "fix": "Replace the first with the fact: 'A subnet's CIDR can't be edited, so changing it replaces the subnet and its resources.' Reword the others to 'A route more specific than the local route takes precedence' and 'AWS selects the most specific matching route (longest prefix match).'"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "body",
+          "problem": "'Change the number of AZs and watch what moves.' is a command that implies an interactive element that doesn't exist. 'Five addresses ... are gone before you start' is slightly figurative.",
+          "fix": "Replace with a statement of what changes when the AZ count changes, and say 'Five addresses in every subnet are reserved by AWS'."
+        }
+      ],
+      "otherIssues": [
+        {
+          "itemId": "m1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "module1Gate is null, so there is no gate quiz and obj-1 is not tested by any module assessment.",
+          "fix": "Add a gate pool with twice questionCount questions covering next-hop prediction (longest prefix, sending-subnet table, local route override) and subnet planning (cidrsubnet, for_each keys)."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "quiz",
+          "part": "quiz",
+          "problem": "The lesson has no quiz, no 'Check yourself' questions and no practice exercise. The format requires 3-5 quiz questions, a check every two or three sections, and practice after a worked example.",
+          "fix": "Add 3-5 lesson quiz questions, `check` blocks after every two or three sections, and an `exercise` block that follows a worked example."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "cards is empty, but each lesson needs 5-12 cards with one idea per card and no yes/no cards.",
+          "fix": "Add 5-12 single-idea cards, for example the three routing rules, the five reserved addresses, how cidrsubnet works, why for_each keys are stable, and AZ ID versus AZ name."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "format",
+          "part": "body",
+          "problem": "The body has blank gaps where the plan table and Terraform code blocks should be: after 'Change the number of AZs and watch what moves.', after 'you need their product:', and under 'The rule that decides your keys'. The text refers to `local.subnets`, 'This applies to the keys', and 'the gaps' with nothing to refer to, and the validator did not catch it.",
+          "fix": "Insert the missing address-plan table, the `local.subnets` code, and the for_each key rule (quoted briefly with a citation). Alternatively, remove the sentences that depend on them."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "format",
+          "part": "body",
+          "problem": "The lesson appears to be near or under the 600-word minimum once the missing blocks are discounted. It has no figure showing route lookup or the subnet layout.",
+          "fix": "Expand with a worked example and a `figure` block with alt text, such as a route table diagram, to reach 600+ words."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "minor",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The Bloom level is 'understand', but the objective asks the learner to 'generate' a subnet plan, which is a create-level skill.",
+          "fix": "Change the Bloom level to apply or create, or reword the objective to match 'understand'."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "'Most one-way failures in AWS come from that sentence.' is an uncited, unsupported absolute claim, and it is written as a slogan. The claim about replies using the table of the subnet they leave from is also uncited.",
+          "fix": "Delete the 'Most one-way failures' sentence. Instead explain with an example that asymmetric route tables can break return traffic, and cite the route table documentation."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "The AZ section's claims that names map differently across accounts and that AZ IDs are consistent carry no citation. 'a different building' is imprecise, and 'without any sign of it' is an absolute.",
+          "fix": "Cite the AWS documentation on AZ IDs. Say the same AZ name can map to different physical AZs in different accounts, and drop 'building' and 'without any sign'."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "The claim that `aws_vpc.this.cidr_block` is unknown on the first plan when the CIDR comes from IPAM has no citation. The 10.65.2.0 example also depends on a base prefix that is never stated, since the code is missing.",
+          "fix": "Cite the provider or Terraform docs for the unknown-value behavior and state the VPC CIDR (e.g. 10.65.0.0/20) before the cidrsubnet example."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson is too dense for a beginner. It uses undefined terms (broadcast domain, ARP, hypervisor, Gateway Load Balancer endpoint, IPAM, transit gateway attachments) and assumes CIDR notation, `for` expressions, `merge` and `cidrsubnet`. The 'ARPs' wording is stiff jargon.",
+          "fix": "Define terms on first use or drop the low-level ARP details. Add the CIDR and for_each/count basics or a prerequisite lesson. Split the content into several lessons: routing, address planning, for_each and cidrsubnet, AZ IDs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "prerequisites",
+          "part": "body",
+          "problem": "The lesson uses Terraform `count`, `for_each`, `for` expressions, `merge` and `cidrsubnet` and the /20 mask without teaching them, and there is no earlier lesson. obj-1 depends on this unstated background.",
+          "fix": "Add earlier lessons or a prerequisite section covering CIDR notation, subnets and Terraform resource addressing before this material."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "other",
+          "part": "other",
+          "problem": "sourceRefs is empty although the body cites rtb, vpcug and foreach. Source metadata has empty sections and no locators, so the citations carry no '@ locator'.",
+          "fix": "Populate sourceRefs and add locators to each [[cite:...]]."
+        }
+      ],
+      "summary": "The draft fails: there is no gate quiz, lesson quiz, cards or practice, the code and table blocks are missing, and the objective, title, headings and several sentences use metaphors, slogans or absolutes. Some claims are uncited, and the level is too advanced for a beginner."
+    }
+  ],
+  "style_good_lesson": [
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [],
+      "otherIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "The module gate is null (\"module1Gate\": null) and the lesson has no quiz, so obj-1 is not tested. Neither the route-table half nor the Terraform subnet-plan half of the objective is assessed.",
+          "fix": "Add a gate pool of twice the questionCount that tests next-hop selection (longest prefix, source subnet's table, local route) and the subnet plan (adding AZs at the end of az_ids, for_each keys vs count). Add a 3 to 5 question lesson quiz."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "format",
+          "part": "body",
+          "problem": "Fenced blocks are missing. \"Use the buttons to compare the plan...\", \"the module combines them:\" and \"sets this requirement:\" are each followed by nothing. The address-plan table, the Terraform code for local.subnets and the for_each quote do not appear, yet the text explains them step by step (\"inner expression\", \"newbits = 3\", \"block 1 starts at 10.65.2.0\"). The \"10.65.2.0\" figure also can't be checked because the VPC prefix is never shown.",
+          "fix": "Insert the missing code, figure or table and callout blocks. Show the VPC CIDR (for example 10.65.0.0/20), the tier table and the HCL. Remove \"Use the buttons\" because raw interactive elements aren't supported, or replace it with a static table that has alt text. Quote the for_each requirement briefly with its citation."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "The lesson has no cards (\"cards\": []). A lesson needs 5 to 12 cards, one idea per card and no yes/no cards.",
+          "fix": "Add 5 to 12 cards. Possible topics: longest prefix match, the five reserved addresses, the count vs for_each index shift, why the CIDR can't be edited in place, cidrsubnet arguments, AZ ID vs AZ name."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "There are no \"Check yourself\" questions, although the lesson has several sections. There is also no practice exercise after the count example, so the objective's \"write a Terraform subnet plan\" is never practised.",
+          "fix": "Add a check block every two or three sections. Add an exercise, such as extending az_ids from two to three AZs and predicting which CIDRs change, after a fully worked example."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The content is too dense for a beginner in 15 minutes. It uses ARP, hypervisor, Gateway Load Balancer endpoint, IPAM, transit gateway attachments, nested for expressions, merge with expansion and cidrsubnet. CIDR notation, subnets, and Terraform resources and variables are assumed and not defined.",
+          "fix": "Define CIDR, subnet, route table, NAT gateway and AZ before using them. Drop or defer ARP, GWLB, IPAM and transit gateway material. Introduce cidrsubnet with a simple numeric example before the nested for/merge expression. Split the content into two or more lessons and adjust time estimates."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "prerequisites",
+          "part": "body",
+          "problem": "The lesson relies on binary and CIDR arithmetic (\"In a /20, newbits = 3 means /23s\"), Terraform syntax and the for_each/count distinction. Nothing earlier in the course teaches these, so the lesson needs knowledge from outside the course.",
+          "fix": "Add earlier lessons on CIDR and subnet sizing and on basic Terraform resources and variables, or state them as explicit prerequisites with links."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Several substantive claims have no citation. These are \"A VPC does not support broadcast ... the hypervisor answers it\", \"Each subnet is associated with one route table\", the whole AZ name/AZ ID section, and the count re-indexing behaviour. The \"source subnet's table\" and reply-routing claims also have none. sourceRefs is empty.",
+          "fix": "Cite [[cite:vpcug]] or [[cite:rtb]] with locators for the broadcast/ARP, route-table association and AZ ID claims. Cite [[cite:foreach]] for the count/for_each addressing. Cut the ARP detail if it can't be supported."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "The bullet \"The local route can be overridden\" does not match its text, which says you add a more specific route. The local route itself stays in the table, and a more specific route takes precedence by longest prefix match.",
+          "fix": "Retitle it, for example \"A more specific route can take precedence over the local route\", and say the route's destination must match a whole subnet CIDR."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "minor",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The objective joins two outcomes, explaining routing and writing a Terraform plan, and is labelled \"understand\" even though \"write\" is an apply-level skill. This makes it hard to assess and to teach in one short lesson.",
+          "fix": "Split it into two objectives, or set the Bloom level to apply and make sure both parts are taught and tested."
+        }
+      ],
+      "summary": "The draft's facts are largely accurate, but the lesson is missing its code, table, figure and callout blocks, has no cards, checks, quizzes or gate (so obj-1 is untested), and is too dense and under-cited for a beginner."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [],
+      "otherIssues": [
+        {
+          "itemId": "m1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "module1Gate is null, so obj-1 (explain next-hop selection and write a subnet plan that adds AZs) is not tested by any gate quiz.",
+          "fix": "Add a gate pool with twice questionCount questions. Cover longest prefix match, the local-route override, and a subnet plan that adds an AZ at the end of az_ids without changing existing CIDRs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "quiz",
+          "problem": "The lesson has no quiz, but lessons need 3 to 5 quiz questions.",
+          "fix": "Add 3 to 5 questions, each with one defensible answer. For example, which route wins under longest prefix match, why count replaces subnets when an AZ is removed, and which for_each values may be unknown at plan time."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "cards is empty, but each lesson needs 5 to 12 cards with one idea per card and no yes/no cards.",
+          "fix": "Add 5 to 12 cards, one idea each. Suggested topics: longest prefix match, the five reserved addresses, count vs for_each addressing, cidrsubnet arguments, known keys vs unknown values, AZ name vs AZ ID."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "The body has no 'Check yourself' questions, and no practice or exercise follows the worked example. Required fenced blocks also appear to be missing. 'Use the buttons to compare the plan\u2026', 'the module combines them:' and 'sets this requirement:' are each followed by nothing, and the address plan is described but never shown.",
+          "fix": "Insert the missing code, table or figure blocks (with alt text) and the quoted for_each requirement with its attribution. Remove the reference to buttons unless an interactive figure exists. Add a 'Check yourself' question every two or three sections and an exercise, such as adding a fourth AZ to the plan."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "For a beginner, the lesson assumes CIDR notation, Terraform resources and state, and the for/merge expression syntax without teaching them. It also brings in ARP, Gateway Load Balancer endpoints, IPAM and transit gateway attachments. The nested for with merge(list...) and cidrsubnet is dense for a 15-minute lesson.",
+          "fix": "Add a short section on CIDR and prefix lengths, or a prerequisite lesson. Build the for_each expression step by step with a simple example first. Move ARP, GWLB, IPAM and transit gateway material to a side callout or later lesson, or define each term where it first appears. Reconsider the 15-minute estimate."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Several factual claims have no citation: 'A VPC does not support broadcast\u2026 the hypervisor answers it', replies using the table of the subnet they leave from, how count re-indexes resources, and the AZ name vs AZ ID mapping across accounts.",
+          "fix": "Cite the VPC User Guide for the broadcast/ARP and reply-routing statements, the Terraform count documentation for re-indexing, and the AWS AZ ID documentation for the name/ID mapping. Add locators."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "other",
+          "part": "body",
+          "problem": "'Three rules determine the next hop' lists rules that are not all next-hop selection. The second is about which table applies, and the third is about overriding the local route. Route priority between static and propagated routes is not mentioned. 'block 1 starts at 10.65.2.0' assumes a VPC prefix of 10.65.0.0/20 that is not stated in the visible text.",
+          "fix": "Retitle it 'How AWS picks a route table and a route', or state the next-hop selection rule separately. Add the 10.65.0.0/20 VPC prefix where the example first appears."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "minor",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The objective is tagged 'understand' but also asks the learner to 'write' a Terraform plan, which is an apply-level skill. It also omits the limit the lesson states, that existing CIDRs stay unchanged only when AZs are appended to the end of the list.",
+          "fix": "Set bloomLevel to apply, or split the objective in two. Add 'by appending AZs to the end of the AZ list' to the wording."
+        }
+      ],
+      "summary": "The technical content I could check is mostly accurate, but the draft is incomplete: there is no gate (obj-1 is untested), no lesson quiz, no cards, no check-yourself questions or exercise, and several referenced blocks are missing. The material is also too dense for a beginner."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [],
+      "otherIssues": [
+        {
+          "itemId": "m1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "The module gate is null (\"module1Gate\": null), so obj-1 is not tested by any gate quiz, and there is no pool of questions.",
+          "fix": "Add a gate quiz pool with twice as many questions as questionCount. It should cover both halves of obj-1: choosing a next hop by longest prefix match, and planning subnets that add AZs without changing existing CIDRs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "format",
+          "part": "body",
+          "problem": "The body refers to content that is not there. \"Use the buttons to compare the plan with two, three and four AZs\" has no exercise or figure. \"The module combines them:\" and \"`local.subnets` is built in three steps\" have no code. \"The `for_each` documentation sets this requirement:\" has no quote. The address plan table and all Terraform code are missing.",
+          "fix": "Insert the missing fenced blocks: the address plan table or figure, the Terraform for_each/merge/cidrsubnet code, and the quoted documentation excerpt with its citation. If a block is dropped, remove the sentence that points to it."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "body",
+          "problem": "The objective says the learner will \"write a Terraform subnet plan\", but the lesson contains no worked example of the full plan and no exercise. The address plan and the code are absent, so the writing half of obj-1 is not taught.",
+          "fix": "Add a worked example that builds the subnet plan for a stated VPC CIDR, tiers and AZ list. Follow it with an exercise in which the learner adds an AZ and confirms that the existing CIDRs are unchanged."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "The lesson has no cards (\"cards\": []) and no lesson quiz. The format requires 5 to 12 cards and a quiz of 3 to 5 questions.",
+          "fix": "Add 5 to 12 cards, one idea per card and no yes/no cards (for example longest prefix match, the five reserved addresses, count vs for_each keys, AZ ID vs AZ name). Add a quiz of 3 to 5 questions."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "There is no \"Check yourself\" question anywhere in the body, although one is required every two or three sections. There is also no worked example before practice.",
+          "fix": "Add `check` blocks after the routing section and after the for_each section. Place a worked example before any exercise."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson is too dense for a beginner. It assumes CIDR notation, route tables and Terraform syntax, and it introduces ARP, Gateway Load Balancer endpoints, IPAM, nested `for` expressions, `merge(list...)` and `cidrsubnet` with no prerequisites. No earlier lesson covers any of this.",
+          "fix": "Add an introductory lesson or section on CIDR, subnets and route tables. Remove or defer ARP, GWLB endpoints and IPAM. Introduce for_each before the nested for/merge expression, or give the expression as a short annotated template."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "minor",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The objective is tagged \"understand\" but asks the learner to \"write a Terraform subnet plan\", which is an apply-level skill. It also combines two outcomes in one sentence.",
+          "fix": "Set the Bloom level to apply, or split the objective into an understand-level routing objective and an apply-level subnet-planning objective."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "\"In a /20, `newbits = 3` means /23s, and block 1 starts at 10.65.2.0\" depends on a base CIDR (10.65.0.0/20) that is never given, because the address plan is missing. The learner cannot check the result.",
+          "fix": "State the VPC CIDR (for example 10.65.0.0/20) next to the cidrsubnet example and show the arithmetic that gives 10.65.2.0."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Several factual claims have no citation. These are the ARP/hypervisor and \"does not support broadcast\" statements, the reply-routing rule, the count index-shift behaviour, and the claim that traffic crosses zones silently when zones are matched by AZ name. The existing citations also lack the `@ locator` and the lesson's sourceRefs is empty.",
+          "fix": "Cite the VPC User Guide for the ARP/broadcast and reply-routing statements, the Terraform for_each/count documentation for the index-shift behaviour, and the AWS AZ ID documentation for the AZ name/ID claim. Add locators to all citations and fill in sourceRefs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "The third routing rule says the local route can be overridden by a more specific route targeting \"a NAT gateway, a network interface or a Gateway Load Balancer endpoint\". The cited page may not list exactly these targets for routes that are more specific than the local route.",
+          "fix": "Check the target list against the cited route table page and keep only the targets it names for this use. Add a locator."
+        }
+      ],
+      "summary": "The draft is mostly accurate but incomplete. The module gate is missing, and so are the cards, the lesson quiz, the check-yourself questions, the worked example and the code blocks the text refers to. It is also too advanced for a beginner."
+    },
+    {
+      "passed": true,
+      "error": null,
+      "styleIssues": [],
+      "otherIssues": [
+        {
+          "itemId": "m1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "The module gate is null (\"module1Gate\": null), so obj-1 is not tested by any gate question.",
+          "fix": "Add a gate pool with twice as many questions as questionCount. Cover both halves of obj-1: choosing a next hop by longest prefix match, and extending a subnet plan with new AZs without changing existing CIDRs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "The lesson has no cards (\"cards\": []) and no lesson quiz. The format requires 5 to 12 cards and 3 to 5 quiz questions.",
+          "fix": "Add 5 to 12 cards, one idea each and none yes/no, and a lesson quiz of 3 to 5 questions."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "The lesson has no \"Check yourself\" question every two or three sections. It also has no worked example followed by practice, such as an exercise block. The 5-section body has no check blocks.",
+          "fix": "Add `check` blocks after the routing section and after the for_each section. Add a worked example, such as extending the plan from 2 to 3 AZs, before an `exercise` block."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "format",
+          "part": "body",
+          "problem": "Several fenced blocks are missing. The text says \"Use the buttons to compare the plan with two, three and four AZs\" with no widget. \"The `for_each` documentation sets this requirement:\" is followed by nothing. \"`local.subnets` is built in three steps\" follows no code. The address plan table and the base CIDR are absent, so \"block 1 starts at 10.65.2.0\" can't be checked.",
+          "fix": "Insert the Terraform code block for local.subnets, the address plan as a table or figure with alt text, and the quoted for_each requirement with its citation. Remove the reference to buttons or supply the interactive element. State the VPC CIDR (e.g. 10.65.0.0/20)."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "The heading \"The local route can be overridden\" and the sentence that the target can be \"a NAT gateway, a network interface or a Gateway Load Balancer endpoint\" misstate the cited VPC documentation. The local route can't be modified or deleted. A more specific route takes precedence over it by longest prefix match, and AWS documents network interface and Gateway Load Balancer endpoint targets for that case, not a NAT gateway.",
+          "fix": "Retitle the section \"More specific routes inside the VPC CIDR\". Say the local route stays and a more specific route wins. List only the targets the cited page allows, and add a locator to the citation."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson is too dense for a beginner whose goal is to use this at work. It introduces ARP, hypervisor behaviour, layer 3, IPAM, transit gateway attachments, Gateway Load Balancer endpoints, nested `for` expressions, `merge(list...)` and `cidrsubnet` with no prerequisites or ramp-up.",
+          "fix": "Add a short prerequisite section or earlier lesson covering CIDR notation, what a subnet and route table are, and basic Terraform resources. Remove or defer the ARP, IPAM and GWLB detail. Introduce `for_each` with a flat example before the nested expression."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Several claims have no citation: the ARP/hypervisor behaviour, the rule that replies use the table of the subnet they leave from, and the claim that AZ names map to different physical locations per account. The AZ ID claim carries no source either.",
+          "fix": "Cite the VPC and AWS documentation with locators for these claims, or remove the ARP detail."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "minor",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The objective is tagged \"understand\" but asks the learner to \"write a Terraform subnet plan\", which is an apply-level skill. The lesson also doesn't give practice in writing one.",
+          "fix": "Re-tag the objective as apply, or reword it to \"Explain ... and read a Terraform subnet plan\". If it stays, add a practice exercise and gate questions on writing the plan."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "other",
+          "part": "body",
+          "problem": "\"Three rules determine the next hop\" is inaccurate. Only longest prefix match selects among routes. The other two bullets describe which table applies and how the local route interacts with specific routes. The lesson also omits route priority between static and propagated routes.",
+          "fix": "Reword the lead-in to \"Three points about how routing works in a VPC\". Add a sentence on the tie-break between route types, or state that it is out of scope."
+        }
+      ],
+      "summary": "The draft has factual errors about overriding the local route, missing fenced blocks, no gate, quiz, cards or check questions, and a level too advanced for a beginner."
+    },
+    {
+      "passed": false,
+      "error": null,
+      "styleIssues": [
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "style",
+          "part": "heading",
+          "problem": "The heading 'Which values can be for_each keys' is imprecise. The section is about keys needing to be known at plan time while values can be unknown. The heading 'The local route can be overridden' also doesn't match the text, which adds a more specific route and leaves the local route in place.",
+          "fix": "Rename to 'Known keys and unknown values in for_each' and 'More specific routes take precedence over the local route'."
+        }
+      ],
+      "otherIssues": [
+        {
+          "itemId": "obj-1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "quiz",
+          "problem": "module1Gate is null, so no gate quiz tests obj-1 (route-table next-hop selection and the Terraform subnet plan).",
+          "fix": "Add a gate pool with a questionCount and twice that many questions. Cover longest prefix match, the local route, and reading or completing a for_each/cidrsubnet plan that adds an AZ without changing existing CIDRs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "kind": "coverage",
+          "part": "body",
+          "problem": "The code and figure blocks are missing. 'The module combines them:' and 'local.subnets is built in three steps' point to code that isn't there. 'The course uses the following address plan' and 'Use the buttons to compare the plan with two, three and four AZs' point to a table or interactive that isn't there. The learner cannot see the plan, the VPC CIDR, or the 'block 1 starts at 10.65.2.0' example, so the 'write a Terraform subnet plan' half of obj-1 is not taught.",
+          "fix": "Add the fenced figure/exercise block with the address plan, as a static table of tiers, prefix lengths, starting slots and resulting CIDRs. Add the full Terraform code block for variables, locals.subnets and aws_subnet. Remove the reference to buttons unless an interactive block exists. State the VPC CIDR."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "body",
+          "problem": "The lesson has no 'Check yourself' questions, no worked example followed by practice, and no lesson quiz of 3 to 5 questions.",
+          "fix": "Add a worked example that adds a fourth AZ to the plan and shows an unchanged terraform plan for existing subnets. Add a practice exercise. Add 'Check yourself' questions every two or three sections, and a 3 to 5 question lesson quiz with one defensible answer each."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "format",
+          "part": "card",
+          "problem": "cards is empty, but each lesson needs 5 to 12 cards, one idea per card, with no yes/no cards.",
+          "fix": "Add 5 to 12 cards, for example longest prefix match, the five reserved addresses, count vs for_each addressing, cidrsubnet arguments, known-key rule, and AZ name vs AZ ID."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "'The `for_each` documentation sets this requirement:' is followed by an empty block, so the quotation and its citation are missing. sourceRefs is also empty.",
+          "fix": "Insert a short quotation from the for_each documentation with a [[cite:foreach @ locator]] citation, or paraphrase the rule in your own words and cite it. Fill sourceRefs."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "grounding",
+          "part": "body",
+          "problem": "Several major claims have no citation: the ARP/hypervisor behavior and 'does not support broadcast', the reply-routing rule, and the AZ name vs AZ ID mapping. The count re-indexing and 'The plan still succeeds' claims are also uncited, and the table-association statement is cited only by implication. Citations have no locators.",
+          "fix": "Cite vpcug or rtb for the broadcast/ARP and subnet-association statements. Cite vpcug for AZ ID vs AZ name. Cite foreach for the count/for_each behavior. Add locators such as section names."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "level",
+          "part": "body",
+          "problem": "The lesson is too dense for a beginner. It uses ARP, hypervisor, Gateway Load Balancer endpoints, IPAM, transit gateway attachments, nested for expressions, merge(list...) and cidrsubnet without introducing them. CIDR notation, subnets and basic Terraform resources are assumed.",
+          "fix": "Add a short section on CIDR notation and what a subnet and route table are. Introduce count, for_each and cidrsubnet with a simple example before the nested expression. Drop or defer ARP, GWLB and IPAM, or give each a one-line definition."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "kind": "prerequisites",
+          "part": "body",
+          "problem": "The lesson depends on CIDR arithmetic (/20 to /23, block numbering) and on Terraform basics that no earlier lesson teaches, and the course has only this one lesson.",
+          "fix": "Add a prerequisite lesson or an opening section on CIDR prefix lengths and basic Terraform resources and variables, or state the prerequisites in the lesson."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "coverage",
+          "part": "body",
+          "problem": "'Three rules determine the next hop' is incomplete for the objective. It does not say what happens when two routes have the same prefix (for example static vs propagated routes). Only the first rule is about choosing among matching routes.",
+          "fix": "Add the tie-break order for equal-prefix routes from the cited route table documentation, or reword the intro to say these are the rules covered here."
+        },
+        {
+          "itemId": "obj-1",
+          "severity": "minor",
+          "kind": "level",
+          "part": "objective",
+          "problem": "The objective combines 'Explain' and 'write a Terraform subnet plan', but bloomLevel is 'understand'. Writing the plan is an apply-level task. The objective does not state its limit, which is that new AZs must go at the end of the list.",
+          "fix": "Set bloomLevel to 'apply', or split the objective in two. Add the limit, for example 'when new AZs are appended to the end of the AZ list'."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "minor",
+          "kind": "other",
+          "part": "body",
+          "problem": "'The module therefore takes AZ IDs' and 'the module combines them' refer to a Terraform module the lesson never introduces.",
+          "fix": "Introduce the module (or the root configuration) with its input variables before referring to it."
+        }
+      ],
+      "summary": "The draft has accurate explanatory prose, but it is incomplete. The code and figure blocks, cards, quiz, practice and gate are missing, so obj-1 is untested and the subnet-plan half is untaught. It is also too dense for a beginner and has several uncited claims."
+    }
+  ]
+}

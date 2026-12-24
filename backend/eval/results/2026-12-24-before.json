@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-24",
+  "provider": "anthropic",
+  "network": true,
+  "passed": false,
+  "courses": [
+    {
+      "name": "intro-chemistry",
+      "status": "succeeded",
+      "seconds": 1532.9,
+      "tokens_in": 603458,
+      "tokens_out": 387523,
+      "failure": null,
+      "warnings": 8,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "428 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 428 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "9 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 21.9 h, lessons and gates 21.9 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 5,
+        "levelFit": 5,
+        "clarity": 5,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The heading \"Try it yourself\" is a command, which the writing standard says to avoid. A topic heading such as \"Practice: classifying matter\" would follow it.",
+          "Several sentences use commands or announcements instead of stating facts: \"Notice the two reasoning habits\" and the callout \"Do not confuse homogeneous mixtures with pure substances\". Stating the distinction directly, with its reason, would be plainer.",
+          "Only two sources are cited, and the LibreTexts text has no license or edition in its metadata. Its currency and openness are unverified, and some claims, such as the flowchart's \"same scheme as general chemistry texts\", are supported only loosely.",
+          "The \"two reasoning habits\" note after the worked table does not match the order of the flowchart. The flowchart starts with physical separability, while the note starts with one versus several substances.",
+          "Formula formatting is inconsistent: H2O is written in LaTeX in the prose but as plain text in the table and quiz."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "beginner-latin",
+      "status": "succeeded",
+      "seconds": 1633.6,
+      "tokens_in": 412666,
+      "tokens_out": 355993,
+      "failure": null,
+      "warnings": 12,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "16 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 16 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "8 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 21.8 h, lessons and gates 21.8 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 4,
+        "sourceQuality": 3,
+        "plainStyle": 3,
+        "notes": [
+          "The lesson says everything from A to X is an ordinary working letter, but it has just called K rare, so the two statements conflict.",
+          "The rule of thumb for consonant and vowel I and V is incomplete and partly circular. It never covers a consonant I between vowels (maior, eius), and IVLIVS only works if the V is decided before the first I.",
+          "The claim that Caesar's texts are full of veni and vidi is misleading, because 'veni, vidi, vici' is attributed to Caesar by later writers and is not in the Gallic War. The sentence also has no citation.",
+          "Both sources are cited with vague locators ('Print Version', 'opening lessons') and with no check that the 23-letter list appears there. The Wikibooks source is not a core text. Chickering's edition and contents are unverified, and an older textbook may print J and U, which would clash with the lesson's convention.",
+          "Some headings and lines are cute or announce importance instead of naming the topic: 'The alphabet you already almost know' and 'Why this matters for reading Caesar'. 'Nothing in the letter's shape tells you which job it is doing. The surrounding letters do.' is a short restating line written for effect.",
+          "Several later lesson titles are slogans or commands: 'Why Endings Beat Word Order', 'Parse, Then Translate' and 'Match the Case to the Job'. They should name the topic in searchable words.",
+          "The statement that the Romans did not need J, U or W because 'the reader could tell from the word' is a loose causal claim, and no source is given for it."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "quantum-cryptography",
+      "status": "failed",
+      "seconds": 664.9,
+      "tokens_in": 199030,
+      "tokens_out": 151353,
+      "failure": "critic: The AI provider wasn't available.",
+      "warnings": 0,
+      "checks": [],
+      "rubric": null,
+      "passed": false
+    },
+    {
+      "name": "photography",
+      "status": "failed",
+      "seconds": 0.2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "failure": "curriculum_map: The AI provider wasn't available.",
+      "warnings": 0,
+      "checks": [],
+      "rubric": null,
+      "passed": false
+    },
+    {
+      "name": "writing-poetry",
+      "status": "failed",
+      "seconds": 0.2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "failure": "curriculum_map: The AI provider wasn't available.",
+      "warnings": 0,
+      "checks": [],
+      "rubric": null,
+      "passed": false
+    }
+  ]
+}

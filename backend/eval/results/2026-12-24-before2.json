@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-24",
+  "provider": "anthropic",
+  "network": true,
+  "passed": true,
+  "courses": [
+    {
+      "name": "quantum-cryptography",
+      "status": "succeeded",
+      "seconds": 1628.2,
+      "tokens_in": 583570,
+      "tokens_out": 399132,
+      "failure": null,
+      "warnings": 7,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "258 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 258 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "10 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 26.7 h, lessons and gates 26.7 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "2 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 5,
+        "levelFit": 4,
+        "clarity": 5,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "levelFit: the lesson assumes FOIL and the Pythagorean theorem without a refresher, and it is the first of ten lessons of pure math before any quantum or cryptography content, which is a heavy detour for a beginner whose goal is to understand QKD.",
+          "sourceQuality: the only source is OpenStax Algebra and Trigonometry \u00a72.4, a credible textbook. It is cited three times for the same section and never for the modulus, which that section may not cover (the polar form section, \u00a710.5, is the likelier home). No source is cited for the modulus definition.",
+          "plainStyle: the heading 'Why we need a new number' is not a searchable topic name, and 'Putting it together' is generic. 'Complex numbers and the imaginary unit' and 'Worked example with all four operations' would be better.",
+          "plainStyle: 'Treat i like a variable' is an analogy with no statement of where it stops holding, since i^2 = -1 unlike a variable.",
+          "plainStyle: the commands 'Do not forget the square root' and 'This course needs you to compute with them fluently' announce importance instead of stating a fact. The reason can be given directly: the modulus is a distance, so it is the square root of a^2 + b^2.",
+          "plainStyle: the course titles 'from Scratch' and 'Catching Eve: detection probability' are idiomatic or personified rather than plain topic names."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "photography",
+      "status": "succeeded",
+      "seconds": 1107.0,
+      "tokens_in": 421740,
+      "tokens_out": 246903,
+      "failure": null,
+      "warnings": 6,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "47 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 47 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "9 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 23.5 h, lessons and gates 23.5 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "pass",
+          "detail": "14 projects, 10 critique lessons"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 4,
+        "sourceQuality": 3,
+        "plainStyle": 3,
+        "notes": [
+          "The exposure slider and exposure compensation claims cite libretexts-k12-6309, but the source summary says that book does not cover exposure compensation, so the citation probably does not support the claim.",
+          "Several statements have no citation or a weak one: the claim that beginners leave flash on Auto and get harsh photos, the phone volume-button shutter, press-and-hold focus lock, and Night mode behavior. Only two sources are used, and the second (Wikibooks) has uncertain coverage.",
+          "Slogan-like sentences break the plain-style standard: 'Learn the jobs once and you can pick up almost any camera', 'Same jobs, different hardware', 'it is the same story', and 'Auto mode is not cheating'. Each should be replaced with the specific fact behind it or deleted.",
+          "Section headings are imperative phrases ('Focus: decide what is sharp', 'Flash: add your own light', 'Zoom or lens: choose how much fits in') rather than searchable topic names such as 'Autofocus' or 'Flash settings'.",
+          "The quiz and cards ask for a 'two-word control' and the answer 'exposure slider', but the lesson says a dedicated camera calls it exposure compensation, so a learner using that camera could be marked wrong.",
+          "The Night mode explanation says only that it 'takes a longer, brighter picture', and the lesson tells learners to hold the phone 'very still' without saying why (longer exposure), which leaves a gap for a beginner.",
+          "The worked example says a dark face comes from the bright window behind, then raises the slider. It does not say that tapping the face usually already adjusts exposure, so the cause and the fix are only loosely explained.",
+          "The mode-dial table uses terms such as 'lens opening' and 'how long the shutter stays open' before aperture and shutter speed are defined, though the lesson says these are only to be recognized."
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "writing-poetry",
+      "status": "succeeded",
+      "seconds": 1223.3,
+      "tokens_in": 404131,
+      "tokens_out": 268321,
+      "failure": null,
+      "warnings": 6,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "102 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 102 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "7 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 22.3 h, lessons and gates 22.3 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "skip",
+          "detail": "no ordering rule for this course"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "pass",
+          "detail": "34 projects, 11 critique lessons"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 4,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The claim that both textbooks present these terms 'as tools for reading, not as rules to memorize' is attributed to the sources without evidence that they say it.",
+          "The image definition is cited to Evory ch. 2 (Reading Poetry), but the Images chapter (ch. 3) is the better match, and Bennett's composition text is only loosely relevant to a poetry beginner.",
+          "The Blake and Dickinson stanzas are quoted without a source or edition citation, so the poem texts cannot be checked against the listed sources.",
+          "The slogan 'A definition you can write without looking at this page is a definition you own' should be replaced with the plain fact that writing definitions from memory tests whether you understand the term.",
+          "Some phrasing is vague or overstated: 'reports a person's whole emotional life' and 'almost like someone giving advice' do not follow from the quoted stanza, and the stanza alone does not show why the calm is 'unsettling'.",
+          "'A statement about it that you could finish in a full sentence' is an awkward way to define theme, and it confuses beginners who have not yet seen a theme written out.",
+          "The glossary exercise has no visible worked entry before the learner starts; the sample entry appears only in the solution.",
+          "'The working vocabulary' and 'Notice that...' are mild filler or figurative phrasing that could be stated directly."
+        ]
+      },
+      "passed": true
+    }
+  ]
+}
