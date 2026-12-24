@@ -90,3 +90,14 @@ def test_compare_lists_what_changed() -> None:
         == "  a: no change"
     )
     assert BRIEF["topic"]  # the shared brief stays importable for other tests
+
+
+def test_the_previous_run_skips_other_result_files(tmp_path: Path) -> None:
+    from app.eval.run import previous_results
+
+    (tmp_path / "2026-01-01.json").write_text(
+        json.dumps({"date": "2026-01-01", "provider": "p", "courses": []})
+    )
+    (tmp_path / "2026-01-02-style.json").write_text(json.dumps({"style_bad_lesson": []}))
+    previous = previous_results(tmp_path, tmp_path / "2026-01-03.json")
+    assert previous is not None and previous["date"] == "2026-01-01"

@@ -137,8 +137,15 @@ def to_json(results: list[CourseResult], *, provider: str, network: bool, today:
 
 
 def previous_results(directory: Path, current: Path) -> dict[str, Any] | None:
-    runs = sorted(p for p in directory.glob("*.json") if p.name != current.name)
-    return json.loads(runs[-1].read_text()) if runs else None
+    """The newest other course-build run in the folder (style-eval results and other files are skipped)."""
+    for path in sorted((p for p in directory.glob("*.json") if p.name != current.name), reverse=True):
+        try:
+            data = json.loads(path.read_text())
+        except ValueError:
+            continue
+        if isinstance(data, dict) and "courses" in data and "date" in data:
+            return data
+    return None
 
 
 def compare(current: dict[str, Any], previous: dict[str, Any] | None) -> list[str]:
