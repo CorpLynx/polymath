@@ -1,3 +1,4 @@
+import OSLog
 import PolymathCore
 import PolymathData
 import SwiftData
@@ -102,6 +103,7 @@ enum LaunchResult {
             let store = Store(container: try Persistence.makeContainer(config))
             try store.importSampleCourseIfNeeded(from: Bundle.main.url(forResource: "SampleCourse", withExtension: "json"))
             store.mergeSyncDuplicates()
+            importDroppedCourses(into: store)
             if arguments.contains("--skip-onboarding") {
                 store.completeOnboarding(dailyGoalMinutes: 20, reminderMinuteOfDay: nil)
             }
@@ -110,6 +112,19 @@ enum LaunchResult {
         } catch {
             return .failed(String(localized: "Polymath couldn't open its data on this iPhone. Restart the app; if this keeps happening, reinstall it from TestFlight."))
         }
+    }
+}
+
+/// Course packages copied into Documents/Import become courses (see Store.importPackages).
+@MainActor
+func importDroppedCourses(into store: Store) {
+    guard let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
+          let folder = try? Store.importFolder(documents: documents)
+    else { return }
+    let result = store.importPackages(in: folder)
+    if !result.imported.isEmpty || !result.failed.isEmpty {
+        Logger(subsystem: "com.corplynx.polymath", category: "import")
+            .info("imported \(result.imported.count) courses, \(result.failed.count) files failed")
     }
 }
 

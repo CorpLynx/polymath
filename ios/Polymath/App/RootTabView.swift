@@ -75,6 +75,7 @@ struct RootTabView: View {
             // Every return to the foreground checks the builds in flight and resumes their event streams.
             builds.didBecomeActive()
             store.mergeSyncDuplicates()
+            importDroppedCourses(into: store)
             await NotificationService.reschedule(store: store)
             await serverStatus.check()
         }

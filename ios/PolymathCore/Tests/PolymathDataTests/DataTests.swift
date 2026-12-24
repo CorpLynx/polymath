@@ -265,4 +265,23 @@ func makeStore() throws -> (Store, ModelContainer) {
         #expect(url.lastPathComponent == "Polymath.store")
         #expect(url.path(percentEncoded: false).contains("Application Support"))
     }
+
+    @Test func coursePackagesDroppedIntoTheImportFolderBecomeCoursesOnce() throws {
+        let (store, container) = try makeStore()
+        let folder = FileManager.default.temporaryDirectory.appending(path: "import-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let inbox = try Store.importFolder(documents: folder)
+        let data = try Data(contentsOf: sampleCourseURL)
+        try data.write(to: inbox.appending(path: "chemistry.json"))
+        try Data("not a course".utf8).write(to: inbox.appending(path: "broken.json"))
+        let first = store.importPackages(in: inbox)
+        #expect(first.imported == ["Intro Chemistry"] && first.failed == ["broken.json"])
+        #expect(FileManager.default.fileExists(atPath: inbox.appending(path: "Failed/broken.json").path()))
+        #expect(!FileManager.default.fileExists(atPath: inbox.appending(path: "chemistry.json").path()))
+        try data.write(to: inbox.appending(path: "again.json"))
+        let second = store.importPackages(in: inbox)
+        #expect(second.imported.isEmpty && second.skipped == ["again.json"])
+        let courses = try container.mainContext.fetch(FetchDescriptor<Course>())
+        #expect(courses.count == 1 && courses[0].status == .active && courses[0].originKey?.hasPrefix("import:") == true)
+    }
 }

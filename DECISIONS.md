@@ -280,3 +280,8 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 - **lesson_writer now gets the module's sources** (every source its lessons reference, plus the core text) instead of only its own, so its input is identical across the module; the lesson's sourceRefs still say what it draws on most.
 - **The first lesson goes first.** A cache entry exists only once a response has started, so a module's other lessons start 8 s after the first (`CACHE_WARMUP_SECONDS`; 0 for mock builds).
 - **What it saves:** input was about 30% of a build's cost, output 70%. On the first real build's numbers, caching saves roughly $0.30-0.40 per build. The critic's draft (most of its input) changes between rounds, so it isn't cached.
+
+## Courses from files
+
+- **The app imports course packages from Documents/Import** at launch and on each return to the foreground (`Store.importPackages`): each `.json` package becomes an active course and the file is deleted; a file that doesn't decode moves to `Import/Failed`. A course remembers its file's SHA-256 (`originKey` "import:…"), so the same file never imports twice. Used to put the five "after" eval courses on the owner's iPhone with `xcrun devicectl device copy to --domain-type appDataContainer --domain-identifier com.corplynx.polymath --destination Documents/Import/<name>.json`. Rejected for now: a server-side course list, which isn't needed while accepted courses already live on the device.
+- **"Download a course for offline use" already exists:** an accepted course is stored on the device whole, and studying it works without the server. Only modules after the first are empty until the module-content job (M4) exists.
