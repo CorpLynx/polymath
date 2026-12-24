@@ -425,3 +425,17 @@ def test_a_wording_only_rewrite_must_keep_citations_code_and_answers() -> None:
         "check answers"
     ]
     assert substance_changes(draft(BODY), draft(BODY, answer="b")) == ["quiz answers"]
+
+
+def test_watch_lessons_need_a_video_source_when_videos_are_known() -> None:
+    o = outline_of(
+        module("m1", ["o1"]), module("m2", ["o2"]), module("m3", ["o3"]), module("m4", ["o4"], capstone=True)
+    )
+    o.modules[0].lessons[0].kind = "watch"
+    assert outline_problems(GRAPH, {"src"})(o) == []  # no video information: not checked
+    assert (
+        "m1-l1: a watch lesson must reference one of the video sources; there are none, so give it another kind"
+        in (outline_problems(GRAPH, {"src"}, set())(o))
+    )
+    o.modules[0].lessons[0].source_refs.append(SourceRef(source_id="vid"))
+    assert outline_problems(GRAPH, {"src", "vid"}, {"vid"})(o) == []

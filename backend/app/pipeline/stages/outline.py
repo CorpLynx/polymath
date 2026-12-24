@@ -19,7 +19,8 @@ MIN_MODULES, MAX_MODULES = 4, 12
 MIN_MINUTES, MAX_MINUTES = 10, 30
 
 
-def outline_problems(graph: ObjectiveGraph, source_ids: set[str]) -> Any:
+def outline_problems(graph: ObjectiveGraph, source_ids: set[str], video_ids: set[str] | None = None) -> Any:
+    """With `video_ids`, watch lessons must reference one of those video sources."""
     objectives = graph.by_id()
 
     def check(outline: Outline) -> list[str]:
@@ -42,6 +43,15 @@ def outline_problems(graph: ObjectiveGraph, source_ids: set[str]) -> Any:
                     for oid in lesson.objective_ids
                     if oid not in module.objective_ids
                 ]
+                if (
+                    video_ids is not None
+                    and lesson.kind == "watch"
+                    and not any(ref.source_id in video_ids for ref in lesson.source_refs)
+                ):
+                    problems.append(
+                        f"{lesson.id}: a watch lesson must reference one of the video sources"
+                        + ("" if video_ids else "; there are none, so give it another kind")
+                    )
                 if not MIN_MINUTES <= lesson.est_minutes <= MAX_MINUTES:
                     problems.append(f"{lesson.id}: estMinutes must be 10 to 25, not {lesson.est_minutes}")
             if module.is_capstone and index != len(outline.modules) - 1:
@@ -120,7 +130,11 @@ async def write_outline(ctx: BuildContext, revision_notes: list[str]) -> Outline
             "revision_notes": revision_notes,
         },
         Outline,
-        check=outline_problems(graph, {v.source.id for v in verified.sources}),
+        check=outline_problems(
+            graph,
+            {v.source.id for v in verified.sources},
+            {v.source.id for v in verified.sources if v.source.kind == "video"},
+        ),
     )
 
 

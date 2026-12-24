@@ -25,6 +25,8 @@ QUOTE_WORDS = 50
 MARKDOWN_LINK = re.compile(r"!?\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 BARE_URL = re.compile(r"https?://[^\s)<>\]\"']+")
 SAFETY_CALLOUT = re.compile(r"```callout[^`]*?kind:\s*[\"']?safety", re.DOTALL)
+# Materials and tools that need a safety note in hands-on lessons. Not "chemical": every chemistry lesson
+# says it.
 RISKY = (
     "solvent",
     "turpentine",
@@ -34,10 +36,8 @@ RISKY = (
     "flame",
     "burner",
     "lighter",
-    "match",
     "hot plate",
     "boiling",
-    "chemical",
     "pigment",
     "cadmium",
     "lead paint",

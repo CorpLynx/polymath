@@ -29,7 +29,7 @@ CALLS = {
     "eval_rubric": ("planner", "EvalRubric"),
 }
 # Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
-VERSIONS = {"outline": 3, "lesson_writer": 3, "eval_rubric": 2, "critic": 2} | dict.fromkeys(
+VERSIONS = {"outline": 3, "lesson_writer": 3, "eval_rubric": 2, "critic": 3} | dict.fromkeys(
     [
         "curriculum_map",
         "placement",
