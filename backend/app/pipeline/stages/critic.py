@@ -7,6 +7,7 @@ then module 1. What's still open after two rounds becomes a build-report warning
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any
 
 from app.package_check import check_package
@@ -23,6 +24,20 @@ MAX_ROUNDS = 2
 MAX_LEFTOVER_WARNINGS = 10
 
 
+class CriticRound(APIModel):
+    """What one review found and what it caused, as counts only (no issue text), for cost reports."""
+
+    round: int  # 1 for the first review
+    issues: int = 0
+    blocking: int = 0
+    kinds: dict[str, int] = {}
+    severities: dict[str, int] = {}
+    targets: dict[str, int] = {}  # "lesson", "gate" or "outline"
+    outline_revised: bool = False
+    lessons_rewritten: int = 0
+    gate_rewritten: bool = False
+
+
 class CriticOutput(APIModel):
     outline: Outline
     module: ModuleContent
@@ -31,6 +46,22 @@ class CriticOutput(APIModel):
     summary: str = ""
     # Lessons whose wording-only rewrite changed citations, code or answers, so the earlier draft was kept.
     rejected_repairs: list[str] = []
+    round_stats: list[CriticRound] = []
+
+
+def count_round(number: int, report: CriticReport, outline: Outline) -> CriticRound:
+    def kind_of_target(issue: CriticIssue) -> str:
+        where = target(issue, outline)
+        return where if where in ("gate", "outline") else "lesson"
+
+    return CriticRound(
+        round=number,
+        issues=len(report.issues),
+        blocking=len(report.blocking()),
+        kinds=dict(Counter(issue.kind for issue in report.issues)),
+        severities=dict(Counter(issue.severity for issue in report.issues)),
+        targets=dict(Counter(kind_of_target(issue) for issue in report.issues)),
+    )
 
 
 def target(issue: CriticIssue, outline: Outline) -> str:
@@ -98,15 +129,26 @@ async def review(ctx: BuildContext, outline: Outline, content: ModuleContent) ->
 
 
 async def run(ctx: BuildContext) -> StageResult:
+    try:
+        return await _run(ctx)
+    finally:
+        ctx.round = 0
+
+
+async def _run(ctx: BuildContext) -> StageResult:
     outline = ctx.output("outline", Outline)
     content = ctx.output("write_module", ModuleContent)
     rounds = 0
     report = CriticReport()
     leftover: list[CriticIssue] = []
     rejected: list[str] = []
+    stats: list[CriticRound] = []
     for attempt in range(MAX_ROUNDS + 1):
+        # A round is one review plus the rewrites it causes; its model calls carry the round number.
+        ctx.round = attempt + 1
         await ctx.say("Reviewing the draft" if attempt == 0 else f"Reviewing the fixes (round {attempt})")
         report = await review(ctx, outline, content)
+        stats.append(count_round(ctx.round, report, outline))
         blocking = report.blocking()
         if not blocking:
             break
@@ -127,8 +169,11 @@ async def run(ctx: BuildContext) -> StageResult:
             revised = await write_outline(ctx, by_target["outline"])
             redo = to_rewrite(outline, revised, noted)
             outline = revised
+            stats[-1].outline_revised = True
         else:
             redo = noted
+        stats[-1].lessons_rewritten = len(redo - {"gate"})
+        stats[-1].gate_rewritten = "gate" in redo
         await ctx.say(f"Fixing {len(redo)} parts of module 1 (round {rounds})")
         content = await write_module(
             ctx,
@@ -146,6 +191,7 @@ async def run(ctx: BuildContext) -> StageResult:
         leftover=leftover,
         summary=report.summary,
         rejected_repairs=rejected,
+        round_stats=stats,
     )
     warnings = [f"Review: {issue.problem}" for issue in leftover[:MAX_LEFTOVER_WARNINGS]]
     if not rounds and not leftover:

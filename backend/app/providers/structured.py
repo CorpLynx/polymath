@@ -44,7 +44,8 @@ async def complete_structured[T: BaseModel](
     usage = Usage()
     usage.add(result.usage)
     if result.stop_reason == "max_tokens":
-        second = await provider.complete(replace(req, max_tokens=min(req.max_tokens * 2, MAX_OUTPUT_TOKENS)))
+        retry = replace(req, max_tokens=min(req.max_tokens * 2, MAX_OUTPUT_TOKENS), attempt="cutoff_retry")
+        second = await provider.complete(retry)
         usage.add(second.usage)
         parsed, errors = parse_output(second, schema, check)
         if parsed is None:
@@ -61,6 +62,8 @@ async def complete_structured[T: BaseModel](
             Message.assistant(result.text.strip() or "(no output)"),
             Message.user(repair_instructions(errors)),
         ],
+        attempt="repair",
+        problems=problem_categories(errors),
     )
     second = await provider.complete(repair)
     usage.add(second.usage)
@@ -96,6 +99,24 @@ def format_errors(exc: ValidationError) -> list[str]:
         path = ".".join(str(part) for part in error["loc"]) or "(root)"
         lines.append(f"{path}: {error['msg']}")
     return lines
+
+
+MAX_PROBLEM_CATEGORIES = 10
+_QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”')
+_WITH_DIGIT = re.compile(r"[\w.-]*\d[\w.-]*")
+
+
+def problem_categories(errors: Sequence[str]) -> tuple[str, ...]:
+    """The kinds of problem a repair was for, safe to store: ids, numbers and quoted text become placeholders
+    (`m1-l9: objective obj-3 isn't one of m1's objectiveIds` -> `#: objective # isn't one of #'s
+    objectiveIds`). Distinct, in order, at most ten."""
+    found: dict[str, None] = {}
+    for error in errors:
+        text = _WITH_DIGIT.sub("#", _QUOTED.sub('"…"', error))
+        text = " ".join(text.split())[:120]
+        if text:
+            found.setdefault(text, None)
+    return tuple(found)[:MAX_PROBLEM_CATEGORIES]
 
 
 def repair_instructions(errors: Sequence[str]) -> str:

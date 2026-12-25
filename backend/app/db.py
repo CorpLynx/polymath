@@ -120,7 +120,7 @@ class ModelUsage(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
-    job_id: Mapped[str | None] = mapped_column(String(40), default=None)
+    job_id: Mapped[str | None] = mapped_column(String(40), default=None, index=True)
     provider: Mapped[str] = mapped_column(String(40))
     model: Mapped[str] = mapped_column(String(100))
     prompt_name: Mapped[str] = mapped_column(String(60), default="")
@@ -129,6 +129,15 @@ class ModelUsage(Base):
     cache_read_tokens: Mapped[int] = mapped_column(Integer, default=0)
     cache_write_tokens: Mapped[int] = mapped_column(Integer, default=0)
     web_search_requests: Mapped[int] = mapped_column(Integer, default=0)
+    # Where the call sat and why it was made (migration 0004): "" and 0 outside a build's stages.
+    stage: Mapped[str] = mapped_column(String(40), default="")
+    round: Mapped[int] = mapped_column(Integer, default=0)  # the critic round
+    attempt: Mapped[str] = mapped_column(String(20), default="first")  # first, repair, cutoff_retry
+    # Characters of the visible reply, for estimating thinking tokens; null on rows from before 0004.
+    reply_chars: Mapped[int | None] = mapped_column(Integer, default=None)
+    batch: Mapped[bool] = mapped_column(Boolean, default=False)  # sent through a Message Batch
+    # For repairs: the kinds of problem found (ids, numbers and quoted text removed), never model output.
+    problem_categories: Mapped[list[str] | None] = mapped_column(JSONColumn, default=None)
 
 
 def make_engine(database_url: str) -> AsyncEngine:

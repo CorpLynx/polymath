@@ -64,6 +64,10 @@ class ToolCall:
     input: dict[str, Any]
 
 
+# "repair" follows a reply that failed validation; "cutoff_retry" asks again after a reply hit max_tokens.
+type CallAttempt = Literal["first", "repair", "cutoff_retry"]
+
+
 @dataclass
 class CompletionRequest:
     role: ModelRole
@@ -81,6 +85,12 @@ class CompletionRequest:
     # The structured values the prompt was rendered from. Never sent to a model; FakeProvider generators read
     # them so mock output can depend on the input.
     inputs: dict[str, Any] = field(default_factory=dict)
+    # Where the call sits, for its model_usage row (cost per stage and round). Never sent to a model.
+    stage: str = ""
+    round: int = 0  # the critic round, 0 outside the critic stage
+    attempt: CallAttempt = "first"
+    # For repairs: the kinds of problem that caused them, with ids, numbers and quoted text removed.
+    problems: tuple[str, ...] = ()
 
 
 @dataclass

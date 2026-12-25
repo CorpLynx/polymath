@@ -10,7 +10,7 @@ from the first stage without saved output.
 from __future__ import annotations
 
 from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Any
 
@@ -54,7 +54,9 @@ class RecordingProvider:
         self.capabilities: Capabilities = inner.capabilities
         self.models: dict[ModelRole, str] = inner.models
 
-    def _record(self, req: CompletionRequest, provider: str, model: str, usage: Usage) -> None:
+    def _record(
+        self, req: CompletionRequest, provider: str, model: str, usage: Usage, reply_chars: int
+    ) -> None:
         self.rows.append(
             ModelUsage(
                 job_id=self.job_id,
@@ -66,18 +68,26 @@ class RecordingProvider:
                 cache_read_tokens=usage.cache_read_tokens,
                 cache_write_tokens=usage.cache_write_tokens,
                 web_search_requests=usage.web_search_requests,
+                stage=req.stage,
+                round=req.round,
+                attempt=req.attempt,
+                reply_chars=reply_chars,
+                batch=False,
+                problem_categories=list(req.problems) or None,
             )
         )
 
     async def complete(self, req: CompletionRequest) -> CompletionResult:
         result = await self.inner.complete(req)
-        self._record(req, result.provider, result.model, result.usage)
+        self._record(req, result.provider, result.model, result.usage, len(result.text))
         return result
 
     async def stream(self, req: CompletionRequest) -> AsyncIterator[StreamEvent]:
+        chars = 0
         async for event in self.inner.stream(req):
+            chars += len(event.text)
             if event.kind == "done" and event.usage is not None:
-                self._record(req, self.name, self.models.get(req.role, ""), event.usage)
+                self._record(req, self.name, self.models.get(req.role, ""), event.usage, chars)
             yield event
 
     def take(self) -> list[ModelUsage]:
@@ -102,6 +112,7 @@ class BuildContext:
     records: list[StageRecord] = field(default_factory=list)  # every finished stage's records so far
     warnings: list[str] = field(default_factory=list)  # every finished stage's warnings so far
     stage: StageName = "brief"
+    round: int = 0  # the critic round while the critic stage runs (review plus its rewrites), else 0
     # Progress text while a stage runs ("Writing lesson 2 of 5"); set by the runner.
     report: Callable[[str], Awaitable[None]] | None = None
     stage_records: list[StageRecord] = field(default_factory=list)  # the current stage's calls
@@ -129,7 +140,7 @@ class BuildContext:
     ) -> T:
         """One validated model call with a versioned prompt (repaired once on a bad reply)."""
         prompt = prompts.load(prompt_name)
-        req = prompt.request(values, web_search=web_search)
+        req = replace(prompt.request(values, web_search=web_search), stage=self.stage, round=self.round)
         parsed, result = await complete_structured(self.provider, req, schema, check=check)
         record = StageRecord(
             stage=self.stage,

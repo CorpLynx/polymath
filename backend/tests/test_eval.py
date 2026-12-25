@@ -36,6 +36,9 @@ def test_the_offline_smoke_run_passes_and_compares_with_the_last_run(
         assert outcomes["package_check"] == "pass" and outcomes["denylist"] == "pass"
         assert outcomes["links"] == "skip" and outcomes["prerequisite_order"] == "skip"
         assert course["rubric"]["accuracy"] == 4
+        assert course["cost_usd"] == 0  # the FakeProvider's models have no price
+        assert {"outline", "write_module", "critic"} <= set(course["cost_by_stage"])
+        assert course["critic_rounds"] and course["critic_rounds"][0]["round"] == 1
     assert "No previous run to compare with." in capsys.readouterr().out
 
     older = dict(report, date="2026-01-01")
@@ -101,3 +104,33 @@ def test_the_previous_run_skips_other_result_files(tmp_path: Path) -> None:
     (tmp_path / "2026-01-02-style.json").write_text(json.dumps({"style_bad_lesson": []}))
     previous = previous_results(tmp_path, tmp_path / "2026-01-03.json")
     assert previous is not None and previous["date"] == "2026-01-01"
+
+
+def test_rubric_all_grades_every_written_module_one_lesson(tmp_path: Path) -> None:
+    args = ["run", "--no-network", "--rubric", "all", "--only", "intro-chemistry", "--out", str(tmp_path)]
+    assert main(args) == 0
+    (saved,) = tmp_path.glob("*.json")
+    (course,) = json.loads(saved.read_text())["courses"]
+    assert course["rubric_lessons"] and len(course["rubric_lessons"]) > 1
+    assert set(course["rubric_mean"]) == {"accuracy", "levelFit", "clarity", "sourceQuality", "plainStyle"}
+    assert course["rubric"] == next(iter(course["rubric_lessons"].values()))
+
+
+def test_compare_shows_cost_and_rubric_mean_changes() -> None:
+    course = {
+        "name": "a",
+        "status": "succeeded",
+        "warnings": 0,
+        "checks": [],
+        "cost_usd": 2.5,
+        "cost_by_stage": {"outline": 0.4, "critic": 0.9},
+        "rubric_mean": {"accuracy": 4.1, "clarity": 4.0},
+    }
+    old = dict(
+        course,
+        cost_usd=4.15,
+        cost_by_stage={"outline": 0.8, "critic": 0.9},
+        rubric_mean={"accuracy": 4.2, "clarity": 4.0},
+    )
+    lines = compare({"courses": [course]}, {"date": "d", "provider": "p", "courses": [old]})
+    assert lines[1] == "  a: cost $4.15 -> $2.50 (-40%), outline $0.80 -> $0.40, mean accuracy 4.2 -> 4.1"

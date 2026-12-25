@@ -3,6 +3,8 @@
     python -m app.eval run                     the five golden briefs with the configured provider
     python -m app.eval run --no-network        FakeProvider and fixed sources, offline (the CI smoke run)
     python -m app.eval run --provider anthropic --rubric --only photography writing-poetry
+    python -m app.eval run --rubric all --only intro-chemistry beginner-latin quantum-cryptography \
+        writing-poetry                         the cost comparison set, grading every module 1 lesson
     python -m app.eval style --runs 5          the real critic on the style fixtures, five times each
 
 Results go to backend/eval/results/<date>[-<label>].json (or --out) and are compared with the previous run.
@@ -41,7 +43,13 @@ def _parser() -> argparse.ArgumentParser:
     run = sub.add_parser("run", help="build the golden briefs and check them")
     run.add_argument("--provider", help="provider name (default: the server's default provider)")
     run.add_argument("--no-network", action="store_true", help="FakeProvider and fixed sources, offline")
-    run.add_argument("--rubric", action="store_true", help="also grade each sample lesson with a model")
+    run.add_argument(
+        "--rubric",
+        nargs="?",
+        const="sample",
+        choices=["sample", "all"],
+        help="also grade each sample lesson with a model, or every module 1 lesson with 'all'",
+    )
     run.add_argument("--only", nargs="+", metavar="NAME", help="just these golden briefs")
     run.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
     run.add_argument("--label", help="added to the results file name: <date>-<label>.json")
@@ -114,7 +122,8 @@ async def _run(args: argparse.Namespace) -> int:
         http=http,
         network=not args.no_network,
         mock_content=args.no_network,
-        rubric=args.rubric,
+        rubric=args.rubric is not None,
+        rubric_all=args.rubric == "all",
     )
     results = []
     stem = date.today().isoformat() + (f"-{args.label}" if args.label else "")

@@ -21,7 +21,7 @@ from app.providers.base import (
 )
 from app.providers.fake import FakeProvider
 from app.providers.registry import ProviderRegistry, ProviderRouter
-from app.providers.structured import complete_structured
+from app.providers.structured import complete_structured, problem_categories
 from app.providers.usage import MeteredProvider, UsageMeter
 from app.schemas.learning import GradeResult
 from app.schemas.providers import Capabilities
@@ -125,6 +125,8 @@ async def test_structured_check_failures_get_the_repair_call() -> None:
     parsed, _ = await complete_structured(provider, req(), GradeResult, check=short_feedback)
     assert parsed.feedback == "Correct."
     assert "two sentences or fewer" in provider.calls[1].messages[-1].text
+    assert [c.attempt for c in provider.calls] == ["first", "repair"]
+    assert provider.calls[1].problems == ("feedback: two sentences or fewer",)
 
     provider = fake("a", wrong, wrong)
     with pytest.raises(StructuredOutputInvalid, match="two sentences"):
@@ -139,6 +141,7 @@ async def test_a_cut_off_reply_is_asked_again_with_more_room_not_repaired() -> N
     parsed, result = await complete_structured(provider, request, GradeResult)
     assert parsed.feedback == GOOD["feedback"]
     assert [c.max_tokens for c in provider.calls] == [1000, 2000]
+    assert [c.attempt for c in provider.calls] == ["first", "cutoff_retry"]
     assert len(provider.calls[1].messages) == len(request.messages)  # the same request, not a repair turn
     assert result.usage.output_tokens > 100  # both calls are counted
 
@@ -211,3 +214,18 @@ async def test_metered_provider_checks_before_and_records_after() -> None:
     assert meter.calls == 1
     events = [e async for e in MeteredProvider(FakeProvider(), meter).stream(req("tutor"))]
     assert events[-1].kind == "done" and meter.calls == 2
+
+
+def test_problem_categories_drop_ids_numbers_and_quoted_text() -> None:
+    errors = [
+        "m1-l9: objective obj-3 isn't one of m1's objectiveIds",
+        "m1-l2: objective obj-7 isn't one of m1's objectiveIds",
+        'm1-l4: the answer "2, 1, 2" is not one of the options',
+        "modules.0.lessons.3.estMinutes: Input should be greater than or equal to 10",
+    ]
+    assert problem_categories(errors) == (
+        "#: objective # isn't one of #'s objectiveIds",
+        '#: the answer "…" is not one of the options',
+        "#: Input should be greater than or equal to #",
+    )
+    assert len(problem_categories([f"problem {chr(97 + i)}" for i in range(15)])) == 10
