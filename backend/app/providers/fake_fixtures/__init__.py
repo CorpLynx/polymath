@@ -21,6 +21,7 @@ from app.providers.fake_fixtures.pipeline import (
     gate_quiz,
     lesson_writer,
     outline,
+    outline_revision,
     source_rank,
 )
 from app.providers.fake_fixtures.study import cards_from_selection, critique, grade, tutor
@@ -38,6 +39,7 @@ GENERATORS: dict[str, Generator] = {
     "curriculum_map": curriculum_map,
     "source_rank": source_rank,
     "outline": outline,
+    "outline_revision": outline_revision,
     "lesson_writer": lesson_writer,
     "gate_quiz": gate_quiz,
     "critic": critic,

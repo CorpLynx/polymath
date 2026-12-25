@@ -19,6 +19,7 @@ from app import jobs
 from app.config import Settings
 from app.db import Job
 from app.events import EventBus
+from app.pipeline.calls import JobCallStore
 from app.pipeline.context import BuildContext, RecordingProvider
 from app.pipeline.runner import JobStore, Stage, run_stages
 from app.pipeline.stages import (
@@ -109,6 +110,7 @@ async def execute_build(services: BuildServices, job_id: str, run: int) -> JobSt
             adapters=adapters,
             verify_links=verify_links,
             cache_warmup_seconds=0.0 if mock else CACHE_WARMUP_SECONDS,
+            calls=JobCallStore(sm, job_id, store.lock),
         )
 
         async def flush(r: RecordingProvider) -> None:

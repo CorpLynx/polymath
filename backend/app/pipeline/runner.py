@@ -155,11 +155,11 @@ class JobStore:
         self.settings = settings
         self.job_id = job_id
         # Lessons are written in parallel and each reports progress: one write at a time within this run (the
-        # row lock covers other processes, such as the API cancelling).
-        self._lock = asyncio.Lock()
+        # row lock covers other processes, such as the API cancelling). The run's saved calls use it too.
+        self.lock = asyncio.Lock()
 
     async def _change(self, apply: Callable[[AsyncSession, Job], list[int]]) -> bool:
-        async with self._lock, self.sessionmaker() as session:
+        async with self.lock, self.sessionmaker() as session:
             job = await session.get(Job, self.job_id, with_for_update=True)
             if job is None or job.status != JobStatus.RUNNING.value:
                 return False
@@ -340,13 +340,17 @@ async def run_stages(
         ctx.warnings += result.warnings
         ctx.outputs[name] = result.output
         if name == "package":
-            return "succeeded" if await store.succeed(result.output, tokens()) else None
+            succeeded = await store.succeed(result.output, tokens())
+            await ctx.calls.clear(name)
+            return "succeeded" if succeeded else None
         entry = {
             "output": _jsonable(result.output),
             "records": [r.model_dump(mode="json") for r in ctx.stage_records],
             "warnings": result.warnings,
         }
-        if not await store.finish_stage(name, entry, result, tokens()):
+        saved_stage = await store.finish_stage(name, entry, result, tokens())
+        await ctx.calls.clear(name)  # the stage's output is saved, so its calls aren't needed again
+        if not saved_stage:
             return None
     return None
 

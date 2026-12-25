@@ -10,18 +10,18 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
 from app import jobs
 from app.api import builds as builds_api
-from app.db import Base, Job, JobEvent, make_sessionmaker, utcnow
+from app.db import Base, Job, JobCall, JobEvent, make_sessionmaker, utcnow
 from app.package_check import check_package
 from app.pipeline.build import execute_build
 from app.pipeline.context import BuildContext, StageError, StageResult
 from app.pipeline.stages import write_module as write_module_stage
-from app.providers.base import ProviderUnavailable
+from app.providers.base import CompletionRequest, CompletionResult, ProviderUnavailable
 from app.schemas.course_package import CoursePackage
 from app.schemas.jobs import STAGES
 from app.schemas.pipeline import LessonContent
@@ -335,13 +335,23 @@ async def test_critic_issues_go_back_to_the_writer_then_become_warnings(h: Harne
     ]
     assert len(rewrites) == 2 and all(c.inputs["lesson"].id == "m1-l2" for c in rewrites)
     assert "Two options are defensible." in rewrites[0].inputs["revision_notes"][0]
+    # The first review reads the whole draft; the follow-ups read the rewritten lesson and the earlier issue.
+    first, second, _ = critic_calls
+    assert first.inputs["review_scope"] == "full" and first.inputs["previous_issues"] == []
+    assert second.inputs["review_scope"] == "changes"
+    assert [les.id for les in second.inputs["draft"]["lessons"]] == ["m1-l2"]
+    assert "m1-l1" in [les["id"] for les in second.inputs["draft"]["unchanged"]]
+    assert second.inputs["draft"]["gate"] is None
+    (earlier,) = second.inputs["previous_issues"]
+    assert earlier["ref"] == "p1" and earlier["itemId"] == "m1-l2-q1"
+    assert all("url" not in s and "sectionUrls" not in s for s in first.inputs["sources"])
     pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
     assert "Review: Two options are defensible." in pkg["buildReport"]["warnings"]
     critic_stage = next(s for s in (await h.job(job_id))["stages"] if s["name"] == "critic")
     assert critic_stage["status"] == "warning"
 
 
-async def test_outline_level_issues_revise_the_outline_and_rewrite_module_one(h: Harness) -> None:
+async def test_outline_level_issues_patch_the_outline_and_keep_unchanged_lessons(h: Harness) -> None:
     issue = {
         "itemId": "m3",
         "severity": "blocker",
@@ -352,8 +362,14 @@ async def test_outline_level_issues_revise_the_outline_and_rewrite_module_one(h:
     h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}]  # then the fixture: no issues
     job_id = await h.start()
     assert await execute_build(h.services, job_id, 1) == "succeeded"
-    outlines = [c for c in h.provider.calls if c.prompt_name == "outline"]
-    assert len(outlines) == 2 and "m3 needs an idea taught in m4." in outlines[1].inputs["revision_notes"][0]
+    assert len([c for c in h.provider.calls if c.prompt_name == "outline"]) == 1  # only the first draft
+    (revision,) = [c for c in h.provider.calls if c.prompt_name == "outline_revision"]
+    assert "m3 needs an idea taught in m4." in revision.inputs["revision_notes"][0]
+    # The fake patch only rewords module 2's summary, so no module 1 lesson is written again.
+    writes = [c for c in h.provider.calls if c.prompt_name == "lesson_writer"]
+    assert not [c for c in writes if c.inputs["revision_notes"] or c.inputs["previous_draft"]]
+    pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
+    assert pkg["modules"][1]["summary"].endswith("It follows the reviewer's notes.")
     critic_stage = next(s for s in (await h.job(job_id))["stages"] if s["name"] == "critic")
     assert critic_stage["status"] == "done" and critic_stage["message"].startswith("Fixed")
 
@@ -370,8 +386,8 @@ async def test_title_style_issues_revise_the_outline_and_keep_the_written_lesson
     h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}]
     job_id = await h.start()
     assert await execute_build(h.services, job_id, 1) == "succeeded"
-    outlines = [c for c in h.provider.calls if c.prompt_name == "outline"]
-    assert len(outlines) == 2 and "The title is a metaphor." in outlines[1].inputs["revision_notes"][0]
+    (revision,) = [c for c in h.provider.calls if c.prompt_name == "outline_revision"]
+    assert "The title is a metaphor." in revision.inputs["revision_notes"][0]
     writers = [c for c in h.provider.calls if c.prompt_name == "lesson_writer"]
     assert len(writers) == 3  # module 1's three lessons, written once: only the title changed
 
@@ -412,3 +428,29 @@ async def test_a_style_rewrite_that_changes_an_answer_is_rejected(
     lesson = pkg["modules"][0]["lessons"][1]
     assert lesson["quiz"]["questions"][0]["answer"] != "a different answer"
     assert "Review: Ends a paragraph with a slogan." in pkg["buildReport"]["warnings"]
+
+
+async def test_a_retried_stage_reuses_the_calls_that_already_succeeded(
+    h: Harness, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = h.provider.complete
+    lessons = 0
+
+    async def last_lesson_fails_once(req: CompletionRequest) -> CompletionResult:
+        nonlocal lessons
+        if req.prompt_name == "lesson_writer":
+            lessons += 1
+            if lessons == 3:  # module 1's last lesson, the first time
+                raise RuntimeError("worker lost its connection")
+        return await real(req)
+
+    monkeypatch.setattr(h.provider, "complete", last_lesson_fails_once)
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    # Three lessons, then the retry asks again only for the one that failed.
+    assert lessons == 4
+    writer_calls = [c for c in h.provider.calls if c.prompt_name == "lesson_writer"]
+    assert len({c.inputs["lesson"].id for c in writer_calls}) == 3
+    async with h.sessionmaker() as session:
+        left = await session.scalar(select(func.count()).select_from(JobCall).where(JobCall.job_id == job_id))
+    assert left == 0  # each stage's saved calls are deleted once its output is saved

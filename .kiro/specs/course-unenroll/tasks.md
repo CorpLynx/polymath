@@ -24,8 +24,8 @@ exist. iOS checks run with `scripts/ios-test.sh`; backend checks on dev-vm with
 - [ ] 2.1 Kept-review cards in `studySnapshot()` (only `reps > 0`, no lessons or new cards); unit
   tests
   - _Requirements: 2.1, 4.2, 4.3_
-- [ ] 2.2 `EnrollmentEffects` observer for local and synced changes: cancel jobs, Spotlight,
-  notifications, widgets
+- [ ] 2.2 `EnrollmentEffects` observer for local and synced changes: stop jobs after the Undo
+  window (task 5), Spotlight, notifications, widgets
   - _Requirements: 2.1, 2.4, 2.6, 2.8_
 - [ ] 2.3 Check the budget split and the "more than three courses" suggestion leave the course out
   (tests)
@@ -68,3 +68,20 @@ exist. iOS checks run with `scripts/ios-test.sh`; backend checks on dev-vm with
 - [ ] 4.3 Admin report by reason, archetype, level, prompt version and week, counts only;
   duplicate guard per user and course
   - _Requirements: 6.1, 6.3_
+
+## Phase 4: Cost
+
+- [ ] 5. Jobs of unenrolled courses
+- [ ] 5.1 `POST /v1/builds/{id}/pause` with reason `course_unenrolled`, checked between stages; a
+  running job in `package` finishes
+  - _Requirements: 7.3_
+- [ ] 5.2 App: wait for the Undo window, then cancel queued jobs and pause running ones; store a
+  finished result with the course
+  - _Requirements: 7.1, 7.2, 7.3_
+- [ ] 5.3 With build-cost-reduction task 8: cancel the course's batch and keep its finished results
+  - _Requirements: 7.4_
+- [ ] 5.4 Re-enroll resumes paused jobs with `retry`; no new later-module job before the 50% trigger;
+  paused jobs purged after `PACKAGE_RETENTION_DAYS`
+  - _Requirements: 7.5, 7.6_
+- [ ] 5.5 `module1Finished` in course reports
+  - _Requirements: 7.7_

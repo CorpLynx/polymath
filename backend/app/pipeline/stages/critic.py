@@ -1,19 +1,21 @@
 """Stage 7, critic: a separate model call reviews the draft against the critic checklist, with the package
 checker's findings attached. Blocking issues (blockers and major ones) go back for up to two rounds: issues
 about a module 1 lesson or its quiz, cards or rubric rewrite that lesson; issues about the gate rewrite the
-gate pool; anything else (modules, objectives, later lessons, the course as a whole) rewrites the outline and
-then module 1. What's still open after two rounds becomes a build-report warning.
+gate pool; anything else (modules, objectives, later lessons, the course as a whole) patches the outline, then
+rewrites the module 1 lessons the patch changed. What's still open after two rounds becomes a build-report
+warning.
 """
 
 from __future__ import annotations
 
 from collections import Counter
+from dataclasses import dataclass
 from typing import Any
 
-from app.package_check import check_package
+from app.package_check import PackageReport, check_package
 from app.pipeline.context import BuildContext, StageResult
 from app.pipeline.stages.brief import BriefOutput
-from app.pipeline.stages.outline import write_outline
+from app.pipeline.stages.outline import revise_outline
 from app.pipeline.stages.package import assemble
 from app.pipeline.stages.verify_rank import Verified
 from app.pipeline.stages.write_module import ModuleContent, write_module
@@ -22,14 +24,23 @@ from app.schemas.pipeline import CriticIssue, CriticReport, ObjectiveGraph, Outl
 
 MAX_ROUNDS = 2
 MAX_LEFTOVER_WARNINGS = 10
+MAX_VALIDATOR_WARNINGS = 40
+
+# The source fields the critic reads, and the ones it's deliberately not sent (it checks citations and
+# licenses by id, title, kind and section names; it never opens a link). Every Source field is in one of the
+# two, so a new field has to be placed on purpose (tests/test_pipeline_stages.py).
+CRITIC_SOURCE_FIELDS = ("id", "title", "kind", "access", "license", "is_core", "sections")
+CRITIC_SOURCE_LEFT_OUT = ("authors", "url", "provider", "section_urls", "ai_summary")
 
 
 class CriticRound(APIModel):
     """What one review found and what it caused, as counts only (no issue text), for cost reports."""
 
     round: int  # 1 for the first review
+    scope: str = "full"  # "changes" for a follow-up review
     issues: int = 0
     blocking: int = 0
+    resolved: int = 0  # earlier issues the follow-up review found fixed
     kinds: dict[str, int] = {}
     severities: dict[str, int] = {}
     targets: dict[str, int] = {}  # "lesson", "gate" or "outline"
@@ -47,6 +58,35 @@ class CriticOutput(APIModel):
     # Lessons whose wording-only rewrite changed citations, code or answers, so the earlier draft was kept.
     rejected_repairs: list[str] = []
     round_stats: list[CriticRound] = []
+
+
+@dataclass
+class Reviewed:
+    """What the previous review saw and the blocking issues it raised, for the follow-up review."""
+
+    content: ModuleContent
+    issues: list[CriticIssue]
+
+
+def critic_sources(verified: Verified) -> list[dict[str, Any]]:
+    """The sources as the critic reads them: CRITIC_SOURCE_FIELDS only."""
+    fields = set(CRITIC_SOURCE_FIELDS)
+    return [v.source.model_dump(mode="json", by_alias=True, include=fields) for v in verified.sources]
+
+
+def grouped_findings(findings: PackageReport) -> dict[str, dict[str, list[str]]]:
+    """The validator's findings grouped by the item they're about ("lesson 'm1-l2'"), each listed once."""
+
+    def group(lines: list[str]) -> dict[str, list[str]]:
+        items: dict[str, list[str]] = {}
+        for line in lines:
+            item, sep, message = line.partition(": ")
+            key, text = (item, message) if sep else ("course", line)
+            if text not in items.setdefault(key, []):
+                items[key].append(text)
+        return items
+
+    return {"errors": group(findings.errors), "warnings": group(findings.warnings[:MAX_VALIDATOR_WARNINGS])}
 
 
 def count_round(number: int, report: CriticReport, outline: Outline) -> CriticRound:
@@ -103,12 +143,36 @@ def note(issue: CriticIssue) -> str:
     return f"{issue.item_id} ({issue.kind}, {issue.severity}): {issue.problem} Fix: {issue.fix}"
 
 
-async def review(ctx: BuildContext, outline: Outline, content: ModuleContent) -> CriticReport:
+async def review(
+    ctx: BuildContext, outline: Outline, content: ModuleContent, previous: Reviewed | None = None
+) -> CriticReport:
+    """The first review reads the whole draft. A follow-up review (`previous` set) reads the whole outline,
+    the earlier issues, and only the lessons and gate that were rewritten since or that an earlier issue is
+    about (a rewrite can be rejected and leave a lesson as it was), and reports which issues are fixed."""
     b = ctx.output("brief", BriefOutput)
     graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
     verified = ctx.output("verify_rank", Verified)
-    draft = assemble(ctx, outline, content)
-    findings = check_package(draft)
+    pkg = assemble(ctx, outline, content)
+    lessons, gate = pkg.modules[0].lessons, pkg.modules[0].gate_quiz
+    draft: dict[str, Any]
+    if previous is None:
+        draft = {"outline": outline, "module1": lessons, "module1Gate": gate}
+        earlier: list[dict[str, Any]] = []
+    else:
+        before = {c.lesson_id: c for c in previous.content.lessons}
+        named = {target(issue, outline) for issue in previous.issues}
+        shown = {c.lesson_id for c in content.lessons if before.get(c.lesson_id) != c} | named
+        gate_shown = content.gate_quiz != previous.content.gate_quiz or "gate" in named
+        draft = {
+            "outline": outline,
+            "lessons": [lesson for lesson in lessons if lesson.id in shown],
+            "gate": gate if gate_shown else None,
+            "unchanged": [{"id": les.id, "title": les.title} for les in lessons if les.id not in shown],
+        }
+        earlier = [
+            {"ref": f"p{n}", **issue.model_dump(mode="json", by_alias=True)}
+            for n, issue in enumerate(previous.issues, start=1)
+        ]
     return await ctx.structured(
         "critic",
         {
@@ -116,13 +180,11 @@ async def review(ctx: BuildContext, outline: Outline, content: ModuleContent) ->
             "goal": b.brief.goal,
             "brief": b.brief,
             "objectives": graph,
-            "draft": {
-                "outline": outline,
-                "module1": [lesson for lesson in draft.modules[0].lessons],
-                "module1Gate": draft.modules[0].gate_quiz,
-            },
-            "sources": [v.source for v in verified.sources],
-            "validator_report": {"errors": findings.errors, "warnings": findings.warnings[:40]},
+            "sources": critic_sources(verified),
+            "review_scope": "full" if previous is None else "changes",
+            "previous_issues": earlier,
+            "draft": draft,
+            "validator_report": grouped_findings(check_package(pkg)),
         },
         CriticReport,
     )
@@ -143,13 +205,17 @@ async def _run(ctx: BuildContext) -> StageResult:
     leftover: list[CriticIssue] = []
     rejected: list[str] = []
     stats: list[CriticRound] = []
+    previous: Reviewed | None = None
     for attempt in range(MAX_ROUNDS + 1):
         # A round is one review plus the rewrites it causes; its model calls carry the round number.
         ctx.round = attempt + 1
         await ctx.say("Reviewing the draft" if attempt == 0 else f"Reviewing the fixes (round {attempt})")
-        report = await review(ctx, outline, content)
+        report = await review(ctx, outline, content, previous)
         stats.append(count_round(ctx.round, report, outline))
+        stats[-1].scope = "full" if previous is None else "changes"
+        stats[-1].resolved = len(report.resolved)
         blocking = report.blocking()
+        previous = Reviewed(content=content, issues=blocking)
         if not blocking:
             break
         if attempt == MAX_ROUNDS:
@@ -166,7 +232,7 @@ async def _run(ctx: BuildContext) -> StageResult:
         noted = set(by_target) - {"outline"}
         if "outline" in by_target:
             await ctx.say(f"Revising the outline (round {rounds})")
-            revised = await write_outline(ctx, by_target["outline"])
+            revised = await revise_outline(ctx, outline, by_target["outline"])
             redo = to_rewrite(outline, revised, noted)
             outline = revised
             stats[-1].outline_revised = True
@@ -174,6 +240,8 @@ async def _run(ctx: BuildContext) -> StageResult:
             redo = noted
         stats[-1].lessons_rewritten = len(redo - {"gate"})
         stats[-1].gate_rewritten = "gate" in redo
+        if not redo:
+            continue  # the outline patch left module 1 as it was
         await ctx.say(f"Fixing {len(redo)} parts of module 1 (round {rounds})")
         content = await write_module(
             ctx,

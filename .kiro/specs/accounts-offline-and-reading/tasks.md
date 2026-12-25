@@ -11,7 +11,7 @@ lands.
 ## Phase 1: Accounts on the backend
 
 - [ ] 1. Users, sessions and invites
-- [ ] 1.1 Migration 0004: `users`, `invites`, `sessions`, `refresh_tokens`; `user_id` on
+- [ ] 1.1 Migration 0006: `users`, `invites`, `sessions`, `refresh_tokens`; `user_id` on
   `api_tokens`, `jobs` and `model_usage`; the `(user_id, status)` index
   - _Requirements: 1.7, 2.1_
 - [ ] 1.2 Password hashing with `argon2-cffi` (add to `THIRD_PARTY.md`), the 12-character minimum,
@@ -110,6 +110,9 @@ lands.
   - _Requirements: 6.5_
 - [ ] 6.6 License and attribution under the player
   - _Requirements: 6.6_
+- [ ] 6.7 Video swaps: one fast-role ranking call for all requested videos; lesson patch mode only for
+  lessons whose text mentions the video (needs build-cost-reduction task 12)
+  - _Requirements: 10.5_
 
 ## Phase 6: Course downloads
 
@@ -126,8 +129,8 @@ lands.
   - _Requirements: 4.3, 4.11_
 - [ ] 7.5 Download sheet, Course page and context-menu actions, Remove download, Settings list
   - _Requirements: 4.1, 4.2, 4.10_
-- [ ] 7.6 "Also write the remaining modules now" and automatic media download for newly written
-  modules on Wi-Fi
+- [ ] 7.6 Write modules now ("The next module" by default, or all remaining) and automatic media
+  download for newly written modules on Wi-Fi
   - _Requirements: 4.4, 4.5_
 - [ ] 7.7 UI test: download the sample course, then open lessons, videos and sources in airplane
   mode
@@ -151,6 +154,10 @@ lands.
   - _Requirements: 8.6_
 - [ ] 8.6 Golden brief checks for reading lists in `app.eval`
   - _Requirements: 7.3, 8.1_
+- [ ] 8.7 Reading list cost: 300-character reasons, replacement-only retry, catalog lookups through
+  the source cache, reading lists only in the critic's first full review; effort set by the
+  build-cost-reduction comparison
+  - _Requirements: 10.1, 10.2, 10.3, 10.4_
 
 ## Phase 8: Edit course
 
@@ -170,12 +177,25 @@ lands.
 - [ ] 9.5 Fixture tests: good PDF and EPUB, encrypted, scanned, oversized, ZIP with too many
   entries; scratch deleted after success, failure, cancel and budget pause
   - _Requirements: 9.3, 9.7_
+- [ ] 9.6 `MAX_EDIT_TOKENS` and `POST /v1/edits/estimate`
+  - _Requirements: 9.12, 10.6, 10.12_
+- [ ] 9.7 Rewrite only lessons matched to the book; outline as an `OutlinePatch` (needs
+  build-cost-reduction task 2); `map_file` agreement check on two fixture books
+  - _Requirements: 10.7, 10.8, 10.13_
+- [ ] 9.8 Batch mode (needs build-cost-reduction task 8) with the batch deleted after its results are
+  read; shared cached chapter text per module without a batch
+  - _Requirements: 10.9, 10.10_
+- [ ] 9.9 Critic per module, full then changes mode (needs build-cost-reduction task 3); structure
+  by `outline_problems`; edit prompts in the per-prompt cost report
+  - _Requirements: 10.11, 10.13_
 
 - [ ] 10. Edit course in the app
 - [ ] 10.1 `BookFileInspector` with unit tests (DRM, permissions, text layer, size, match score)
   - _Requirements: 9.3, 9.5_
-- [ ] 10.2 `EditCourseSheet`: book, file, role, scope, instructions, keep-a-copy, consent
-  - _Requirements: 9.1, 9.2, 9.4_
+- [ ] 10.2 `EditCourseSheet`: book, file, role, scope, instructions, keep-a-copy, consent, speed
+  (within an hour by default, or as soon as possible), and the estimate check that asks to narrow
+  the scope before upload
+  - _Requirements: 9.1, 9.2, 9.4, 10.6, 10.10_
 - [ ] 10.3 Progress and Review in edit mode; Accept merges, Discard leaves the course unchanged
   - _Requirements: 9.9_
 - [ ] 10.4 `userOwned` source with `fileBookmark`; citations open the kept file at the locator

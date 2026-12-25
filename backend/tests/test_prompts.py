@@ -16,6 +16,8 @@ CALLS = {
     "curriculum_map": ("planner", "ObjectiveGraph"),
     "source_rank": ("fast", "RankedSources"),
     "outline": ("planner", "Outline"),
+    # The critic loop's outline fix: a patch with only the changes (build-cost-reduction Requirement 2).
+    "outline_revision": ("planner", "OutlinePatch"),
     "lesson_writer": ("writer", "LessonContent"),
     "critic": ("planner", "CriticReport"),
     "tutor": ("writer", "text"),
@@ -34,19 +36,20 @@ VERSIONS = {
     "outline": 4,
     "lesson_writer": 4,
     "eval_rubric": 2,
-    "critic": 4,
+    "critic": 5,
     "gate_quiz": 3,
     "tutor": 3,
     "intake_turn": 3,
     "revise": 3,
 } | dict.fromkeys(["curriculum_map", "placement", "cards_from_selection", "grade", "critique"], 2)
 # Prompts called several times per build with the same leading input: the part above `@cache` is cached.
-CACHED = {"critic", "outline", "lesson_writer", "gate_quiz"}
+CACHED = {"critic", "outline", "outline_revision", "lesson_writer", "gate_quiz"}
 # Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the
 # critic and the eval rubric carry it to judge by.
 STYLED = {
     "curriculum_map",
     "outline",
+    "outline_revision",
     "lesson_writer",
     "placement",
     "cards_from_selection",

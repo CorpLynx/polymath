@@ -45,6 +45,7 @@ from app.schemas.pipeline import (
     LessonContent,
     ObjectiveGraph,
     Outline,
+    OutlinePatch,
     RankedSources,
     RevisionPatch,
 )
@@ -66,6 +67,7 @@ OUTPUT_SCHEMAS: dict[str, type[BaseModel]] = {
     "ObjectiveGraph": ObjectiveGraph,
     "RankedSources": RankedSources,
     "Outline": Outline,
+    "OutlinePatch": OutlinePatch,
     "LessonContent": LessonContent,
     "CriticReport": CriticReport,
     "GradeResult": GradeResult,

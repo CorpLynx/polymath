@@ -21,6 +21,7 @@ import yaml
 
 from app.lessonformat import FENCE, KNOWN_BLOCKS
 from app.pipeline import prompts
+from app.pipeline.stages.critic import CRITIC_SOURCE_FIELDS
 from app.providers.base import LLMProvider
 from app.providers.structured import complete_structured
 from app.schemas.course_package import Lesson, Objective, Source
@@ -175,8 +176,13 @@ def critic_values(fixture: Fixture) -> dict[str, Any]:
         "brief": {"topic": COURSE_TITLE, "level": "beginner"},
         "objectives": {"objectives": [objective]},
         "draft": {"outline": outline, "module1": [lesson], "module1Gate": None},
-        "sources": sources,
-        "validator_report": {"errors": [], "warnings": []},
+        # As the build sends them: the critic's source fields, a full review, no validator findings.
+        "sources": [
+            s.model_dump(mode="json", by_alias=True, include=set(CRITIC_SOURCE_FIELDS)) for s in sources
+        ],
+        "review_scope": "full",
+        "previous_issues": [],
+        "validator_report": {"errors": {}, "warnings": {}},
     }
 
 

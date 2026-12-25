@@ -3,12 +3,21 @@ checks, id assignment, critic routing and the package's link, quote and safety r
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
+from app.package_check import PackageReport
 from app.pipeline.stages.brief import classify, normalize
-from app.pipeline.stages.critic import target, to_rewrite
+from app.pipeline.stages.critic import (
+    CRITIC_SOURCE_FIELDS,
+    CRITIC_SOURCE_LEFT_OUT,
+    grouped_findings,
+    target,
+    to_rewrite,
+)
 from app.pipeline.stages.curriculum_map import drop_known, known
-from app.pipeline.stages.outline import hours_warning, outline_problems
+from app.pipeline.stages.outline import apply_patch, hours_warning, outline_problems
 from app.pipeline.stages.package import finish, long_quotes, risky_word, scrub_links
 from app.pipeline.stages.verify_rank import pick_core, slug, to_source
 from app.pipeline.stages.write_module import gate_size, renumber_gate, renumber_lesson, substance_changes
@@ -35,7 +44,10 @@ from app.schemas.pipeline import (
     Outline,
     OutlineLesson,
     OutlineModule,
+    OutlinePatch,
     RankedSource,
+    RevisionChange,
+    RevisionOp,
     SourceLocator,
 )
 from app.sources.base import SectionLink, SourceCandidate
@@ -439,3 +451,126 @@ def test_watch_lessons_need_a_video_source_when_videos_are_known() -> None:
     )
     o.modules[0].lessons[0].source_refs.append(SourceRef(source_id="vid"))
     assert outline_problems(GRAPH, {"src", "vid"}, {"vid"})(o) == []
+
+
+def four_modules() -> Outline:
+    return outline_of(
+        module("m1", ["o1"]), module("m2", ["o2"]), module("m3", ["o3"]), module("m4", ["o4"], capstone=True)
+    )
+
+
+def op(
+    name: Any, target: str, parent: str | None = None, after: str | None = None, **change: Any
+) -> RevisionOp:
+    return RevisionOp(
+        op=name,
+        target_id=target,
+        parent_id=parent,
+        after_id=after,
+        change=RevisionChange(**change) if change else None,
+        reason="r",
+    )
+
+
+def patched(outline: Outline, *ops: RevisionOp, **extra: Any) -> Outline:
+    result, problems = apply_patch(outline, OutlinePatch(ops=list(ops), **extra))
+    assert problems == [] and result is not None
+    return result
+
+
+def test_a_patch_changes_only_the_items_it_names() -> None:
+    before = four_modules()
+    after = patched(before, op("update_lesson", "m3-l1", summary="Covers ratios first"))
+    assert after.modules[2].lessons[0].summary == "Covers ratios first"
+    assert after.modules[2].lessons[0].title == "L"  # fields left null keep their value
+    for old, new in zip(before.modules, after.modules, strict=True):
+        if old.id != "m3":
+            assert old.model_dump() == new.model_dump()
+    assert to_rewrite(before, after, set()) == set()  # module 1 isn't touched, so nothing is rewritten
+    after = patched(before, op("update_lesson", "m1-l1", est_minutes=20))
+    assert to_rewrite(before, after, set()) == {"m1-l1"}
+
+
+def test_patches_add_move_and_remove_lessons_and_modules() -> None:
+    new_lesson: dict[str, Any] = {
+        "title": "Ratios",
+        "summary": "S",
+        "kind": "practice",
+        "est_minutes": 15,
+        "objective_ids": ["o2"],
+        "source_refs": [SourceRef(source_id="src")],
+    }
+    after = patched(
+        four_modules(),
+        op("add_lesson", "m2-l2", parent="m2", after="m2-l1", **new_lesson),
+        op("move_lesson", "m2-l2", parent="m3", after=None),
+        op("add_module", "m5", after="m3", title="Extra", summary="S", objective_ids=["o3"]),
+        op("add_lesson", "m5-l1", parent="m5", **{**new_lesson, "objective_ids": ["o3"]}),
+        op("remove_lesson", "m1-l1"),
+        op("add_lesson", "m1-l9", parent="m1", **{**new_lesson, "objective_ids": ["o1"]}),
+        title="A plainer course title",
+        reworded_objectives=[ObjectiveWording(id="o1", text="Do it")],
+    )
+    assert [m.id for m in after.modules] == ["m1", "m2", "m3", "m5", "m4"]
+    assert [les.id for les in after.modules[2].lessons] == ["m2-l2", "m3-l1"]
+    assert [les.id for les in after.modules[0].lessons] == ["m1-l9"]
+    assert after.title == "A plainer course title" and after.reworded_objectives[0].text == "Do it"
+    after = patched(four_modules(), op("remove_module", "m3"))
+    assert [m.id for m in after.modules] == ["m1", "m2", "m4"]
+
+
+def test_bad_patches_are_refused_with_the_problems_for_the_repair_call() -> None:
+    def problems(*ops: RevisionOp) -> list[str]:
+        result, found = apply_patch(four_modules(), OutlinePatch(ops=list(ops)))
+        assert result is None
+        return found
+
+    assert problems(op("update_lesson", "m9-l1", title="x")) == [
+        "op 1 (update_lesson m9-l1): there is no lesson m9-l1"
+    ]
+    assert problems(op("remove_module", "m4")) == [
+        "op 1 (remove_module m4): the capstone module can't be removed"
+    ]
+    assert problems(op("add_module", "m9", after="m4", title="t", summary="s", objective_ids=["o1"])) == [
+        "op 1 (add_module m9): new modules go before the capstone"
+    ]
+    assert problems(op("add_lesson", "m1-l1", parent="m1", title="t")) == [
+        "op 1 (add_lesson m1-l1): the id m1-l1 is already used"
+    ]
+    assert problems(op("add_lesson", "m1-l5", parent="m1", title="t")) == [
+        "op 1 (add_lesson m1-l5): a new lesson needs estMinutes, kind, objectiveIds, sourceRefs, summary"
+    ]
+    assert problems(op("update_module", "m1", est_minutes=10)) == [
+        "op 1 (update_module m1): a module has no estMinutes"
+    ]
+    assert problems(op("update_lesson", "m1-l1", est_minutes=90))[0].startswith(
+        "op 1 (update_lesson m1-l1): "
+    )
+    # A new module with no lessons fails when the whole outline is validated.
+    empty = op("add_module", "m9", after="m1", title="t", summary="s", objective_ids=["o1"])
+    assert any("lessons" in p for p in problems(empty))
+
+
+def test_every_source_field_is_either_sent_to_the_critic_or_left_out_on_purpose() -> None:
+    assert set(CRITIC_SOURCE_FIELDS).isdisjoint(CRITIC_SOURCE_LEFT_OUT)
+    assert set(CRITIC_SOURCE_FIELDS) | set(CRITIC_SOURCE_LEFT_OUT) == set(Source.model_fields)
+
+
+def test_validator_findings_are_grouped_by_item_and_listed_once() -> None:
+    report = PackageReport(
+        errors=["lesson 'm1-l2': ready modules need a lesson body"],
+        warnings=[
+            "lesson 'm1-l2': has 4 cards; the target is 5-12",
+            "lesson 'm1-l2': has 4 cards; the target is 5-12",
+            "lesson 'm1-l3': has no end-of-lesson quiz",
+            "a course should have exactly one core text, found 2",
+        ],
+    )
+    assert grouped_findings(report) == {
+        "errors": {"lesson 'm1-l2'": ["ready modules need a lesson body"]},
+        "warnings": {
+            "lesson 'm1-l2'": ["has 4 cards; the target is 5-12"],
+            "lesson 'm1-l3'": ["has no end-of-lesson quiz"],
+            "course": ["a course should have exactly one core text, found 2"],
+        },
+    }

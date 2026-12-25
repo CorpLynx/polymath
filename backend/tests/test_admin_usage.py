@@ -146,8 +146,10 @@ async def test_a_jobs_calls_break_down_by_stage_prompt_and_critic_round(h: Harne
         stats = saved.stage_outputs["critic"]["output"]["roundStats"]
     assert stats[0] == {
         "round": 1,
+        "scope": "full",
         "issues": 1,
         "blocking": 1,
+        "resolved": 0,
         "kinds": {"quiz": 1},
         "severities": {"major": 1},
         "targets": {"lesson": 1},
@@ -155,7 +157,7 @@ async def test_a_jobs_calls_break_down_by_stage_prompt_and_critic_round(h: Harne
         "lessonsRewritten": 1,
         "gateRewritten": False,
     }
-    assert stats[1]["issues"] == 0 and stats[1]["lessonsRewritten"] == 0
+    assert stats[1]["scope"] == "changes" and stats[1]["issues"] == 0 and stats[1]["lessonsRewritten"] == 0
     missing = await h.client.get("/v1/admin/usage?jobId=j_missing", headers=headers)
     assert missing.status_code == 404 and missing.json()["type"] == "job_not_found"
 

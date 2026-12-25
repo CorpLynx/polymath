@@ -23,7 +23,7 @@ from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.config import Settings
-from app.db import Job, JobEvent, ModelUsage, as_utc, utcnow
+from app.db import Job, JobCall, JobEvent, ModelUsage, as_utc, utcnow
 from app.errors import ProblemError
 from app.queue import JobQueue
 from app.schemas.jobs import (
@@ -294,6 +294,7 @@ async def cancel_or_delete(session: AsyncSession, job: Job, settings: Settings) 
     deletes a finished one (returns None)."""
     if JobStatus(job.status).is_finished:
         await session.execute(delete(JobEvent).where(JobEvent.job_id == job.id))
+        await session.execute(delete(JobCall).where(JobCall.job_id == job.id))
         await session.delete(job)
         await session.commit()
         return None
@@ -345,6 +346,7 @@ async def purge_expired(sessionmaker: async_sessionmaker[AsyncSession], now: dat
         ids = list(await session.scalars(select(Job.id).where(Job.expires_at < now)))
         if ids:
             await session.execute(delete(JobEvent).where(JobEvent.job_id.in_(ids)))
+            await session.execute(delete(JobCall).where(JobCall.job_id.in_(ids)))
             await session.execute(delete(Job).where(Job.id.in_(ids)))
             await session.commit()
     return len(ids)

@@ -112,6 +112,22 @@ class JobEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class JobCall(Base):
+    """A validated model reply inside a stage that hasn't finished, so a retry or a worker restart doesn't pay
+    for it again. Keyed by a hash of the rendered request; deleted when its stage is saved and with the job.
+    Holds the parsed output only, never the prompt."""
+
+    __tablename__ = "job_calls"
+
+    job_id: Mapped[str] = mapped_column(
+        String(40), ForeignKey("jobs.id", ondelete="CASCADE"), primary_key=True
+    )
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    stage: Mapped[str] = mapped_column(String(40))
+    result: Mapped[dict[str, Any]] = mapped_column(JSONColumn)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class ModelUsage(Base):
     """Tokens of one model call, for GET /v1/admin/usage. No prompts or replies, and it outlives purged
     jobs."""

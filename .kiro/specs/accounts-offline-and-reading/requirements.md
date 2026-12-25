@@ -160,7 +160,8 @@ keeps working when I lose the connection to the server.
    offline-capable video in the course, and offline copies of sources whose license allows it
    (Requirement 4.6).
 4. WHEN the course has modules with `contentStatus: "pending"` THEN the download sheet SHALL offer
-   "Also write the remaining N modules now", off by default, explaining that modules written now
+   to write modules now, off by default, with two choices: "The next module" (selected when the
+   option is turned on) and "All N remaining modules", explaining that modules written now
    can't adapt to later quiz results. When the learner turns it on, the app SHALL request those
    modules through `POST /v1/content/module` before downloading.
 5. WHEN the learner reaches 50% of a module in a downloaded course and the next module is written
@@ -314,6 +315,66 @@ reading.
 11. After Accept, the book SHALL appear in the Library as a `userOwned` source. WHEN the learner
     chose "Keep a copy on this device" in the sheet (default on) THEN the app SHALL keep the file
     on the device and open it from citations at the right locator.
-12. The edit job SHALL count against `MAX_BUILD_TOKENS` and the user's build concurrency, and SHALL
-    pause as `needs_input` with the scratch files deleted if it would exceed the budget.
+12. The edit job SHALL count against `MAX_EDIT_TOKENS` and the user's build concurrency. The
+    server SHALL check its estimate before the upload (Requirement 10.6). As a fallback, an edit that
+    would still exceed the budget SHALL pause as `needs_input` with the scratch files deleted.
 13. At most one edit job SHALL run per course at a time.
+
+## Requirement 10: The new AI work costs as little as it can without lowering quality
+
+**User story:** As the server owner, I want reading lists, video swaps and edits to use the savings
+from the build-cost-reduction spec, so that these features don't undo them.
+
+Estimated cost of each feature, from the per-call figures of the baseline build in the
+build-cost-reduction spec:
+
+| Feature | As first designed | With this requirement |
+| --- | --- | --- |
+| Reading lists | $0.03 to $0.05 per build | Same; only the retry and the critic's input get smaller |
+| Video swaps | One writer rewrite per lesson, about $0.08 each | About $0.01 per swap, plus about $0.02 per lesson whose text mentions the video |
+| Edit, whole course of 60 lessons | $8 to $9, and likely to hit the 1.5M-token build limit | $4 to $5 before the effort comparison |
+
+### Acceptance criteria
+
+1. The reading list SHALL stay one planner-role call per build. It SHALL NOT move to the fast role,
+   because choosing the best books for a level depends on what the model knows about them. Its
+   effort SHALL be set by the build-cost-reduction comparison (Requirement 6 there), and each
+   `reason` SHALL be at most 300 characters.
+2. WHEN fewer than 3 further reading items survive verification THEN the retry SHALL ask only for
+   replacements, listing the kept items as already chosen and the dropped ones as not found.
+3. Book catalog lookups SHALL go through the existing source cache (30 days for metadata), so a
+   book checked for one build isn't looked up again for the next.
+4. The critic SHALL check the reading lists only in its first full review of a build. Later reviews
+   SHALL NOT receive them, since the critic's rounds don't change them.
+5. Video replacements SHALL use one fast-role ranking call for all the videos the learner asked to
+   replace. Each lesson's text SHALL then be adjusted with the lesson patch mode (build-cost-reduction
+   Requirement 11), which returns only the passages that mention the video. WHEN a lesson's text
+   outside the `video` block doesn't mention the video (the words "video" or "clip", or the old
+   video's title or caption) THEN the lesson SHALL get no writer call.
+6. Before the upload, the app SHALL ask the server for an estimate (`POST /v1/edits/estimate`, with
+   the snapshot, role and scope but no file). WHEN the estimate exceeds the user's remaining budget
+   or `MAX_EDIT_TOKENS` THEN the sheet SHALL ask the learner to narrow the scope before uploading.
+   This keeps an edit from pausing partway, which deletes the file and wastes the work done.
+7. An edit SHALL rewrite only the lessons whose objectives `map_file` matched to a chapter of the
+   book. Other lessons SHALL keep their content, IDs and sources, and the change summary SHALL list
+   them as unchanged. These lessons were already reviewed and accepted, so keeping them loses
+   nothing.
+8. The edit's outline change SHALL be an `OutlinePatch` on the course's current outline
+   (build-cost-reduction Requirement 2), not a new outline.
+9. WHEN an edit doesn't use a batch THEN the lessons of one module SHALL share one copy of the
+   module's mapped chapter text in the cached part of the prompt (at most 30,000 tokens), with each
+   lesson told which chapters are its own, instead of each lesson carrying its own copy.
+10. The Edit sheet SHALL offer **Ready within an hour (half the AI cost)**, selected by default, and
+    **As soon as possible**. The first SHALL write lessons through a Message Batch
+    (build-cost-reduction Requirement 8). Critic reviews and repairs SHALL be normal calls. After the
+    results are collected, the batch SHALL be deleted from the provider, so the book's text isn't
+    kept there longer than the job.
+11. The critic SHALL review an edit one module at a time, first in full and then in changes mode
+    (build-cost-reduction Requirement 3). Whole-course structure (objective coverage, prerequisite
+    order, time) SHALL be checked in code by `outline_problems`. A long course's whole draft
+    wouldn't fit the model's 200,000-token context, so this is also needed for edits to work.
+12. Edits SHALL have their own token limit, `MAX_EDIT_TOKENS`, set per deployment, with a default
+    equal to `MAX_BUILD_TOKENS`.
+13. `reading_list`, `map_file` and the lesson patch mode SHALL appear in the per-prompt cost report,
+    and `map_file` SHALL agree with a hand-made chapter-to-objective mapping on at least 90% of
+    chapters on two fixture books, because its errors decide which lessons get rewritten.

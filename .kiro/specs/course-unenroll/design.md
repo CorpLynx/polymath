@@ -82,8 +82,8 @@ func archiveUnenrolled(_ course: Course)                 // clears unenrolledAt,
 notification. One observer, `EnrollmentEffects`, handles the side effects so they also run when the
 change arrives by sync (`NSPersistentStoreRemoteChange`):
 
-- cancel queued or running jobs for the course (job IDs started on this device, from the list in
-  `UserDefaults`),
+- once the Undo window closes, stop jobs for the course (job IDs started on this device, from the
+  list in `UserDefaults`): cancel queued ones, pause running ones (see Cost below),
 - remove Spotlight items for the course and its lessons,
 - remove pending notifications that name it and call `NotificationScheduling.reschedule`,
 - `WidgetCenter.shared.reloadAllTimelines()`,
@@ -131,6 +131,27 @@ change arrives by sync (`NSPersistentStoreRemoteChange`):
   duplicates; the admin report groups by reason, archetype, level, prompt version and week, and
   shows only counts.
 
+## Cost
+
+Unenroll adds no model calls. What it changes is what happens to jobs already spending tokens:
+
+| Job state at unenroll | Action | Why |
+| --- | --- | --- |
+| Queued | Cancel | Nothing spent yet |
+| Running, before `package` | Pause at the next stage boundary (`needs_input`, `course_unenrolled`) | Finished stages and calls stay saved for a re-enroll |
+| Running, in `package` | Let it finish and store the result | All the tokens are already spent |
+| Waiting on a Message Batch | Cancel the batch, keep its finished results | Finished requests are billed anyway |
+
+- `POST /v1/builds/{id}/pause` is new. It sets a flag the runner checks between stages (the same
+  place it checks for cancellation), then moves the job to `needs_input` with reason
+  `course_unenrolled`. Running → `needs_input` is already an allowed transition (over budget), so
+  the state machine doesn't change.
+- Re-enroll calls `POST /v1/builds/{id}/retry` for each paused job of the course. The retry resumes
+  from saved stage outputs and saved calls, so the learner gets the module without paying for it
+  twice.
+- The feedback report gains `module1Finished: Bool`. The build-cost-reduction spec uses it to count
+  module 1 content written for courses that were left early.
+
 ## Testing
 
 - **Unit (PolymathCore):** unenroll, undo and re-enroll from active and from paused restore the
@@ -150,3 +171,4 @@ change arrives by sync (`NSPersistentStoreRemoteChange`):
 | Undo window | 5 seconds |
 | Send the reason text, or only the category | Both, when the learner allows reports |
 | Offer Unenroll on completed courses | No; Archive covers it |
+| Running jobs at unenroll | Paused, resumed on re-enroll; purged after 30 days |

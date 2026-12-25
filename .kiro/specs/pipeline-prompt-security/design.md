@@ -149,10 +149,16 @@ Output rules for intake replies (checked in `app/intake.py` after the model call
 
 ### Scope for other calls
 
-- Stage 1 gains a `brief_check` call (fast role, output
+- Stage 1 gains a `brief_check` call (fast role at `low` effort, output
   `BriefCheck {isLearningGoal, reason?, neutralized: {field: text}, removedCategories[]}`). It runs
   before `jobs.input` is written by moving the write after the check: `POST /v1/builds` validates,
   runs `brief_check` inline (it's one fast call, under 3 s), then saves the neutralized brief.
+  It's skipped when the brief carries a valid `briefDigest` from the intake and its free-text
+  fields are unchanged, since the intake already judged them turn by turn (Requirement 14.3).
+  `briefDigest = HMAC(key, userId | expiry | canonical JSON of topic, scope, goal, reason, notes,
+  priorKnowledge)`, where `key` is derived from `TOKEN_HASH_SECRET` with HKDF and the label
+  `brief-digest`, so the token-hashing key isn't used for a second purpose. Before accounts,
+  `userId` is the token's ID.
 - `revise`, the edit instructions and item notes go through `screen()` from `app/safety.py` and gain
   `offTask` in their output schemas, with the same fixed refusal.
 - Tutor (M5): its prompt gets the same off-task kinds and returns `offTask` in a leading SSE event
@@ -164,9 +170,12 @@ Output rules for intake replies (checked in `app/intake.py` after the model call
 
 ### Prompt loader changes (`app/pipeline/prompts.py`)
 
-- Front matter `inputs` accepts `data` with a limit: `conversation: data(40000)`. A bare `data` gets
-  a default limit of 20,000 characters. Truncation keeps the start and end and inserts
-  `[... N characters cut ...]`.
+- Front matter `inputs` accepts `data` with a limit: `conversation: data(40000)`. A bare `data` has
+  no limit until it's measured. Limits come from the comparison-set runs: at least 1.5 times the
+  largest value seen (`python -m app.eval sizes` prints the largest size per prompt input from
+  saved packages). A fixed default would be risky: the outline's `sources` input alone can pass
+  20,000 characters, and cutting it would hide sources from the outline. Truncation keeps the start
+  and end and inserts `[... N characters cut ...]`.
 - `clean_untrusted(text)`: NFC normalization, then removal of `Cf` category characters (zero-width
   joiners and spaces, bidi controls, tag characters U+E0000 to U+E007F), except U+200D inside emoji
   sequences.
@@ -275,6 +284,22 @@ kind and user.
 - The app shows the server's `sensitive_data`, `off_task` and `off_task_limit` problems with the
   same wording as the local warning.
 
+### Token cost (Requirement 14)
+
+| Guard | Token cost |
+| --- | --- |
+| Intake scope and sensitive notices | A few output tokens in the existing intake reply |
+| Revise, edit and item scope | `offTask` first, so a refusal is a short reply; pattern screen first, free |
+| `brief_check` | About $0.001 on the fast role, and skipped when the intake's digest matches |
+| Canary and added rules | A few hundred system-prompt tokens per prompt, read from the cache at a tenth of the price |
+| Output, leak, injection and link checks | None; all in code |
+| Red-team eval | Tiers 1 and 2 cost a few dollars per run in a batch; tier 3 only before TestFlight |
+
+Left out because it would cost more or lower quality: a separate classifier call before each
+intake turn, which adds a call to every turn to catch a rare case the intake reply already
+catches; and blocking messages that contain code without a model call, which would turn away
+learners who paste code while asking for a programming course.
+
 ## Errors added
 
 | `type` | HTTP | When | What the app does |
@@ -320,3 +345,4 @@ kind and user.
 | Languages for injection phrases | English only at first | Task 6 |
 | Whether email and phone are blocked or only warned | Blocked, like the other pattern categories | Task 1 |
 | Secret scanner | gitleaks | Task 11 |
+| Prompt addition that needs a recorded reason | Over 400 tokens per prompt | Task 12 |

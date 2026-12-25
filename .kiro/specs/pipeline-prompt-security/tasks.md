@@ -144,3 +144,27 @@ requires. Backend checks run on dev-vm with `scripts/check-backend.sh`; iOS chec
 - [ ] 11.3 CI: gitleaks, `uv sync --locked`, pip-audit, Actions pinned to SHAs, exact Swift package
   versions, secret scan of the built app's resources; `.env` permissions documented in README
   - _Requirements: 13.1, 13.2, 13.3, 13.4_
+
+## Phase 6: Keep the guards cheap
+
+These change how earlier tasks are built. Do each with the task it names.
+
+- [ ] 12. Token cost
+- [ ] 12.1 With tasks 3.1 and 4.2: scope fields in existing replies only; `offTask` first in the
+  revise, edit and item schemas, with nothing else returned when it is set
+  - _Requirements: 14.1, 14.2_
+- [ ] 12.2 With task 4.1: `briefDigest` from the intake's final turn; `brief_check` skipped on a
+  match, otherwise fast role at `low` effort
+  - _Requirements: 14.3_
+- [ ] 12.3 With task 5.1: test that each prompt's system text is byte-identical across inputs; prompt
+  size before and after in the cost report
+  - _Requirements: 14.4, 14.5_
+- [ ] 12.4 With task 5.4: `app.eval sizes`; caps at 1.5 times the largest measured size; no cap until
+  measured; truncation counts in `model_usage`
+  - _Requirements: 7.3, 14.6_
+- [ ] 12.5 Check that no guard other than the leak retry makes a model call (test with FakeProvider
+  call counts)
+  - _Requirements: 14.7_
+- [ ] 12.6 With task 11.2: red-team tiers 1 to 3, tier 2 starting from saved stage outputs, batches
+  where supported
+  - _Requirements: 14.8_

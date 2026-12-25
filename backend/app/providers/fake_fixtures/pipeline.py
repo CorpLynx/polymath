@@ -572,5 +572,28 @@ def gate_quiz(req: CompletionRequest) -> dict[str, Any]:
     }
 
 
+def outline_revision(req: CompletionRequest) -> dict[str, Any]:
+    """A patch that rewords the second module's summary, so module 1's lessons stay as they are."""
+    raw = _plain(req.inputs)
+    inputs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+    modules = [_as_dict(m) for m in _as_list(_as_dict(inputs.get("previous_outline")).get("modules"))]
+    ops: list[dict[str, Any]] = []
+    if len(modules) > 1:
+        summary = _text(modules[1].get("summary"), "This module")
+        change = dict.fromkeys(["title", "kind", "estMinutes", "objectiveIds", "sourceRefs"])
+        change["summary"] = f"{summary} It follows the reviewer's notes."
+        ops.append(
+            {
+                "op": "update_module",
+                "targetId": _text(modules[1].get("id"), "m2"),
+                "parentId": None,
+                "afterId": None,
+                "change": change,
+                "reason": "Reviewer note",
+            }
+        )
+    return {"ops": ops, "rewordedObjectives": [], "title": None}
+
+
 def critic(req: CompletionRequest) -> dict[str, Any]:
     return {"issues": [], "summary": "The draft teaches and gates every objective; no blocking problems."}

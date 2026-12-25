@@ -15,11 +15,12 @@ from datetime import date
 from typing import Any
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from app.config import Settings
 from app.db import ModelUsage
 from app.pipeline import prompts
+from app.pipeline.calls import CallStore, MemoryCallStore, call_key
 from app.providers.base import CompletionRequest, CompletionResult, LLMProvider, StreamEvent, Usage
 from app.providers.structured import Check, complete_structured
 from app.providers.usage import UsageMeter
@@ -119,6 +120,8 @@ class BuildContext:
     # Seconds the other lessons of a module wait for the first one, so they read its cached prompt prefix
     # (0 for mock builds and tests).
     cache_warmup_seconds: float = 0.0
+    # Validated replies of the running stage, reused when it's retried (a database store for worker builds).
+    calls: CallStore = field(default_factory=MemoryCallStore)
 
     def output[T: BaseModel](self, stage: StageName, model: type[T]) -> T:
         if stage not in self.outputs:
@@ -138,16 +141,30 @@ class BuildContext:
         check: Check[T] | None = None,
         web_search: bool = False,
     ) -> T:
-        """One validated model call with a versioned prompt (repaired once on a bad reply)."""
+        """One validated model call with a versioned prompt (repaired once on a bad reply). When this stage
+        already made the same call before a retry or a restart, its saved reply is used instead."""
         prompt = prompts.load(prompt_name)
         req = replace(prompt.request(values, web_search=web_search), stage=self.stage, round=self.round)
-        parsed, result = await complete_structured(self.provider, req, schema, check=check)
-        record = StageRecord(
-            stage=self.stage,
-            prompt_version=f"{prompt_name}@{prompt.version}",
-            provider=result.provider,
-            model=result.model,
-        )
+        key = call_key(req, self.provider.name, self.provider.models.get(req.role, ""))
+        saved = await self.calls.get(self.stage, key)
+        if saved is not None:
+            try:
+                parsed = schema.model_validate(saved["output"])
+                record = StageRecord.model_validate(saved["record"])
+            except (KeyError, TypeError, ValidationError):
+                saved = None  # saved by an older version of the schema: make the call again
+        if saved is None:
+            parsed, result = await complete_structured(self.provider, req, schema, check=check)
+            record = StageRecord(
+                stage=self.stage,
+                prompt_version=f"{prompt_name}@{prompt.version}",
+                provider=result.provider,
+                model=result.model,
+            )
+            output = parsed.model_dump(mode="json", by_alias=True)
+            await self.calls.put(
+                self.stage, key, {"output": output, "record": record.model_dump(mode="json")}
+            )
         if record not in self.stage_records:
             self.stage_records.append(record)
         return parsed

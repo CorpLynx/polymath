@@ -68,8 +68,8 @@ study, so that I'm not reminded of something I've stopped.
 2. The several-courses budget split SHALL redistribute the course's share of the daily goal among
    the remaining active courses at once.
 3. The "more than three active courses, pause one" suggestion SHALL no longer count the course.
-4. Later modules of an unenrolled course SHALL NOT be generated. WHEN a later-module job or an edit
-   job for the course is queued or running THEN the app SHALL cancel it (`DELETE /v1/builds/{id}`).
+4. Later modules of an unenrolled course SHALL NOT be generated. Queued and running later-module
+   and edit jobs for the course SHALL be stopped as Requirement 7 describes.
 5. WHEN the course is downloaded for offline use THEN the sheet SHALL offer **Remove the download**
    (on by default) and show the space it frees.
 6. Spotlight items for the course and its lessons SHALL be removed. Pending notifications that
@@ -167,3 +167,29 @@ weak spots in the course builder.
    optional reason text, and they SHALL be kept for 1 year.
 3. With accounts, reports SHALL record the user only to stop duplicate reports for the same course,
    and the admin report SHALL show counts, not users.
+
+## Requirement 7: No more spending on a course the learner left
+
+**User story:** As the server owner, I want unenrolling to stop AI spending on the course without
+throwing away work already paid for, so that leaving and coming back don't cost twice.
+
+### Acceptance criteria
+
+1. Jobs SHALL be stopped only after the 5-second Undo window closes, so an undone unenroll never
+   stops and restarts a job.
+2. A queued later-module or edit job for the course SHALL be cancelled (`DELETE /v1/builds/{id}`).
+   Nothing has been spent on it.
+3. A running job SHALL be paused at its next stage boundary (`POST /v1/builds/{id}/pause`, status
+   `needs_input`, reason `course_unenrolled`) instead of being cancelled. Its finished stages and
+   calls stay saved (build-cost-reduction Requirement 7). WHEN the job is in its last stage
+   (`package`) THEN it SHALL finish, and the app SHALL store the result with the course.
+4. WHEN a paused job's work is going through a Message Batch THEN the batch SHALL be cancelled. The
+   requests it already finished SHALL be saved with the job, because they are billed either way.
+5. WHEN the learner re-enrolls THEN the app SHALL resume a paused job for the course
+   (`POST /v1/builds/{id}/retry`) instead of starting a new one, and SHALL NOT start a later-module
+   job before the learner reaches the usual 50% trigger.
+6. Paused jobs of unenrolled courses SHALL be purged with other jobs when the package retention
+   period (`PACKAGE_RETENTION_DAYS`, 30) ends. Re-enrolling after that starts new jobs as usual.
+7. Course unenroll reports SHALL say whether module 1 was finished (yes or no, no other progress).
+   The build-cost-reduction measurement of unused drafts (its Requirement 9.1) SHALL count early
+   unenrolls, because the module 1 lessons written for them went unread.

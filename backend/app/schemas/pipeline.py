@@ -302,6 +302,8 @@ class CriticIssue(APIModel):
 class CriticReport(APIModel):
     issues: list[CriticIssue] = []
     summary: str = ""
+    # In a follow-up review: the refs ("p1", "p2", ...) of the earlier issues that are now fixed.
+    resolved: list[str] = []
 
     def blocking(self) -> list[CriticIssue]:
         """Issues worth another writing round (blockers and major ones)."""
@@ -344,3 +346,16 @@ class RevisionOp(APIModel):
 class RevisionPatch(APIModel):
     ops: list[RevisionOp]
     change_summary: list[str]  # every change in plain words, for the app's "What changed"
+
+
+# --- outline_revision ---------------------------------------------------------------------------------------
+
+
+class OutlinePatch(APIModel):
+    """The critic loop's change to an outline: only what the reviewer's notes need, in the revise prompt's op
+    format, applied by the server (`apply_patch` in the outline stage). Items it doesn't name stay as they
+    were, so their lessons aren't written again."""
+
+    ops: list[RevisionOp]
+    reworded_objectives: list[ObjectiveWording] = []  # merged over the outline's earlier rewordings
+    title: str | None = None  # a new course title, or null to keep it

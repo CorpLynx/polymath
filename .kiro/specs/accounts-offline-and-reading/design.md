@@ -125,7 +125,7 @@ than 24 hours.
 
 ## Backend
 
-### Tables (migration 0004)
+### Tables (migration 0006)
 
 | Table | Columns |
 | --- | --- |
@@ -249,9 +249,9 @@ It returns `{jobId}`; status, events, package and cancel use the existing `/v1/b
 | --- | --- | --- |
 | `extract_file` | Checks type by magic bytes, size, encryption and text layer (same rules as the app); extracts text per chapter from the EPUB spine and TOC, or per PDF outline entry or page range | chapter list: titles, locators, word counts (no text) |
 | `map_file` | Fast model maps chapters to objectives from each chapter's title and opening paragraphs | `{chapterId: [objectiveId]}` |
-| `outline` | Re-runs the outline for modules in scope with the book as core text or supporting reading; items whose objectives and sources don't change keep their IDs | outline |
-| `write_module` | Writes every module in scope; each lesson's writer call gets the mapped chapters' text as data, capped at 12,000 tokens per lesson | module content |
-| `critic` | As for builds, plus the copyright checks against the uploaded book | verified package |
+| `outline` | An `OutlinePatch` on the course's current outline for modules in scope, with the book as core text or supporting reading; items the patch doesn't name keep their IDs and content | outline |
+| `write_module` | Writes only the lessons in scope whose objectives map to a chapter. In batch mode, one Message Batch with each lesson's mapped chapter text (at most 12,000 tokens); otherwise, the module's mapped chapters (at most 30,000 tokens) in the cached prefix shared by its lessons | module content |
+| `critic` | One module at a time, a full review then changes mode, plus the copyright checks against the uploaded book; course structure checked by `outline_problems` | verified package |
 | `package` | Change summary against the snapshot; deletes the scratch folder | `CoursePackage` |
 
 New SSE stage names: `extract_file`, `map_file`. Extraction runs in the sandboxed `extractor`
@@ -383,6 +383,38 @@ observer for the range end.
 - **Eval:** the five golden briefs gain checks that every reading item exists in a catalog, none is
   a course source, and bridge items exist for the beginner and intermediate briefs.
 
+## Cost
+
+How each feature keeps its token cost down (Requirement 10):
+
+- **Reading lists:** one planner call with small structured output, at the effort the
+  build-cost-reduction comparison picks. A short list doesn't justify a weaker model, since book
+  choice is where the model's knowledge matters. The retry asks for replacements only. Catalog
+  lookups are cached. The critic sees the lists once.
+- **Video swaps:** ranking runs in one fast-role call for every requested lesson. Lesson text
+  changes use the lesson patch mode (`LessonPatch {replacements: [{quote, replacement}]}`) and only
+  for lessons whose text mentions the video. The `substance_changes` check from `write_module`
+  applies, so citations, code and answers can't change.
+- **Edits:**
+  - `POST /v1/edits/estimate` returns `{lessons, estimatedTokens, fitsBudget}`, counted as the
+    lessons in scope times the average tokens per `lesson_writer` call in `model_usage` (or 25,000
+    when there's no history), plus one critic review per module.
+  - Only lessons matched to the book are rewritten, and the outline is patched.
+  - Batch mode is the default. The worker submits the module's lessons as one batch, saves the
+    batch ID in the job, polls from the arq cron, and deletes the batch when its results are read.
+    The scratch folder lives until the job ends, so the 24-hour sweep still applies.
+  - Without a batch, the module's mapped chapters sit before the `@cache` line in
+    `lesson_writer`'s input, so the second and later lessons read them at a tenth of the price.
+  - The critic runs per module, which keeps every review within the context window and lets
+    changes mode cover later rounds.
+
+Things considered and left out because they could lower quality:
+
+- Writing the reading list on the fast role.
+- Summarizing book chapters with a cheaper model before the writer reads them. Lessons would
+  follow the book less closely.
+- Rewriting whole lessons to fit a new video, when only the passages about the video change.
+
 ## Open decisions
 
 | Decision | Default here | Needed by |
@@ -393,3 +425,5 @@ observer for the range end.
 | Which extra video hosts join the offline allowlist | Internet Archive and Wikimedia Commons only | Task 5 spike |
 | Edit scope default | Modules not started | Task 8 |
 | Allow Edit course with a book that isn't on the reading lists | No; only listed books | Task 8 |
+| Edit speed default | Within an hour, through a batch | Task 9 |
+| `MAX_EDIT_TOKENS` | Same as `MAX_BUILD_TOKENS` | Task 9 |

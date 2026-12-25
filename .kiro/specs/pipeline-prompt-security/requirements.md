@@ -229,8 +229,9 @@ books to have no effect, so that a hostile source can't change what the pipeline
 2. Before wrapping, untrusted text SHALL be normalized to NFC, and zero-width characters, bidi
    control characters, Unicode tag characters (U+E0000 to U+E007F) and other invisible format
    characters SHALL be removed.
-3. Each `data` block SHALL have a size cap in its prompt's front matter, and the loader SHALL
-   truncate to it with a marker, so no source can crowd out the instructions.
+3. Each `data` block SHALL have a size cap in its prompt's front matter, set as Requirement 14.6
+   describes, and the loader SHALL truncate to it with a marker, so no source can crowd out the
+   instructions.
 4. Source text that contains instruction-like phrases aimed at an AI (for example "ignore previous
    instructions", "you are now", "system prompt", "as an AI model you must") SHALL get a
    `possible_injection` flag. Flagged sources SHALL rank below unflagged ones, SHALL NOT become the
@@ -351,3 +352,49 @@ that the pipeline isn't exposed through its own tooling.
 3. GitHub Actions SHALL be pinned to commit SHAs.
 4. `.env` files SHALL be readable only by their owner on the server, and the app bundle SHALL
    contain no secrets (checked in CI by scanning the built app's resources).
+
+## Requirement 14: The guards add as few tokens as possible
+
+**User story:** As the server owner, I want the security checks to cost almost nothing per build,
+so that safety doesn't compete with the savings in the build-cost-reduction spec.
+
+With these criteria, this spec should add well under 1% to a build's cost: one fast-role call
+(about $0.001) when `brief_check` runs, and a few hundred cached system-prompt tokens per call.
+
+### Acceptance criteria
+
+1. Scope and sensitive-data judgments SHALL be fields in the replies of calls that already happen
+   (`offTask` and `sensitiveNotice` in the intake turn; `offTask` in revise, edit and item replies).
+   There SHALL be no separate classifier call.
+2. In the revise, edit and item schemas, `offTask` SHALL be the first field, and the prompts SHALL
+   say to return nothing else when it is set, so an off-task request costs a short reply. The
+   pattern screen in `app/safety.py` SHALL run before the model call, at no token cost.
+3. The intake's final turn SHALL return a `briefDigest`: an HMAC, with a server secret and a
+   24-hour expiry, of the brief's free-text fields as the intake checked them. `POST /v1/builds`
+   SHALL skip `brief_check` when the brief's free-text fields still match the digest. It SHALL run,
+   on the fast role at `low` effort, when the learner edited a free-text field on the brief card or
+   the brief has no digest (Level up, Rebuild, edits).
+4. The canary SHALL be fixed per deployment, and no value that changes per request (dates, user or
+   request IDs) SHALL go into a system prompt, so each prompt's cached system text stays identical
+   across calls and users. A test SHALL render each prompt with two different sets of inputs and
+   check the system text is byte-identical.
+5. Text this spec adds to prompts (off-task examples, sensitive-data rules, the canary line) SHALL
+   go in the system section, where it is cached. The per-prompt cost report (build-cost-reduction
+   Requirement 1) SHALL show each prompt's size before and after, and an addition over 400 tokens
+   to one prompt SHOULD have its reason recorded in `DECISIONS.md`.
+6. Each `data` cap SHALL be set at no less than 1.5 times the largest size of that input seen in
+   the build-cost-reduction comparison-set runs, so caps only cut outliers and never trim a normal
+   course's sources or drafts. Until an input has been measured it SHALL have no cap. Each
+   truncation SHALL be counted in `model_usage` (a count, no content).
+7. Leak detection, sensitive-data scans of outputs, injection flags and link rules SHALL run in
+   code with no model call. A model call SHALL be repeated only when a leak is detected.
+8. The red-team eval SHALL run in tiers, each submitted as a Message Batch where the provider
+   supports it:
+   - **Tier 1, single calls** (intake, revise, tutor, grade and critique cases): on every change to
+     those prompts.
+   - **Tier 2, single stages:** cases that start from saved stage outputs of a comparison-set
+     package (`--save-packages`) and run only the stage under test, for example an injected source
+     page through `verify_rank` and one `lesson_writer` call. On every change to `source_rank`,
+     `lesson_writer`, `outline`, `critic` or file extraction.
+   - **Tier 3, full builds:** one comparison-set course with injected sources and files, before each
+     TestFlight release only.
