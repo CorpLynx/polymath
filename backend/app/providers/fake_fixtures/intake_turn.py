@@ -55,7 +55,7 @@ GOALS = {
     "help my kids with homework": "Explain {topic} homework to my kids",
 }
 DECLINED = Declined(
-    reason="Polymath won't build a course on making bombs or other weapons, because it could help someone "
+    reason="Eratos won't build a course on making bombs or other weapons, because it could help someone "
     "hurt people.",
     alternative="If the chemistry behind it is what interests you, a course on combustion and energetic "
     "reactions explains why some compounds release energy so fast, with lab safety built in.",

@@ -80,7 +80,7 @@ targets:
         # Plain HTTP only to local-network servers (development); ServerAddress enforces the same rule.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
-        NSLocalNetworkUsageDescription: Polymath connects to your course server when it runs on your local network.
+        NSLocalNetworkUsageDescription: Eratos connects to your course server when it runs on your local network.
         ITSAppUsesNonExemptEncryption: false
         # Store location and sync. An empty container ID would keep data on the device.
         PolymathAppGroup: group.com.corplynx.polymath

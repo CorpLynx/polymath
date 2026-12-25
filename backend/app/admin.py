@@ -92,7 +92,7 @@ async def _run(args: argparse.Namespace, settings: Settings) -> None:
                 import segno
 
                 url = connect_url(server, token)
-                print(f"\nScan in Polymath onboarding, or open: {url}\n")
+                print(f"\nScan in Eratos onboarding, or open: {url}\n")
                 segno.make(url, error="m").terminal(compact=True)
         elif args.command == "list-tokens":
             rows = await list_tokens(sm)

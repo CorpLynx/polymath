@@ -43,7 +43,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Polymath connects to your course server when it runs on your local network.</string>
+	<string>Eratos connects to your course server when it runs on your local network.</string>
 	<key>PolymathAppGroup</key>
 	<string>group.com.corplynx.polymath</string>
 	<key>PolymathCloudKitContainer</key>

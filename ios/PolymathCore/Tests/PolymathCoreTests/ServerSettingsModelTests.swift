@@ -81,7 +81,7 @@ private func model(_ client: FakeClient = FakeClient(), token: String? = nil,
         (APIError.unauthorized, "rejected this token"),
         (APIError.clientOutdated(nil), "TestFlight"),
         (APIError.unreachable("The server refused the connection."), "refused"),
-        (APIError.decoding("x"), "Polymath server"),
+        (APIError.decoding("x"), "Eratos server"),
     ])
     func testConnectionFailsClearly(error: APIError, phrase: String) async {
         let (m, _, _) = model(FakeClient(providersResult: .failure(error)))

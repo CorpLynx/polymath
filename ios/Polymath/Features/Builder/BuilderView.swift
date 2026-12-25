@@ -66,7 +66,7 @@ struct ConnectServerPrompt: View {
         ContentUnavailableView {
             Label("Connect your server", systemImage: "server.rack")
         } description: {
-            Text("Building a course needs your Polymath server. Add its address and access token in Settings.")
+            Text("Building a course needs your Eratos server. Add its address and access token in Settings.")
         } actions: {
             Button("Open Settings") { showSettings = true }
                 .buttonStyle(.glassProminent)

@@ -398,5 +398,5 @@ public enum MockIntake {
     /// The `topic_declined` problem for harmful topics.
     public static let declined = Problem(
         type: "topic_declined", title: "This course can't be built", status: 422,
-        detail: "Polymath won't build a course on making bombs or other weapons, because it could help someone hurt people. If the chemistry behind it is what interests you, a course on combustion and energetic reactions explains why some compounds release energy so fast, with lab safety built in.")
+        detail: "Eratos won't build a course on making bombs or other weapons, because it could help someone hurt people. If the chemistry behind it is what interests you, a course on combustion and energetic reactions explains why some compounds release energy so fast, with lab safety built in.")
 }

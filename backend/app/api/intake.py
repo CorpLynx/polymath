@@ -17,7 +17,7 @@ from app.schemas.intake import Declined, IntakeRequest, IntakeTurn, PlacementReq
 router = APIRouter(prefix="/v1")
 
 REFUSED = Declined(
-    reason="Polymath can't build a course on this topic, because it could be used to cause harm."
+    reason="Eratos can't build a course on this topic, because it could be used to cause harm."
 )
 
 

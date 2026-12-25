@@ -117,7 +117,7 @@ struct BriefFormView: View {
 
             Section {
             } footer: {
-                Text("A build takes a few minutes. You can leave; Polymath sends a notification when the draft is ready.")
+                Text("A build takes a few minutes. You can leave; Eratos sends a notification when the draft is ready.")
             }
         }
         .safeAreaInset(edge: .bottom) { buildBar }

@@ -25,7 +25,7 @@ struct LaunchAnimationOverlay: View {
             .contentShape(Rectangle())
             .onTapGesture { finish() }
             .accessibilityElement()
-            .accessibilityLabel(Text(verbatim: "Polymath"))
+            .accessibilityLabel(Text(verbatim: "Eratos"))
             .accessibilityHint(Text("Double-tap to skip"))
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("launchAnimation")

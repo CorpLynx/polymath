@@ -51,7 +51,7 @@ struct StudySettingsSection: View {
             Text("Study")
         } footer: {
             if notificationsDenied {
-                Text("Notifications are off for Polymath. Turn them on in the Settings app to get reminders.")
+                Text("Notifications are off for Eratos. Turn them on in the Settings app to get reminders.")
             }
         }
         Section("Data") {

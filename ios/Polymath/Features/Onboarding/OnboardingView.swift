@@ -62,7 +62,7 @@ struct OnboardingView: View {
 
     private let pages = [
         Page(id: 0, symbol: "sparkles", title: "Build a course for anything",
-             text: "Tell Polymath what you want to learn. It plans a course around free, credible sources and marks what the AI wrote."),
+             text: "Tell Eratos what you want to learn. It plans a course around free, credible sources and marks what the AI wrote."),
         Page(id: 1, symbol: "sun.max", title: "Study a little every day",
              text: "Open the app, tap Start, and finish a 10 to 25 minute session of lessons and reviews."),
         Page(id: 2, symbol: "rectangle.stack", title: "Remember it for good",
@@ -116,7 +116,7 @@ struct OnboardingView: View {
                 }
             } footer: {
                 if notificationsDenied {
-                    Text("Notifications are off for Polymath. Turn them on in the Settings app to get reminders.")
+                    Text("Notifications are off for Eratos. Turn them on in the Settings app to get reminders.")
                 } else {
                     Text("At most one reminder a day, only when you haven't studied yet.")
                 }
@@ -161,7 +161,7 @@ struct OnboardingView: View {
                 onFinish(.buildCourse)
             } label: {
                 OptionCard(symbol: "sparkles", title: "Build my first course",
-                           text: "Answer a few questions and Polymath drafts a course for you to review.")
+                           text: "Answer a few questions and Eratos drafts a course for you to review.")
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("onboarding.build")

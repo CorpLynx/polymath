@@ -167,7 +167,7 @@ async def test_the_model_can_decline_too(
     api: httpx.AsyncClient, auth: dict[str, str], fake: FakeProvider
 ) -> None:
     declined = {
-        "reason": "Polymath won't build a course on stalking someone.",
+        "reason": "Eratos won't build a course on stalking someone.",
         "alternative": "A course on online privacy is something it can build.",
     }
     fake.script["intake_turn"] = [turn(declined=declined)]

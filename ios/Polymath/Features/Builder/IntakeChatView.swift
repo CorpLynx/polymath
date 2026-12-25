@@ -119,7 +119,7 @@ private struct MessageBubble: View {
             if !mine { Spacer(minLength: Spacing.xxl) }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(mine ? Text("You: \(message.text)") : Text("Polymath: \(message.text)"))
+        .accessibilityLabel(mine ? Text("You: \(message.text)") : Text("Eratos: \(message.text)"))
         .accessibilityIdentifier(mine ? "intake.user" : "intake.assistant")
     }
 }
@@ -184,7 +184,7 @@ private struct IntakeFailureCard: View {
         case .offline(let reason):
             reason + " " + String(localized: "Your answers so far are kept; retry when you're back online.")
         case .notConfigured:
-            String(localized: "Building a course needs your Polymath server. Add its address and token in Settings.")
+            String(localized: "Building a course needs your Eratos server. Add its address and token in Settings.")
         case .unauthorized:
             String(localized: "The server rejected this iPhone's token. It may have been revoked.")
         case .rateLimited(let until):

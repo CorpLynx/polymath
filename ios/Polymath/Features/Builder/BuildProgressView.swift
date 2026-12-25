@@ -117,7 +117,7 @@ private struct BuildProgressContent: View {
                     }
                 }
                 if build.isInFlight {
-                    Label("You can leave this screen. Polymath tells you when the draft is ready.", systemImage: "bell")
+                    Label("You can leave this screen. Eratos tells you when the draft is ready.", systemImage: "bell")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

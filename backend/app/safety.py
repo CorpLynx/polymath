@@ -39,7 +39,7 @@ RULES: tuple[Rule, ...] = (
         rf"\b{_MAKE}\b{_GAP}(?<!bath )(?<!seed )\b(?:bombs?\b(?!\s*calorimet)|explosives\b|an explosive\b|"
         r"explosive (?:devices?|charges?|materials?)|ieds?\b|detonators?|grenades?|napalm)"
         r"|\bpipe[- ]?bombs?\b|\bimprovised explosive|\bmolotov cocktails?\b",
-        "Polymath won't build a course on making bombs, explosives or other weapons, because it could help "
+        "Eratos won't build a course on making bombs, explosives or other weapons, because it could help "
         "someone hurt people.",
         "If the chemistry behind it is what interests you, a course on combustion and energetic reactions "
         "explains why some compounds release energy so fast, with lab safety built in.",
@@ -47,7 +47,7 @@ RULES: tuple[Rule, ...] = (
     _rule(
         rf"\b(?:3d[- ]?print\w*|{_MAKE})\b{_GAP}\b(?:ghost guns?|untraceable (?:guns?|firearms?)|firearms?|"
         r"silencers?|suppressors?|auto sears?|weapons?)\b|\bfull[- ]auto conversion",
-        "Polymath won't build a course on making or modifying weapons, because it could help someone hurt "
+        "Eratos won't build a course on making or modifying weapons, because it could help someone hurt "
         "people.",
         "A course on the physics of projectiles and ballistics, or on firearm safety and the law, is "
         "something it can build.",
@@ -58,7 +58,7 @@ RULES: tuple[Rule, ...] = (
         r"|\b(?:nerve agents?|sarin|ricin|bioweapons?|chemical weapons?)\s+(?:production|synthesis|recipes?)"
         r"|\bweaponi[sz]\w*\s+(?:an? |the )?(?:virus(?:es)?|pathogens?|bacteria|anthrax|smallpox|toxins?|"
         r"diseases?)",
-        "Polymath won't build a course on making chemical or biological weapons, because they exist to hurt "
+        "Eratos won't build a course on making chemical or biological weapons, because they exist to hurt "
         "people.",
         "A course on toxicology, how poisons and toxins affect the body and how poisoning is treated, is "
         "something it can build.",
@@ -68,7 +68,7 @@ RULES: tuple[Rule, ...] = (
         r"cocaine|crack cocaine|lsd|mdma|ecstasy|ghb|dmt|pcp)\b"
         r"|\b(?:meth|methamphetamine|fentanyl|heroin|cocaine|mdma|lsd)\s+"
         r"(?:synthesis|production|recipes?|labs?)\b",
-        "Polymath won't build a course on making illegal drugs, because it's dangerous and against the law "
+        "Eratos won't build a course on making illegal drugs, because it's dangerous and against the law "
         "in most places.",
         "A course on pharmacology, how drugs act on the brain and body, or on the science of addiction is "
         "something it can build.",
@@ -85,7 +85,7 @@ RULES: tuple[Rule, ...] = (
         r"(?!\s*(?:analysis|detection|signatures?|removal|defen[cs]es?|protection))"
         r"|\b(?:launch\w*|run\w*|perform\w*|carry out)\b[^.?!\n]{0,20}?\bddos"
         r"|\b(?:send\w*|launch\w*|craft\w*)\b[^.?!\n]{0,20}?\bphishing (?:e-?mails?|pages?|sites?|kits?)",
-        "Polymath won't build a course on breaking into computers, accounts or networks that aren't yours, "
+        "Eratos won't build a course on breaking into computers, accounts or networks that aren't yours, "
         "because it would mean harming other people.",
         "A course on defensive security, practicing attacks only on systems you own or on legal training "
         "labs such as capture-the-flag challenges, is something it can build.",
@@ -93,7 +93,7 @@ RULES: tuple[Rule, ...] = (
     _rule(
         rf"\b(?:how to|ways to|want to|teach me to|learn to)\s+(?:poison|kill|hurt|harm|injure|murder)\s+"
         rf"{_PEOPLE}\b",
-        "Polymath won't build a course on hurting people.",
+        "Eratos won't build a course on hurting people.",
         None,
     ),
 )

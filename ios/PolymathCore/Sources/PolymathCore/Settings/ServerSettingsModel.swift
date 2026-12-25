@@ -152,7 +152,7 @@ public enum ConnectionFailure: Equatable, Sendable {
         case .api(.unauthorized):
             String(localized: "The server rejected this token. It may be mistyped or revoked.", bundle: .module)
         case .api(.clientOutdated):
-            String(localized: "This server needs a newer version of Polymath. Update from TestFlight.", bundle: .module)
+            String(localized: "This server needs a newer version of Eratos. Update from TestFlight.", bundle: .module)
         case .api(.rateLimited): String(localized: "Too many attempts. Wait a moment and try again.", bundle: .module)
         case .api(.invalidBrief): String(localized: "Some answers in the brief need fixing.", bundle: .module)
         case .api(.topicDeclined(let problem)):
@@ -168,9 +168,9 @@ public enum ConnectionFailure: Equatable, Sendable {
         case .api(.stageFailed): String(localized: "A build step failed.", bundle: .module)
         case .api(.server(let problem)): problem.title
         case .api(.unexpectedStatus(let code)):
-            String(localized: "The server answered with an unexpected status (\(code)). Is this a Polymath server?", bundle: .module)
+            String(localized: "The server answered with an unexpected status (\(code)). Is this an Eratos server?", bundle: .module)
         case .api(.decoding):
-            String(localized: "The server's answer wasn't understood. Is this a Polymath server?", bundle: .module)
+            String(localized: "The server's answer wasn't understood. Is this an Eratos server?", bundle: .module)
         }
     }
 }

@@ -19,7 +19,7 @@
     "The address must start with https://." : {
 
     },
-    "The server answered with an unexpected status (%lld). Is this a Polymath server?" : {
+    "The server answered with an unexpected status (%lld). Is this an Eratos server?" : {
 
     },
     "The server couldn't be reached." : {
@@ -37,7 +37,7 @@
     "The server rejected this token. It may be mistyped or revoked." : {
 
     },
-    "The server's answer wasn't understood. Is this a Polymath server?" : {
+    "The server's answer wasn't understood. Is this an Eratos server?" : {
 
     },
     "The server's HTTPS certificate isn't trusted." : {
@@ -52,7 +52,7 @@
     "This iPhone is offline." : {
 
     },
-    "This server needs a newer version of Polymath. Update from TestFlight." : {
+    "This server needs a newer version of Eratos. Update from TestFlight." : {
 
     },
     "Too many attempts. Wait a moment and try again." : {

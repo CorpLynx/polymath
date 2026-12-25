@@ -209,7 +209,7 @@ struct TypingIndicator: View {
         .padding(.vertical, Spacing.m)
         .glassSurface(cornerRadius: Radius.card)
         .accessibilityElement()
-        .accessibilityLabel(Text("Polymath is writing"))
+        .accessibilityLabel(Text("Eratos is writing"))
         .accessibilityIdentifier("intake.typing")
     }
 }

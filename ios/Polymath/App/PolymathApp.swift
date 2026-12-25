@@ -114,7 +114,7 @@ enum LaunchResult {
             TestSeeds.apply(arguments, store: store)
             return .ready(store)
         } catch {
-            return .failed(String(localized: "Polymath couldn't open its data on this iPhone. Restart the app; if this keeps happening, reinstall it from TestFlight."))
+            return .failed(String(localized: "Eratos couldn't open its data on this iPhone. Restart the app; if this keeps happening, reinstall it from TestFlight."))
         }
     }
 }

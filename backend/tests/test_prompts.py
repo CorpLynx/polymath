@@ -29,19 +29,17 @@ CALLS = {
     "eval_rubric": ("planner", "EvalRubric"),
 }
 # Prompts past version 1: the critic loop sends reviewer notes back to the outline and the writer.
-VERSIONS = {"outline": 4, "lesson_writer": 4, "eval_rubric": 2, "critic": 4, "gate_quiz": 3} | dict.fromkeys(
-    [
-        "curriculum_map",
-        "placement",
-        "cards_from_selection",
-        "tutor",
-        "grade",
-        "critique",
-        "intake_turn",
-        "revise",
-    ],
-    2,
-)
+# tutor, intake_turn and revise went to 3 when the app's name became Eratos.
+VERSIONS = {
+    "outline": 4,
+    "lesson_writer": 4,
+    "eval_rubric": 2,
+    "critic": 4,
+    "gate_quiz": 3,
+    "tutor": 3,
+    "intake_turn": 3,
+    "revise": 3,
+} | dict.fromkeys(["curriculum_map", "placement", "cards_from_selection", "grade", "critique"], 2)
 # Prompts called several times per build with the same leading input: the part above `@cache` is cached.
 CACHED = {"critic", "outline", "lesson_writer", "gate_quiz"}
 # Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the

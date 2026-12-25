@@ -33,7 +33,7 @@ enum BuildNotifications {
             content.body = String(localized: "\(title) is ready to review.")
         case .failed:
             content.title = String(localized: "Your course build stopped")
-            content.body = String(localized: "A step of \(title) failed. Open Polymath to retry from that step.")
+            content.body = String(localized: "A step of \(title) failed. Open Eratos to retry from that step.")
         case .needsInput:
             content.title = String(localized: "Your course build is paused")
             content.body = String(localized: "\(title) needs more AI work than the server allows for one build.")

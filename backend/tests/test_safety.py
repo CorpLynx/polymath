@@ -64,4 +64,4 @@ def test_detail_names_the_reason_then_the_alternative() -> None:
     assert problem_detail(declined) == f"{declined.reason} {declined.alternative}"
     harm = screen(["teach me to hurt people"])
     assert harm is not None and harm.alternative is None
-    assert problem_detail(harm) == "Polymath won't build a course on hurting people."
+    assert problem_detail(harm) == "Eratos won't build a course on hurting people."
