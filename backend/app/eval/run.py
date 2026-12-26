@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date
 from pathlib import Path
@@ -29,6 +30,8 @@ from app.providers.structured import complete_structured
 from app.providers.usage import MeteredProvider, UsageMeter
 from app.schemas.course_package import CoursePackage, Lesson
 from app.schemas.evaluation import EvalRubric
+from app.schemas.jobs import STAGES as STAGE_ORDER
+from app.schemas.jobs import StageName
 from app.sources.base import SourceAdapter
 from app.sources.cache import MemoryCache
 
@@ -57,7 +60,12 @@ class CourseResult:
     rubric_cost_usd: float = 0
     repairs: int = 0
     cutoff_retries: int = 0
-    critic_rounds: list[dict[str, Any]] = field(default_factory=list)  # counts per review, no issue text
+    critic_rounds: list[dict[str, Any]] = field(default_factory=list)  # counts per review
+    # Every critic review's issues with their text (eval runs only; learner jobs keep counts only).
+    critic_issues: list[dict[str, Any]] = field(default_factory=list)
+    # Set for a replay run: the saved stages it started from and the first stage it ran again. Its costs
+    # cover only the stages it ran.
+    replay: dict[str, str] | None = None
 
     @property
     def passed(self) -> bool:
@@ -75,9 +83,47 @@ class EvalSetup:
     rubric: bool = False
     rubric_all: bool = False  # grade every written module 1 lesson, not just the sample lesson
     today: date = field(default_factory=date.today)
+    replay: Replay | None = None  # start from saved stages instead of building from the brief
 
 
-async def build(golden: Golden, setup: EvalSetup) -> tuple[CourseResult, CoursePackage | None]:
+class ReplayError(ValueError):
+    """The saved stages can't be replayed: missing, from another brief, or incomplete."""
+
+
+@dataclass(frozen=True)
+class Replay:
+    """A replay run: each course starts from `folder/<name>.json` (saved with --save-stages) and runs again
+    from `rerun_from` on, so two arms can be compared on the same curriculum, sources and outline."""
+
+    folder: Path
+    rerun_from: StageName
+
+
+def saved_stages(golden: Golden, replay: Replay) -> dict[str, Any]:
+    """The saved entries of the stages before `replay.rerun_from`, checked against the golden brief."""
+    path = replay.folder / f"{golden.name}.json"
+    if not path.is_file():
+        raise ReplayError(f"{path} doesn't exist; save stages with --save-stages first")
+    data = json.loads(path.read_text())
+    if data.get("brief") != golden.brief.model_dump(mode="json", by_alias=True):
+        raise ReplayError(f"{golden.name}: the golden brief changed since {path} was saved")
+    before = STAGE_ORDER[: STAGE_ORDER.index(replay.rerun_from)]
+    stages: dict[str, Any] = data.get("stages") or {}
+    if missing := [stage for stage in before if stage not in stages]:
+        raise ReplayError(f"{path} has no saved output for {', '.join(missing)}")
+    return {stage: stages[stage] for stage in before}
+
+
+def stages_file(golden: Golden, stages: dict[str, Any]) -> str:
+    """What --save-stages writes for one course: the brief (to check replays against) and every stage."""
+    return json.dumps({"brief": golden.brief.model_dump(mode="json", by_alias=True), "stages": stages})
+
+
+async def build(
+    golden: Golden, setup: EvalSetup
+) -> tuple[CourseResult, CoursePackage | None, dict[str, Any]]:
+    """Builds one golden brief (or replays it from saved stages). Returns the result, the package and every
+    stage's saved entry, the replayed ones included."""
     meter = UsageMeter.from_settings(setup.settings)
     job_id = f"eval-{golden.name}"
     recorder = RecordingProvider(setup.provider, job_id)
@@ -93,10 +139,13 @@ async def build(golden: Golden, setup: EvalSetup) -> tuple[CourseResult, CourseP
         verify_links=setup.network,
         today=setup.today,
         cache_warmup_seconds=CACHE_WARMUP_SECONDS if setup.network else 0.0,
+        review_log=[],
     )
+    saved = saved_stages(golden, setup.replay) if setup.replay is not None else {}
     store = MemoryStageStore()
     start = time.perf_counter()
-    status = await run_stages(ctx, store, STAGES, {}) or "cancelled"
+    status = await run_stages(ctx, store, STAGES, saved) or "cancelled"
+    stages = {**saved, **store.stages}
     result = CourseResult(
         name=golden.name,
         status=status,
@@ -114,8 +163,11 @@ async def build(golden: Golden, setup: EvalSetup) -> tuple[CourseResult, CourseP
     critic = ctx.outputs.get("critic")
     if isinstance(critic, dict):
         result.critic_rounds = list(critic.get("roundStats", []))
+    result.critic_issues = list(ctx.review_log or [])
+    if setup.replay is not None:
+        result.replay = {"from": str(setup.replay.folder), "rerunFrom": setup.replay.rerun_from}
     if store.package is None:
-        return result, None
+        return result, None, stages
     pkg = CoursePackage.model_validate(store.package)
     result.warnings = len(pkg.build_report.warnings)
     result.checks = await run_checks(
@@ -135,7 +187,7 @@ async def build(golden: Golden, setup: EvalSetup) -> tuple[CourseResult, CourseP
             result.rubric_lessons = scores
             result.rubric_mean = rubric_mean(list(scores.values()))
         result.rubric_cost_usd = summarize(job_id, grader.take(), models, searches).total.estimated_cost_usd
-    return result, pkg
+    return result, pkg, stages
 
 
 def rubric_mean(scores: list[dict[str, Any]]) -> dict[str, float]:
@@ -219,6 +271,10 @@ def compare(current: dict[str, Any], previous: dict[str, Any] | None) -> list[st
         ]
         if old.get("warnings") != course["warnings"]:
             changes.append(f"warnings {old.get('warnings')} -> {course['warnings']}")
+        old_from = (old.get("replay") or {}).get("rerunFrom", "brief")
+        new_from = (course.get("replay") or {}).get("rerunFrom", "brief")
+        if old_from != new_from:
+            changes.append(f"costs cover different stages (from {old_from} vs from {new_from})")
         old_cost, new_cost = old.get("cost_usd"), course.get("cost_usd")
         if old_cost and new_cost is not None and old_cost != new_cost:
             change = (new_cost - old_cost) / old_cost * 100
@@ -258,6 +314,10 @@ def summary(results: list[CourseResult]) -> list[str]:
             f"     cost ${r.cost_usd:.2f} ({stages}); {r.repairs} repairs, {r.cutoff_retries} cut-off retries"
             + (f"; grading ${r.rubric_cost_usd:.2f}" if r.rubric_cost_usd else "")
         )
+        if r.critic_issues:
+            issues = [i for review in r.critic_issues for i in review["issues"]]
+            kinds = ", ".join(f"{k} {n}" for k, n in Counter(i["kind"] for i in issues).most_common())
+            lines.append(f"     critic: {len(issues)} issues over {len(r.critic_issues)} reviews ({kinds})")
         if r.failure:
             lines.append(f"     {r.failure}")
         lines += [f"     {c.outcome:4} {c.name}: {c.detail}" for c in r.checks]

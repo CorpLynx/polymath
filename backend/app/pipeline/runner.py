@@ -106,9 +106,11 @@ class StageStore(Protocol):
 
 @dataclass
 class MemoryStageStore:
-    """Keeps a build's outcome in memory (the eval harness): the package, or the failed stage and reason."""
+    """Keeps a build's outcome in memory (the eval harness): the package, or the failed stage and reason, and
+    each finished stage's saved entry (for replay runs)."""
 
     messages: list[tuple[StageName, str]] = field(default_factory=list)
+    stages: dict[str, Any] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     package: dict[str, Any] | None = None
     failed: tuple[StageName, str] | None = None
@@ -124,6 +126,7 @@ class MemoryStageStore:
     ) -> bool:
         self.warnings += result.warnings
         self.tokens = tokens
+        self.stages[stage] = saved
         return True
 
     async def succeed(self, package: dict[str, Any], tokens: tuple[int, int]) -> bool:

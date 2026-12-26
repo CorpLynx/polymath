@@ -66,8 +66,7 @@ load can unload the model another lab client is using.
 ## Phase 4: Comparison and use
 
 - [ ] 6. Replay runs
-- [ ] 6.1 `app.eval run --save-stages`, `--resume-from`, `--rerun-from`, `--profile`; test that a
-  replay reruns only the chosen stages
+- [ ] 6.1 `app.eval run --profile` (replay runs were built in build-cost-reduction task 14)
   - _Requirements: 7.1, 7.2_
 - [ ] 6.2 `local-smoke` profile: local model for prompts that fit, FakeProvider for the rest, eval
   only; run it once to check the prompts end to end

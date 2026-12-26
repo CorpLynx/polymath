@@ -358,3 +358,34 @@ that new features don't bring back the costs this spec removes.
 
 3. The per-prompt cost report SHALL show each prompt's system text size, so the text the security
    spec adds is visible next to its cost.
+
+## Requirement 13: Replay runs
+
+**User story:** As the server owner, I want comparison runs to start from saved stages, so that two
+arms are compared on the same curriculum, sources and outline and only the stages under test are paid
+for again.
+
+### Acceptance criteria
+
+1. `app.eval run --save-stages` SHALL save, for each course, the golden brief and every stage's saved
+   output in `<stem>-stages/<course>.json`.
+2. `app.eval run --resume-from <folder> --rerun-from <stage>` SHALL start each course from the saved
+   outputs of the stages before `<stage>` and run the rest.
+3. A replay SHALL be refused, with a plain reason, when the saved file is missing, was saved for a
+   different golden brief, or lacks an earlier stage. The two options SHALL only be accepted together.
+4. A replay's results SHALL record where it started, and its costs SHALL cover only the stages it ran.
+   The comparison SHALL say so when two runs' costs cover different stages.
+5. A replay run with `--save-stages` SHALL save the replayed stages too, so its folder can be replayed
+   again.
+
+## Requirement 14: The critic's issue text in eval runs
+
+**User story:** As the developer, I want eval runs to keep what the critic said, so that I can see
+which problems cause rounds and move the ones a program can catch into the validator.
+
+### Acceptance criteria
+
+1. Eval runs SHALL keep every critic review's issues with their text, round and prompt in the results.
+   Real builds SHALL keep counts only, as Requirement 1.3 says.
+2. `python -m app.eval issues <results> [--kind <kind>]` SHALL list them.
+3. The eval summary SHALL show, per course, how many issues the critic raised and of which kinds.

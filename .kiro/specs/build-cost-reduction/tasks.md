@@ -63,7 +63,8 @@ their cost in `DECISIONS.md` with the result.
   - _Requirements: 3.5, 3.6_
 
 - [ ] 4. Format checks
-- [ ] 4.1 Collect critic `format` issues from the baseline run; add a validator rule for each one a
+- [ ] 4.1 Collect critic `format` issues from the next comparison run (eval runs keep issue text since
+  task 15; list them with `app.eval issues <results> --kind format`); add a validator rule for each one a
   program can detect
   - _Requirements: 5.1_
 - [ ] 4.2 Critic prompt lists the rules the validator enforces (version up)
@@ -160,3 +161,12 @@ Task 12 can be done any time after task 1. Task 13 goes with the other specs' ta
   - _Requirements: 12.3_
 - [ ] 13.4 Count early unenrolls in the Task 10.1 measurement
   - _Requirements: 9.1_
+
+## Phase 6: Comparison tools
+
+- [x] 14. Replay runs: `--save-stages`, `--resume-from`, `--rerun-from`; refused for a missing file, a
+  changed brief or a missing stage; replay recorded in results and noted in comparisons
+  - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5_
+- [x] 15. Critic issue text in eval runs only (`ctx.review_log`), `app.eval issues`, issue kinds in the
+  summary; a test that real builds keep no issue text
+  - _Requirements: 14.1, 14.2, 14.3_

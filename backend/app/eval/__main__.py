@@ -5,6 +5,11 @@
     python -m app.eval run --provider anthropic --rubric --only photography writing-poetry
     python -m app.eval run --rubric all --only intro-chemistry beginner-latin quantum-cryptography \
         writing-poetry                         the cost comparison set, grading every module 1 lesson
+    python -m app.eval run --save-stages ...   also save every stage's output, for replay runs
+    python -m app.eval run --resume-from eval/results/<date>-<label>-stages --rerun-from write_module ...
+                                               start from saved stages and run only lesson writing onward
+    python -m app.eval issues eval/results/<file>.json --kind format
+                                               list the critic's issues in a results file
     python -m app.eval style --runs 5          the real critic on the style fixtures, five times each
 
 Results go to backend/eval/results/<date>[-<label>].json (or --out) and are compared with the previous run.
@@ -26,12 +31,24 @@ import httpx
 
 from app.config import Settings
 from app.eval.golden import by_name
-from app.eval.run import RESULTS_DIR, EvalSetup, build, compare, previous_results, summary, to_json
+from app.eval.run import (
+    RESULTS_DIR,
+    EvalSetup,
+    Replay,
+    ReplayError,
+    build,
+    compare,
+    previous_results,
+    stages_file,
+    summary,
+    to_json,
+)
 from app.eval.style import FIXTURES, run_style_eval, style_json, style_summary
 from app.logs import configure_logging
 from app.providers.base import LLMProvider
 from app.providers.fake import FakeProvider
 from app.providers.registry import ProviderRegistry
+from app.schemas.jobs import STAGES as STAGE_ORDER
 from app.sources import adapters_for
 from app.sources.base import SourceAdapter
 from app.sources.fixed import FixedSourcesAdapter
@@ -54,6 +71,20 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
     run.add_argument("--label", help="added to the results file name: <date>-<label>.json")
     run.add_argument("--save-packages", action="store_true", help="also save each course package")
+    run.add_argument(
+        "--save-stages", action="store_true", help="also save every stage's output, for replay runs"
+    )
+    run.add_argument(
+        "--resume-from", type=Path, metavar="FOLDER", help="a <stem>-stages folder saved with --save-stages"
+    )
+    run.add_argument(
+        "--rerun-from",
+        choices=[s for s in STAGE_ORDER if s != "brief"],
+        help="with --resume-from: the first stage to run again (earlier stages come from the folder)",
+    )
+    issues = sub.add_parser("issues", help="list the critic's issues in a results file")
+    issues.add_argument("results", type=Path, help="a results file from `run`")
+    issues.add_argument("--kind", help="only issues of this kind, e.g. format")
     style = sub.add_parser("style", help="run the critic on the style fixtures (eval/fixtures)")
     style.add_argument("--runs", type=int, default=5, help="critic runs per fixture")
     style.add_argument("--provider", help="provider name (default: the server's default provider)")
@@ -96,7 +127,28 @@ def _refuse(request: httpx.Request) -> httpx.Response:
     raise RuntimeError(f"--no-network run tried to fetch {request.url}")
 
 
+def _issues(args: argparse.Namespace) -> int:
+    data = json.loads(args.results.read_text())
+    shown = 0
+    for course in data.get("courses", []):
+        for review in course.get("critic_issues") or []:
+            for issue in review["issues"]:
+                if args.kind and issue["kind"] != args.kind:
+                    continue
+                shown += 1
+                print(
+                    f"{course['name']} round {review['round']} ({review['prompt']}) {issue['itemId']} "
+                    f"[{issue['kind']}, {issue['severity']}, {issue['part']}]\n"
+                    f"    problem: {issue['problem']}\n    fix: {issue['fix']}"
+                )
+    print(f"{shown} issues")
+    return 0
+
+
 async def _run(args: argparse.Namespace) -> int:
+    if (args.resume_from is None) != (args.rerun_from is None):
+        print("--resume-from and --rerun-from go together.", file=sys.stderr)
+        return 2
     settings = eval_settings()
     configure_logging("warning")
     adapters: list[SourceAdapter]
@@ -124,6 +176,7 @@ async def _run(args: argparse.Namespace) -> int:
         mock_content=args.no_network,
         rubric=args.rubric is not None,
         rubric_all=args.rubric == "all",
+        replay=Replay(args.resume_from, args.rerun_from) if args.resume_from is not None else None,
     )
     results = []
     stem = date.today().isoformat() + (f"-{args.label}" if args.label else "")
@@ -131,8 +184,16 @@ async def _run(args: argparse.Namespace) -> int:
     async with http:
         for golden in by_name(args.only):
             print(f"building {golden.name} ...", flush=True)
-            result, pkg = await build(golden, setup)
+            try:
+                result, pkg, stages = await build(golden, setup)
+            except ReplayError as exc:
+                print(f"Can't replay: {exc}", file=sys.stderr)
+                return 2
             results.append(result)
+            if args.save_stages:
+                folder = args.out / f"{stem}-stages"
+                folder.mkdir(exist_ok=True)
+                (folder / f"{golden.name}.json").write_text(stages_file(golden, stages))
             if args.save_packages and pkg is not None:
                 folder = args.out / f"{stem}-packages"
                 folder.mkdir(exist_ok=True)
@@ -147,6 +208,8 @@ async def _run(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "issues":
+        return _issues(args)
     return asyncio.run(_style(args) if args.command == "style" else _run(args))
 
 

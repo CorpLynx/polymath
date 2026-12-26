@@ -210,6 +210,15 @@ async def _run(ctx: BuildContext) -> StageResult:
         stats.append(count_round(ctx.round, report, outline))
         stats[-1].scope = "full" if previous is None else "changes"
         stats[-1].resolved = len(report.resolved) if isinstance(report, CriticFollowUpReport) else 0
+        if ctx.review_log is not None:
+            ctx.review_log.append(
+                {
+                    "round": ctx.round,
+                    "prompt": "critic" if previous is None else "critic_followup",
+                    "issues": [issue.model_dump(mode="json", by_alias=True) for issue in report.issues],
+                    "resolved": report.resolved if isinstance(report, CriticFollowUpReport) else [],
+                }
+            )
         blocking = report.blocking()
         previous = Reviewed(content=content, issues=blocking)
         if not blocking:

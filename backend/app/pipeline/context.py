@@ -122,6 +122,9 @@ class BuildContext:
     cache_warmup_seconds: float = 0.0
     # Validated replies of the running stage, reused when it's retried (a database store for worker builds).
     calls: CallStore = field(default_factory=MemoryCallStore)
+    # Eval runs only: every critic review's issues, with their text. None in real builds, so learner jobs
+    # keep counts only (CriticOutput.round_stats).
+    review_log: list[dict[str, Any]] | None = None
 
     def output[T: BaseModel](self, stage: StageName, model: type[T]) -> T:
         if stage not in self.outputs:

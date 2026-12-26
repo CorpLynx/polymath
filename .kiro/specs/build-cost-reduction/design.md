@@ -161,6 +161,12 @@ The edit job, Revise, later-module jobs, video swaps and resumed jobs all go thr
 batch functions. Requirement 12.1 lists who uses which. Each new prompt is in the per-prompt cost
 report from the start, so its cost is measured the same way as the build's.
 
+### D9: Replay runs and issue text are eval features
+
+Replays reuse the runner's existing resume path (`run_stages` with saved entries), so they add no new
+code to the pipeline. The critic writes issue text to `BuildContext.review_log` only when the eval
+harness sets it; real builds leave it None and keep counts only.
+
 ### D8: The optional requirements wait for data
 
 Requirement 9 changes what the learner sees in Review, and Requirement 10 changes what the critic

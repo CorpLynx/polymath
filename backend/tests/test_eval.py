@@ -134,3 +134,92 @@ def test_compare_shows_cost_and_rubric_mean_changes() -> None:
     )
     lines = compare({"courses": [course]}, {"date": "d", "provider": "p", "courses": [old]})
     assert lines[1] == "  a: cost $4.15 -> $2.50 (-40%), outline $0.80 -> $0.40, mean accuracy 4.2 -> 4.1"
+
+
+def test_a_replay_reuses_saved_stages_and_runs_only_the_rest(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    first = tmp_path / "first"
+    assert (
+        main(
+            [
+                "run",
+                "--no-network",
+                "--only",
+                "intro-chemistry",
+                "--save-stages",
+                "--label",
+                "a",
+                "--out",
+                str(first),
+            ]
+        )
+        == 0
+    )
+    (stages_dir,) = first.glob("*-stages")
+    saved = json.loads((stages_dir / "intro-chemistry.json").read_text())
+    assert list(saved["stages"]) == [
+        "brief",
+        "curriculum_map",
+        "discover_sources",
+        "verify_rank",
+        "outline",
+        "write_module",
+        "critic",
+    ]
+    second = tmp_path / "second"
+    args = [
+        "run",
+        "--no-network",
+        "--only",
+        "intro-chemistry",
+        "--resume-from",
+        str(stages_dir),
+        "--rerun-from",
+        "critic",
+        "--save-stages",
+        "--label",
+        "b",
+        "--out",
+        str(second),
+    ]
+    assert main(args) == 0
+    (report,) = [json.loads(p.read_text()) for p in second.glob("*-b.json")]
+    (course,) = report["courses"]
+    assert course["replay"]["rerunFrom"] == "critic"
+    assert set(course["cost_by_stage"]) == {"critic"}  # only the critic made model calls
+    replayed = json.loads(next(second.glob("*-stages")).joinpath("intro-chemistry.json").read_text())
+    for stage in ("brief", "curriculum_map", "discover_sources", "verify_rank", "outline", "write_module"):
+        assert replayed["stages"][stage] == saved["stages"][stage]  # the earlier stages are the saved ones
+    # A changed brief or a missing stage can't be replayed.
+    saved["brief"]["topic"] = "Something else"
+    (stages_dir / "intro-chemistry.json").write_text(json.dumps(saved))
+    assert main(args) == 2
+    assert "the golden brief changed" in capsys.readouterr().err
+    assert main(["run", "--no-network", "--resume-from", str(stages_dir)]) == 2
+
+
+def test_eval_runs_keep_the_critics_issues_and_list_them(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["run", "--no-network", "--only", "intro-chemistry", "--out", str(tmp_path)]) == 0
+    (saved,) = tmp_path.glob("*.json")
+    report = json.loads(saved.read_text())
+    (course,) = report["courses"]
+    assert course["critic_issues"][0]["round"] == 1 and course["critic_issues"][0]["prompt"] == "critic"
+    issue = {
+        "itemId": "m1-l2",
+        "severity": "major",
+        "kind": "format",
+        "part": "body",
+        "problem": "A check block has no answer.",
+        "fix": "Add the answer.",
+    }
+    course["critic_issues"] = [{"round": 1, "prompt": "critic", "issues": [issue], "resolved": []}]
+    saved.write_text(json.dumps(report))
+    capsys.readouterr()
+    assert main(["issues", str(saved), "--kind", "format"]) == 0
+    out = capsys.readouterr().out
+    assert "intro-chemistry round 1 (critic) m1-l2 [format, major, body]" in out and "1 issues" in out
+    assert main(["issues", str(saved), "--kind", "style"]) == 0
+    assert "0 issues" in capsys.readouterr().out

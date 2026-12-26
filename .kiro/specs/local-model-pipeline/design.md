@@ -68,7 +68,7 @@ the last one does.
 Because local lessons run one after another, `write_module` keeps its parallelism setting for Claude
 and uses 1 for local prompts, so that no lesson ties up a worker slot just waiting.
 
-### D5: Replay runs make every comparison fairer and cheaper
+### D5: Replay runs make every comparison fairer and cheaper (built in build-cost-reduction, Requirement 13)
 
 Today each eval arm rebuilds the whole course, so arms differ in their curriculum, sources and
 outline as well as in the change being tested, and pay for those stages every time. With

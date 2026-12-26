@@ -190,9 +190,8 @@ prompt before learners get its output, so that saving money doesn't cost course 
 
 ### Acceptance criteria
 
-1. `app.eval run` SHALL accept `--save-stages`, which saves every stage's output with the results,
-   and `--resume-from <results>` with `--rerun-from <stage>`, which starts each build from the saved
-   outputs before that stage. A replay run SHALL change only the stages from `--rerun-from` on.
+1. Comparisons SHALL use replay runs (`--save-stages`, `--resume-from`, `--rerun-from`), built in the
+   build-cost-reduction spec, Requirement 13.
 2. `app.eval run` SHALL accept `--profile <name>`.
 3. A local arm SHALL be compared with a Claude arm on the same saved stage outputs (a replay from
    `write_module`), on the build-cost-reduction comparison set, with every module 1 lesson graded by

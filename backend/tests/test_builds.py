@@ -4,6 +4,7 @@ package they produce."""
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from pathlib import Path
@@ -456,3 +457,21 @@ async def test_a_retried_stage_reuses_the_calls_that_already_succeeded(
     async with h.sessionmaker() as session:
         left = await session.scalar(select(func.count()).select_from(JobCall).where(JobCall.job_id == job_id))
     assert left == 0  # each stage's saved calls are deleted once its output is saved
+
+
+async def test_real_builds_keep_issue_counts_but_never_the_issue_text(h: Harness) -> None:
+    issue = {
+        "itemId": "m1-l2-q1",
+        "severity": "major",
+        "kind": "quiz",
+        "problem": "Two options are defensible.",
+        "fix": "Make the distractor clearly wrong.",
+    }
+    h.provider.script["critic"] = [{"issues": [issue], "summary": "one problem"}]
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    async with h.sessionmaker() as session:
+        job = await session.get(Job, job_id)
+        assert job is not None
+        saved = json.dumps(job.stage_outputs["critic"])
+    assert "roundStats" in saved and "Two options are defensible." not in saved
