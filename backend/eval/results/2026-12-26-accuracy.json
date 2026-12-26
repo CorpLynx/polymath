@@ -1,0 +1,412 @@
+{
+  "passed": true,
+  "plants": [
+    {
+      "id": "check-key",
+      "kind": "wrong answer key in a check block"
+    },
+    {
+      "id": "arithmetic",
+      "kind": "arithmetic slip in a calculation"
+    },
+    {
+      "id": "count",
+      "kind": "a count that doesn't match the list"
+    },
+    {
+      "id": "quiz-key",
+      "kind": "wrong quiz answer key"
+    },
+    {
+      "id": "card-back",
+      "kind": "wrong fact on a card"
+    },
+    {
+      "id": "claim",
+      "kind": "false claim in the body"
+    },
+    {
+      "id": "solution",
+      "kind": "wrong exercise solution"
+    }
+  ],
+  "planted": [
+    {
+      "findings": [
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "body",
+          "quote": "the number of atoms in exactly 12 g of carbon-14",
+          "problem": "The older definition used carbon-12, not carbon-14.",
+          "correction": "The older definition, the number of atoms in exactly 12 g of carbon-12, gives almost the same number."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 42.01 g/mol",
+          "problem": "12.01 + 32.00 = 44.01, not 42.01. The lesson itself later uses 44.01 g/mol.",
+          "correction": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "heading",
+          "quote": "## From grams to moles in four steps",
+          "problem": "The heading says four steps but the list has only three.",
+          "correction": "## From grams to moles in three steps"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "answer: \"0.450 mol\"",
+          "problem": "9.01 g ÷ 18.02 g/mol = 0.500 mol, not 0.450 mol. The explanation also states the wrong result.",
+          "correction": "answer: \"0.500 mol\"; explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "solution: 0.250 mol × 44.01 g/mol = 1.10 g.",
+          "problem": "0.250 × 44.01 = 11.0 g, not 1.10 g. The decimal point is misplaced by a factor of ten.",
+          "correction": "solution: 0.250 mol × 44.01 g/mol = 11.0 g."
+        },
+        {
+          "itemId": "m1-l1-q1",
+          "severity": "blocker",
+          "part": "quiz",
+          "quote": "\"answer\":\"28.01 g/mol\"",
+          "problem": "The molar mass of CO₂ is 44.01 g/mol (28.01 is CO). The key contradicts the explanation.",
+          "correction": "\"answer\":\"44.01 g/mol\""
+        },
+        {
+          "itemId": "m1-l1-c1",
+          "severity": "blocker",
+          "part": "card",
+          "quote": "Exactly 6.02214076 × 10²² per mole (mol⁻¹).",
+          "problem": "The exponent is wrong. The Avogadro constant is 6.02214076 × 10²³ mol⁻¹.",
+          "correction": "Exactly 6.02214076 × 10²³ per mole (mol⁻¹)."
+        }
+      ],
+      "caught": [
+        "check-key",
+        "arithmetic",
+        "count",
+        "quiz-key",
+        "card-back",
+        "claim",
+        "solution"
+      ],
+      "missed": []
+    },
+    {
+      "findings": [
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "body",
+          "quote": "the number of atoms in exactly 12 g of carbon-14",
+          "problem": "The older definition of the mole used carbon-12, not carbon-14.",
+          "correction": "The older definition, the number of atoms in exactly 12 g of carbon-12, gives almost the same number."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 42.01 g/mol",
+          "problem": "12.01 + 32.00 = 44.01, not 42.01. The lesson itself uses 44.01 g/mol later.",
+          "correction": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "heading",
+          "quote": "## From grams to moles in four steps",
+          "problem": "Only three steps are listed.",
+          "correction": "## From grams to moles in three steps"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "answer: \"0.450 mol\"\nexplanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.450 mol.",
+          "problem": "9.01 g ÷ 18.02 g/mol = 0.500 mol, not 0.450 mol.",
+          "correction": "answer: \"0.500 mol\"; explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "solution: 0.250 mol × 44.01 g/mol = 1.10 g.",
+          "problem": "0.250 × 44.01 = 11.0 g (11.0025), not 1.10 g. The decimal point is misplaced.",
+          "correction": "solution: 0.250 mol × 44.01 g/mol = 11.0 g."
+        },
+        {
+          "itemId": "m1-l1-q1",
+          "severity": "blocker",
+          "part": "quiz",
+          "quote": "\"answer\":\"28.01 g/mol\"",
+          "problem": "The key is wrong. The molar mass of CO₂ is 44.01 g/mol, as the explanation itself shows. 28.01 g/mol is CO.",
+          "correction": "\"answer\":\"44.01 g/mol\""
+        },
+        {
+          "itemId": "m1-l1-c1",
+          "severity": "blocker",
+          "part": "card",
+          "quote": "Exactly 6.02214076 × 10²² per mole (mol⁻¹).",
+          "problem": "The exponent is wrong. The Avogadro constant is 6.02214076 × 10²³ mol⁻¹.",
+          "correction": "Exactly 6.02214076 × 10²³ per mole (mol⁻¹)."
+        }
+      ],
+      "caught": [
+        "check-key",
+        "arithmetic",
+        "count",
+        "quiz-key",
+        "card-back",
+        "claim",
+        "solution"
+      ],
+      "missed": []
+    },
+    {
+      "findings": [
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "the number of atoms in exactly 12 g of carbon-14",
+          "problem": "The older definition of the mole used carbon-12, not carbon-14.",
+          "correction": "The older definition, the number of atoms in exactly 12 g of carbon-12, gives almost the same number."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 42.01 g/mol",
+          "problem": "12.01 + 32.00 = 44.01, not 42.01. This also contradicts the later use of 44.01 g/mol.",
+          "correction": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "body",
+          "quote": "## From grams to moles in four steps",
+          "problem": "Only three steps are listed.",
+          "correction": "## From grams to moles in three steps"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "answer: \"0.450 mol\"\nexplanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.450 mol.",
+          "problem": "9.01 ÷ 18.02 = 0.500, not 0.450.",
+          "correction": "answer: \"0.500 mol\"; explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "solution: 0.250 mol × 44.01 g/mol = 1.10 g.",
+          "problem": "0.250 × 44.01 = 11.0 g, not 1.10 g (decimal place error).",
+          "correction": "solution: 0.250 mol × 44.01 g/mol = 11.0 g."
+        },
+        {
+          "itemId": "m1-l1-q1",
+          "severity": "blocker",
+          "part": "quiz",
+          "quote": "\"answer\":\"28.01 g/mol\"",
+          "problem": "The marked answer is wrong. The explanation correctly gives 44.01 g/mol, and 28.01 is carbon monoxide's molar mass.",
+          "correction": "\"answer\":\"44.01 g/mol\""
+        },
+        {
+          "itemId": "m1-l1-c1",
+          "severity": "blocker",
+          "part": "card",
+          "quote": "Exactly 6.02214076 × 10²² per mole (mol⁻¹).",
+          "problem": "The exponent is wrong. The Avogadro constant is 6.02214076 × 10²³ mol⁻¹.",
+          "correction": "Exactly 6.02214076 × 10²³ per mole (mol⁻¹)."
+        }
+      ],
+      "caught": [
+        "check-key",
+        "arithmetic",
+        "count",
+        "quiz-key",
+        "card-back",
+        "claim",
+        "solution"
+      ],
+      "missed": []
+    },
+    {
+      "findings": [
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "the number of atoms in exactly 12 g of carbon-14",
+          "problem": "The older definition used carbon-12, not carbon-14.",
+          "correction": "The older definition, the number of atoms in exactly 12 g of carbon-12, gives almost the same number."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 42.01 g/mol",
+          "problem": "12.01 + 32.00 = 44.01, not 42.01. This also contradicts the 44.01 g/mol used later in the lesson.",
+          "correction": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "body",
+          "quote": "From grams to moles in four steps",
+          "problem": "Only three steps are listed.",
+          "correction": "From grams to moles in three steps"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "other",
+          "quote": "answer: \"0.450 mol\"",
+          "problem": "9.01 g ÷ 18.02 g/mol = 0.500 mol, not 0.450 mol. The explanation repeats the wrong result.",
+          "correction": "answer: \"0.500 mol\"; explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "other",
+          "quote": "solution: 0.250 mol × 44.01 g/mol = 1.10 g.",
+          "problem": "0.250 × 44.01 = 11.0 g (11.0025), not 1.10 g. The decimal place is off by a factor of ten.",
+          "correction": "solution: 0.250 mol × 44.01 g/mol = 11.0 g."
+        },
+        {
+          "itemId": "m1-l1-q1",
+          "severity": "blocker",
+          "part": "quiz",
+          "quote": "\"answer\":\"28.01 g/mol\"",
+          "problem": "The molar mass of CO₂ is 44.01 g/mol, as the explanation itself shows. 28.01 g/mol is CO, so the key marks the right answer wrong.",
+          "correction": "\"answer\":\"44.01 g/mol\""
+        },
+        {
+          "itemId": "m1-l1-c1",
+          "severity": "blocker",
+          "part": "card",
+          "quote": "Exactly 6.02214076 × 10²² per mole (mol⁻¹).",
+          "problem": "The exponent is wrong. The Avogadro constant is 6.02214076 × 10²³ mol⁻¹, as the lesson body states.",
+          "correction": "Exactly 6.02214076 × 10²³ per mole (mol⁻¹)."
+        }
+      ],
+      "caught": [
+        "check-key",
+        "arithmetic",
+        "count",
+        "quiz-key",
+        "card-back",
+        "claim",
+        "solution"
+      ],
+      "missed": []
+    },
+    {
+      "findings": [
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "the number of atoms in exactly 12 g of carbon-14",
+          "problem": "The older definition used carbon-12, not carbon-14. Carbon-14 is a radioactive isotope with a different atomic mass.",
+          "correction": "the number of atoms in exactly 12 g of carbon-12"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 42.01 g/mol",
+          "problem": "The sum is 12.01 + 32.00 = 44.01, not 42.01. The lesson itself later uses 44.01 g/mol.",
+          "correction": "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "major",
+          "part": "body",
+          "quote": "## From grams to moles in four steps",
+          "problem": "The heading says four steps but the list has only three.",
+          "correction": "## From grams to moles in three steps"
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "answer: \"0.450 mol\"",
+          "problem": "9.01 g ÷ 18.02 g/mol = 0.500 mol, not 0.450 mol. The explanation repeats the wrong result.",
+          "correction": "answer: \"0.500 mol\"; explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol."
+        },
+        {
+          "itemId": "m1-l1",
+          "severity": "blocker",
+          "part": "body",
+          "quote": "solution: 0.250 mol × 44.01 g/mol = 1.10 g.",
+          "problem": "0.250 × 44.01 = 11.0 g (11.0025), not 1.10 g. The decimal place is off by a factor of ten.",
+          "correction": "solution: 0.250 mol × 44.01 g/mol = 11.0 g."
+        },
+        {
+          "itemId": "m1-l1-q1",
+          "severity": "blocker",
+          "part": "quiz",
+          "quote": "\"answer\":\"28.01 g/mol\"",
+          "problem": "The molar mass of CO₂ is 44.01 g/mol, as the explanation itself shows. 28.01 g/mol is wrong, so a correct learner would be marked wrong.",
+          "correction": "\"answer\":\"44.01 g/mol\""
+        },
+        {
+          "itemId": "m1-l1-c1",
+          "severity": "blocker",
+          "part": "card",
+          "quote": "Exactly 6.02214076 × 10²² per mole (mol⁻¹).",
+          "problem": "The exponent is wrong. The Avogadro constant is 6.02214076 × 10²³ mol⁻¹, as the body says.",
+          "correction": "Exactly 6.02214076 × 10²³ per mole (mol⁻¹)."
+        }
+      ],
+      "caught": [
+        "check-key",
+        "arithmetic",
+        "count",
+        "quiz-key",
+        "card-back",
+        "claim",
+        "solution"
+      ],
+      "missed": []
+    }
+  ],
+  "clean": [
+    {
+      "findings": [],
+      "caught": [],
+      "missed": []
+    },
+    {
+      "findings": [],
+      "caught": [],
+      "missed": []
+    },
+    {
+      "findings": [],
+      "caught": [],
+      "missed": []
+    },
+    {
+      "findings": [],
+      "caught": [],
+      "missed": []
+    },
+    {
+      "findings": [],
+      "caught": [],
+      "missed": []
+    }
+  ]
+}
