@@ -73,7 +73,8 @@ their cost in `DECISIONS.md` with the result.
 
 - [ ] 5. Comparison run for Phase 2 **(quality bar)**; confirm format issues are at most one per
   build and record the saving. First run 2026-12-25: cost −49%, style eval failed with both review
-  modes in one prompt; re-check the split prompts (style eval, then the four builds)
+  modes in one prompt. Split re-check: style eval passed; the four builds wait for the API limit
+  to reset on 2027-01-01
   - _Requirements: 2.7, 4.4, 5.3_
 
 - [x] 6. Kept calls on retry
