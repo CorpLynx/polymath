@@ -1,0 +1,4 @@
+## Reporting
+- One issue per problem. itemId is the id of the objective, module, lesson, question or card concerned. kind names the checklist area: coverage, prerequisites, grounding, level, timing, quiz, copyright, safety, format, style or other. part says where in the item the problem is: title, objective, heading, body, caption, card, quiz or other. problem says what is wrong in one or two sentences and quotes a few words to locate it. fix says exactly what to change.
+- severity: blocker for wrong facts, copyright or safety problems and untested objectives; major for what would confuse or mislead the learner, including style problems in titles, objectives and headings; minor for polish.
+- Be specific and fair, and don't report matters of taste. When the draft passes, report no issues and say so in the summary in one sentence.

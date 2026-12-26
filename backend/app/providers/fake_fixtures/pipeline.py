@@ -595,5 +595,13 @@ def outline_revision(req: CompletionRequest) -> dict[str, Any]:
     return {"ops": ops, "rewordedObjectives": [], "title": None}
 
 
+def critic_followup(req: CompletionRequest) -> dict[str, Any]:
+    """Every earlier issue fixed, nothing new."""
+    raw = _plain(req.inputs)
+    inputs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+    refs = [_text(_as_dict(i).get("ref"), "") for i in _as_list(inputs.get("previous_issues"))]
+    return {"issues": [], "summary": "The fixes hold; no new problems.", "resolved": [r for r in refs if r]}
+
+
 def critic(req: CompletionRequest) -> dict[str, Any]:
     return {"issues": [], "summary": "The draft teaches and gates every objective; no blocking problems."}

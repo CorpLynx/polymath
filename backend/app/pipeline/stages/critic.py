@@ -20,7 +20,7 @@ from app.pipeline.stages.package import assemble
 from app.pipeline.stages.verify_rank import Verified
 from app.pipeline.stages.write_module import ModuleContent, write_module
 from app.schemas.base import APIModel
-from app.schemas.pipeline import CriticIssue, CriticReport, ObjectiveGraph, Outline
+from app.schemas.pipeline import CriticFollowUpReport, CriticIssue, CriticReport, ObjectiveGraph, Outline
 
 MAX_ROUNDS = 2
 MAX_LEFTOVER_WARNINGS = 10
@@ -146,47 +146,43 @@ def note(issue: CriticIssue) -> str:
 async def review(
     ctx: BuildContext, outline: Outline, content: ModuleContent, previous: Reviewed | None = None
 ) -> CriticReport:
-    """The first review reads the whole draft. A follow-up review (`previous` set) reads the whole outline,
-    the earlier issues, and only the lessons and gate that were rewritten since or that an earlier issue is
-    about (a rewrite can be rejected and leave a lesson as it was), and reports which issues are fixed."""
+    """The first review (the `critic` prompt) reads the whole draft. A follow-up review
+    (`critic_followup`, when `previous` is set) reads the whole outline, the earlier issues, and only the
+    lessons and gate that were rewritten since or that an earlier issue is about (a rewrite can be rejected
+    and leave a lesson as it was), and reports which issues are fixed. They're separate prompts so the first
+    review's text is the one the style eval and earlier builds measured."""
     b = ctx.output("brief", BriefOutput)
     graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
     verified = ctx.output("verify_rank", Verified)
     pkg = assemble(ctx, outline, content)
     lessons, gate = pkg.modules[0].lessons, pkg.modules[0].gate_quiz
-    draft: dict[str, Any]
+    shared = {
+        "level": b.brief.level,
+        "goal": b.brief.goal,
+        "brief": b.brief,
+        "objectives": graph,
+        "sources": critic_sources(verified),
+        "validator_report": grouped_findings(check_package(pkg)),
+    }
     if previous is None:
         draft = {"outline": outline, "module1": lessons, "module1Gate": gate}
-        earlier: list[dict[str, Any]] = []
-    else:
-        before = {c.lesson_id: c for c in previous.content.lessons}
-        named = {target(issue, outline) for issue in previous.issues}
-        shown = {c.lesson_id for c in content.lessons if before.get(c.lesson_id) != c} | named
-        gate_shown = content.gate_quiz != previous.content.gate_quiz or "gate" in named
-        draft = {
-            "outline": outline,
-            "lessons": [lesson for lesson in lessons if lesson.id in shown],
-            "gate": gate if gate_shown else None,
-            "unchanged": [{"id": les.id, "title": les.title} for les in lessons if les.id not in shown],
-        }
-        earlier = [
-            {"ref": f"p{n}", **issue.model_dump(mode="json", by_alias=True)}
-            for n, issue in enumerate(previous.issues, start=1)
-        ]
+        return await ctx.structured("critic", {**shared, "draft": draft}, CriticReport)
+    before = {c.lesson_id: c for c in previous.content.lessons}
+    named = {target(issue, outline) for issue in previous.issues}
+    shown = {c.lesson_id for c in content.lessons if before.get(c.lesson_id) != c} | named
+    gate_shown = content.gate_quiz != previous.content.gate_quiz or "gate" in named
+    draft = {
+        "outline": outline,
+        "lessons": [lesson for lesson in lessons if lesson.id in shown],
+        "gate": gate if gate_shown else None,
+        "unchanged": [{"id": les.id, "title": les.title} for les in lessons if les.id not in shown],
+    }
+    earlier = [
+        {"ref": f"p{n}", **issue.model_dump(mode="json", by_alias=True)}
+        for n, issue in enumerate(previous.issues, start=1)
+    ]
     return await ctx.structured(
-        "critic",
-        {
-            "level": b.brief.level,
-            "goal": b.brief.goal,
-            "brief": b.brief,
-            "objectives": graph,
-            "sources": critic_sources(verified),
-            "review_scope": "full" if previous is None else "changes",
-            "previous_issues": earlier,
-            "draft": draft,
-            "validator_report": grouped_findings(check_package(pkg)),
-        },
-        CriticReport,
+        "critic_followup", {**shared, "draft": draft, "previous_issues": earlier}, CriticFollowUpReport
     )
 
 
@@ -213,7 +209,7 @@ async def _run(ctx: BuildContext) -> StageResult:
         report = await review(ctx, outline, content, previous)
         stats.append(count_round(ctx.round, report, outline))
         stats[-1].scope = "full" if previous is None else "changes"
-        stats[-1].resolved = len(report.resolved)
+        stats[-1].resolved = len(report.resolved) if isinstance(report, CriticFollowUpReport) else 0
         blocking = report.blocking()
         previous = Reviewed(content=content, issues=blocking)
         if not blocking:

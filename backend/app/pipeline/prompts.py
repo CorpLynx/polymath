@@ -41,6 +41,7 @@ from app.schemas.evaluation import EvalRubric
 from app.schemas.intake import IntakeTurn
 from app.schemas.learning import CardList, Critique, GradeResult
 from app.schemas.pipeline import (
+    CriticFollowUpReport,
     CriticReport,
     LessonContent,
     ObjectiveGraph,
@@ -70,6 +71,7 @@ OUTPUT_SCHEMAS: dict[str, type[BaseModel]] = {
     "OutlinePatch": OutlinePatch,
     "LessonContent": LessonContent,
     "CriticReport": CriticReport,
+    "CriticFollowUpReport": CriticFollowUpReport,
     "GradeResult": GradeResult,
     "Critique": Critique,
     "CardList": CardList,

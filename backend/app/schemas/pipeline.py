@@ -302,12 +302,16 @@ class CriticIssue(APIModel):
 class CriticReport(APIModel):
     issues: list[CriticIssue] = []
     summary: str = ""
-    # In a follow-up review: the refs ("p1", "p2", ...) of the earlier issues that are now fixed.
-    resolved: list[str] = []
 
     def blocking(self) -> list[CriticIssue]:
         """Issues worth another writing round (blockers and major ones)."""
         return [issue for issue in self.issues if issue.severity != "minor"]
+
+
+class CriticFollowUpReport(CriticReport):
+    """A follow-up review (critic_followup): also the refs ("p1", "p2", ...) of earlier issues now fixed."""
+
+    resolved: list[str] = []
 
 
 # --- revise -------------------------------------------------------------------------------------------------

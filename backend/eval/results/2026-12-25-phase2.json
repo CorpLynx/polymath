@@ -1,0 +1,1018 @@
+{
+  "date": "2026-12-25",
+  "provider": "anthropic",
+  "network": true,
+  "passed": true,
+  "courses": [
+    {
+      "name": "intro-chemistry",
+      "status": "succeeded",
+      "seconds": 684.1,
+      "tokens_in": 279915,
+      "tokens_out": 161359,
+      "failure": null,
+      "warnings": 1,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "431 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 431 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "9 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 23.7 h, lessons and gates 23.7 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 2,
+        "levelFit": 5,
+        "clarity": 4,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The shortAnswer check is self-contradictory: it says the gas has the same properties in every part of the container, but also that nitrogen, oxygen and argon proportions vary from one location to another. Proportions that vary by location would make the sample non-uniform, so heterogeneous. The intended point is that proportions can differ between samples, and a learner could be confused or misled.",
+          "The statement that a homogeneous mixture shows no separate parts 'even under a microscope' is an overclaim. It holds only for ordinary microscopes, and it should say that the components are mixed evenly and cannot be told apart by eye.",
+          "Quiz question 1 is worded awkwardly: 'Heating it strongly with a chemical reaction' mixes up heating and a chemical reaction, and the stem should say the substance decomposes into two gases.",
+          "Some prose uses absolutes or effect-driven phrasing: 'Two questions are enough to place any sample', 'a reliable order', and 'What decides \"element\" is the kind of atom...'. The facts behind these sentences should replace the slogans.",
+          "The lesson cites only two sources, and the LibreTexts text has no license or year in its metadata. The claims that are cited are checkable, but the quiz and the later sections (for example the compound and edge-case discussion) rest on those same sources only implicitly."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 2,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The shortAnswer check is self-contradictory: it says the gas has the same properties in every part of the container, but also that nitrogen, oxygen and argon proportions vary from one location to another. Proportions that vary by location would make the sample non-uniform, so heterogeneous. The intended point is that proportions can differ between samples, and a learner could be confused or misled.",
+            "The statement that a homogeneous mixture shows no separate parts 'even under a microscope' is an overclaim. It holds only for ordinary microscopes, and it should say that the components are mixed evenly and cannot be told apart by eye.",
+            "Quiz question 1 is worded awkwardly: 'Heating it strongly with a chemical reaction' mixes up heating and a chemical reaction, and the stem should say the substance decomposes into two gases.",
+            "Some prose uses absolutes or effect-driven phrasing: 'Two questions are enough to place any sample', 'a reliable order', and 'What decides \"element\" is the kind of atom...'. The facts behind these sentences should replace the slogans.",
+            "The lesson cites only two sources, and the LibreTexts text has no license or year in its metadata. The claims that are cited are checkable, but the quiz and the later sections (for example the compound and edge-case discussion) rest on those same sources only implicitly."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The fourth practice exercise (Dish A and Dish B) asks the learner to classify 'as fully as the description allows', and its solution relies on ethanol-water mixtures and 'volatile liquids'. Neither idea is introduced, and a beginner may find the outcome of Dish A confusing.",
+            "Terms such as alloy, phase, physical state, and chemical change versus physical separation are used without definitions in this lesson. The lesson depends on the previous lesson for them, but the practice lesson never recaps them. 'Phase' and 'physical state' are also used interchangeably without saying so.",
+            "Only the definitions and one claim in Problem 3 carry citations. Other factual claims have no source: the electrolysis of molten NaCl, ice and water both being H2O, and 14-karat versus 18-karat gold. The lesson cites only the two sources that cover this topic.",
+            "The LibreTexts source (Harper College CHM 110) has no listed authors, license or year. This makes it a weaker support than OpenStax for a core definition.",
+            "The introduction's line that 'a sample looks like one thing but behaves like another' is a mildly figurative framing. It could simply say that some samples are classified differently from how they first appear. The rest of the prose is plain and factual."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The notation bullet 'Five meters is 5 m, not 5 ms or 5 m.' is garbled: the two examples of wrong forms are unclear, and '5 ms' is a valid symbol (milliseconds), so the point about plurals and periods is lost.",
+            "Example 3 converts 45 \u00d7 10^-9 to 4.5 \u00d7 10^-8 and Example 2 adds exponents, but scientific notation is taught in the next lesson, so beginners meet the skill unexplained.",
+            "The case-sensitivity bullet says capital M 'means something else entirely (molarity)'. It leaves out that M is also the mega prefix, which is a prefix-versus-unit confusion learners will meet.",
+            "'The first step in reading any quantitative chemistry' is an overgeneralization, and 'nobody writes millikilogram' is a mild rhetorical flourish instead of a stated rule.",
+            "Notation claims (no plural, no period, lowercase unit names) and the kilogram-prefix claim carry no precise citation, and the Harper College source has no license or year.",
+            "Practice is thin for an objective about recalling five units and five prefixes. There is one exercise, and no practice on reading a prefixed symbol such as \u00b5s or mmol from scratch."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 5,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The OpenStax citation \u00a71.6 is titled \"Mathematical Treatment of Measurement Results\", which mainly covers unit conversion, so it may not be where scientific notation is taught; the locator should be checked or changed.",
+            "The LibreTexts source has no license or year in its metadata, so reuse status and currency can't be confirmed.",
+            "The lesson uses \"orders of magnitude\" and the notation 1 \u2264 |a| < 10 without defining them, which may be unfamiliar to a beginner. It also assumes the learner knows exponent rules and signed-number arithmetic.",
+            "A few sentences personify or are loosely worded, for example \"Chemistry deals with quantities\" and \"The exponent tells you\". Plainer wording would state the fact directly."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 5,
+          "notes": [
+            "Problem 1 turns 45,200 into 4.52 \u00d7 10^4 without saying that trailing zeros may or may not be significant, which can confuse a learner when the significant figures lesson arrives.",
+            "The lesson defers rounding to later lessons but gives no example showing the unrounded results (such as 15 from 5 \u00d7 3 in Problem 7), so a learner could take them as final answers.",
+            "Problem 3's wording about zeros being added in front of the 3 and the decimal point ending up before them is awkward, and a diagram or a plain statement of 0.00307 would be clearer.",
+            "The direction-check sentence says numbers larger than 10 have positive exponents, but 10 itself also has a positive exponent (10^1), so it should read 10 or larger.",
+            "Only one source (LibreTexts \u00a71.10) is cited, and only for the definition and the closing pointer. The worked rules for multiplying and dividing carry no citation, and the OpenStax \u00a71.6 section on this topic is not used.",
+            "The LibreTexts source is missing license and year metadata, so its currency and reuse terms cannot be checked."
+          ]
+        },
+        "m1-l6": {
+          "accuracy": 5,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "Clarity: the sentence 'No single prefix relation links kg and mg directly in the table above' in worked example 3 is confusing, because the table does give both kilo and milli as powers of ten.",
+            "Clarity: the 2.5 h to 9000 s example gives a result with ambiguous significant figures (it would be 9.0 x 10^3 s). The lesson defers significant figures, but it never tells the learner this example is exempt.",
+            "Source quality: the prefix table, the litre statement and the claim that these are the base units 'needed in this course' rely on a single citation to OpenStax \u00a71.4. The second source (LibreTexts, Harper College course) has no license or year, and only two sources are used.",
+            "Plain style: 'The cancellation of units is a built-in error check' is a figurative label. It would be plainer to say that if the units do not cancel to the wanted unit, the setup is wrong.",
+            "Plain style: 'a conversion factor is the tool that tells you by how much' is loose phrasing. State that the factor is the ratio of the two units' sizes.",
+            "Plain style: 'Any number of factors can be chained this way' uses 'any' as a loose absolute when what is meant is that factors can be chained as long as each cancels the previous unit."
+          ]
+        },
+        "m1-l7": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The warning callout calls 1 mL = 1 cm\u00b3 an 'exception' to squaring and cubing factors. It is a separate exact equality, not an exception, so the wording is confusing and could mislead a beginner.",
+            "The claim that mg and kg 'have no direct equality in everyday use' is odd. 1 kg = 10^6 mg is a valid direct equality, so the stated reason for chaining two factors is weak.",
+            "Practice problem 4 says the sum is 'about 250 mL when rounded to the precision of the less precise value'. This uses an addition rounding rule the lesson says it has not taught yet, and 0.25 L \u00d7 1000 is ambiguous at 250 mL.",
+            "The lesson uses 1 mL = 1 cm\u00b3 and squared and cubed units without teaching them earlier. A beginner has to take the squared-unit rule from one warning box, with no worked example.",
+            "Only two non-core LibreTexts sources are cited, both with missing license or year and one with no authors. The OpenStax \u00a71.6 core text is not used, the prefix table and the squared-unit and density claims have no citation, and the compound-unit material is cited to a multi-step conversions section rather than the units-raised-to-a-power section (\u00a71.16).",
+            "Some prose is loose or stiff. 'Here the factors point the other way' is a loose metaphor, and the 'Some prefix pairs have no direct equality in everyday use' sentence is vague. The same two citations are repeated near the end as 'for further explanation'."
+          ]
+        },
+        "m1-l8": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 5,
+          "notes": [
+            "The addition and subtraction rule cites libretexts-chem-423562 \u00a71.11, which is about counting significant figures. Significant figures in calculations are in \u00a71.12, so the locator looks wrong.",
+            "Worked example 2 uses density without defining it, and the module has not taught it. The result of 15 g/mL is also physically implausible, which could confuse a beginner.",
+            "The practice exercise's second hint only mentions counting significant figures in the other factor. It does not say that the subtraction result, 21.4, also has three significant figures, so the learner can't see why the answer has three.",
+            "The lesson says to apply each rule at its own step and also to round only once at the end. Worked example 4 explains the guard digit, but the pairing is the hardest idea in the lesson and has only one example.",
+            "Quiz question q3 repeats the subtraction already worked in the text (15.62 - 2.7), so it tests recall of the example rather than the skill.",
+            "The lesson has a single practice exercise, and the statements on exact numbers and scientific notation carry no citation of their own.",
+            "The libretexts source has no license or year in its metadata, so reuse terms can't be confirmed."
+          ]
+        },
+        "m1-l9": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The only citation points to \u00a71.11 (Significant Figures - Writing Numbers to Reflect Precision), but the addition, subtraction, multiplication and division rules are in \u00a71.12 (Significant Figures in Calculations), so the citation does not match the main rules used.",
+            "The lesson cites only one source, which has no license or year in its metadata. The core OpenStax Chemistry 2e text (\u00a71.5 and \u00a71.6) is available but not cited, and the worked examples and rounding rules carry no citations of their own.",
+            "The mixed-problem examples say to keep extra digits and round only at the end, but step 1 of each example shows a rounded intermediate (15.8, 20.5) and then multiplies or divides using the unrounded value (15.77, 20.48). A beginner could find this confusing, and the text should say plainly which value is carried forward.",
+            "Phrases such as 'the result is good to 20.5' and 'good to 13.2' are loose jargon for a beginner. 'Rounded to 20.5, with three significant figures' would be clearer.",
+            "The lesson gives the rules as a list with only short reasons. That suits a practice lesson, but a learner who has not seen the earlier lesson may need a reason for the rule about trailing zeros and for the 5-or-more rounding rule."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 4.44,
+        "levelFit": 4.22,
+        "clarity": 4.11,
+        "sourceQuality": 3.78,
+        "plainStyle": 4.22
+      },
+      "cost_usd": 1.8376,
+      "cost_by_stage": {
+        "curriculum_map": 0.0901,
+        "verify_rank": 0.0082,
+        "outline": 0.419,
+        "write_module": 0.8456,
+        "critic": 0.4748
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.8527,
+        "outline": 0.419,
+        "critic": 0.3555,
+        "gate_quiz": 0.1122,
+        "curriculum_map": 0.0901,
+        "source_rank": 0.0082
+      },
+      "rubric_cost_usd": 0.6864,
+      "repairs": 2,
+      "cutoff_retries": 0,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 8,
+          "blocking": 2,
+          "resolved": 0,
+          "kinds": {
+            "grounding": 3,
+            "style": 3,
+            "prerequisites": 1,
+            "format": 1
+          },
+          "severities": {
+            "blocker": 1,
+            "major": 1,
+            "minor": 6
+          },
+          "targets": {
+            "lesson": 7,
+            "gate": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 1,
+          "gateRewritten": true
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 2,
+          "blocking": 0,
+          "resolved": 2,
+          "kinds": {
+            "grounding": 1,
+            "coverage": 1
+          },
+          "severities": {
+            "minor": 2
+          },
+          "targets": {
+            "lesson": 1,
+            "outline": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "beginner-latin",
+      "status": "succeeded",
+      "seconds": 919.2,
+      "tokens_in": 261095,
+      "tokens_out": 169088,
+      "failure": null,
+      "warnings": 3,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "13 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 13 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "5 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 22.2 h, lessons and gates 22.2 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 4,
+        "sourceQuality": 3,
+        "plainStyle": 4,
+        "notes": [
+          "The claim that \"v is always the consonant and u is always the vowel\" is too strong. The lesson mentions only qu as an exception, but u is also a consonant in words such as suavis and in ngu (lingua), and a beginner may later misread them.",
+          "The i rule (start of word before a vowel, or between two vowels) is labelled a rule of thumb and hedged, but it is uncited and has no source. The lesson hedges it, but it is the hardest part of the lesson and the pronunciation material rests on it.",
+          "Sources are weak for pronunciation. The cited sources are a general Wikipedia article and an 1886 textbook that is flagged as unverified for coverage of this objective. No dedicated pronunciation reference such as Allen's Vox Latina is cited, and the Collar citation is a bare pointer to an introductory lesson with no specific claim attached.",
+          "Prose repeatedly uses \"jobs\" for the vowel and consonant functions of i and u/v, which is a mild metaphor where \"functions\" or \"uses\" would be plainer. The sentence \"This is a guide, not a complete law\" is a slogan-like closer and should be replaced with a statement of when the rule fails.",
+          "The VIA and VNVS paragraph is slightly confusing. \"The same letter\" is a vowel in VNVS, but the reader has to work out which letter is meant. Both V's in VNVS are vowels, and the text does not say so.",
+          "The lesson restates the 23-letter and J/U/W facts several times (opening paragraph, table, check, quiz, cards). The repetition adds little for a 12-minute lesson, while the opening objective line duplicates the objective already shown."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The claim that \"v is always the consonant and u is always the vowel\" is too strong. The lesson mentions only qu as an exception, but u is also a consonant in words such as suavis and in ngu (lingua), and a beginner may later misread them.",
+            "The i rule (start of word before a vowel, or between two vowels) is labelled a rule of thumb and hedged, but it is uncited and has no source. The lesson hedges it, but it is the hardest part of the lesson and the pronunciation material rests on it.",
+            "Sources are weak for pronunciation. The cited sources are a general Wikipedia article and an 1886 textbook that is flagged as unverified for coverage of this objective. No dedicated pronunciation reference such as Allen's Vox Latina is cited, and the Collar citation is a bare pointer to an introductory lesson with no specific claim attached.",
+            "Prose repeatedly uses \"jobs\" for the vowel and consonant functions of i and u/v, which is a mild metaphor where \"functions\" or \"uses\" would be plainer. The sentence \"This is a guide, not a complete law\" is a slogan-like closer and should be replaced with a statement of when the rule fails.",
+            "The VIA and VNVS paragraph is slightly confusing. \"The same letter\" is a vowel in VNVS, but the reader has to work out which letter is meant. Both V's in VNVS are vowels, and the text does not say so.",
+            "The lesson restates the 23-letter and J/U/W facts several times (opening paragraph, table, check, quiz, cards). The repetition adds little for a 12-minute lesson, while the opening objective line duplicates the objective already shown."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 2,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The practice solution for 'aedificium' gives ai-dee-FEE-kee-oom, which renders the short i's as long ee. All the i's in aedificium are short, so the word is closer to ai-dee-FI-kee-oom, with stress on the short fi; this contradicts the lesson's own rule that an unmarked vowel is short.",
+            "The exercise tells learners to mark each vowel as long or short from the macrons, but 'aedificium', 'poenae' and 'terra' are printed without macrons, so the learner cannot tell the lengths from the prompt. 'aedificium' is the word where this causes the wrong solution.",
+            "Sources are weak for pronunciation: Collar (1886) is dated, its sections are unverified, and no audio is offered. Wikipedia's Latin article is a general overview rather than a pronunciation reference, and the cited 'Phonology section' has no listed section locator.",
+            "The liber/l\u012bber and venit/v\u0113nit examples are explicitly uncited background. The lesson is honest about this, but a major claim about meaning and tense contrast has no source.",
+            "The comparison words are approximate: short o as in 'got' and short a as in 'aha' vary by English accent, and Collar's own comparison words differ slightly from some table entries. The lesson only partly flags this.",
+            "The final sentence of the stress paragraph, 'treat length as information you read off the page, not an optional extra', is a slogan-like closer where a plain statement of the fact would do.",
+            "The lesson is slightly forward-looking: it relies on syllable stress and heavy syllables before the later lesson explains them."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the only source is an 1886 beginner grammar whose coverage is flagged as unverified. The claim that Collar 'gives similar' English comparisons rests on a vague locator ('pronunciation exercises with marked vowels') and cannot be checked. No modern pronunciation reference, and no audio, supports the sound values.",
+            "Accuracy: the short o comparison 'obey' is imprecise, because the o in English 'obey' is usually unstressed and reduced or gliding. The pronunciation table calls its comparisons approximate but does not say where they fail.",
+            "Clarity: the lesson asks learners to judge their own pronunciation with no audio model or recording of the target words. The Self-check has no answer key or model reading.",
+            "Clarity: Exercise 1 is easy to answer without practicing, because the macron already shows which word has the long vowel. The exercise tests spotting macrons more than producing the sounds.",
+            "Level fit: the objective line combines vowels and diphthongs, but the lesson tags only the single id obj-vowel-length, so diphthong skills are not tracked separately. The quiz and the po\u0113ta example also rely on the learner counting syllables before the syllable lesson has been taught.",
+            "Plain style: a few sentences are loosely phrased, such as 'vowel length matters because it can separate words in the same way' and the awkward check prompt 'Which of these words, vita or via, would be written v\u012bta... if it meant life?'. The directions to 'say the long vowel slowly first, then speed up' are procedural but not explained."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 3,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The respelling 'Ath\u0113nae = a-the-nai' breaks the lesson's own rule that long \u0113 is 'ay'; it should be a-thay-nai, and the 'the' also invites the English th sound.",
+            "The claim that each consonant 'does not change with the letters around it' is overstated: qu, consonant i and u, and g before n (magnus, usually [\u014bn] in classical Latin) all depend on context, yet magnus is given as mag-noos with no caveat.",
+            "The respellings are inconsistent: ae is described as 'eye' but written 'kai', 'nai' and 'guy', and 'philosophus = phi-lo-so-phoos' uses ph to respell ph.",
+            "The Caesar worked example says 'The ending is s plus a plain r: sar', which is garbled; it should say the syllable -sar is pronounced with a short a and a rolled r.",
+            "The sources are weak for the claims made: Collar (1886) is dated with no verified sections, and Wikipedia's general Latin article is a thin citation for phonology details such as aspirates, so the ch/ph/th claims lack strong support.",
+            "'Voiceless', 'aspirated' and 'phonetic' are not explained for a beginner, and rough English respellings leave short and long vowels ambiguous (for example 'the' in the\u0101trum).",
+            "The quote line from Gallia, the Belgae sentence and the 'puff of breath' comparison are admitted to be uncited background, so some claims in the practice section carry no citation."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Only two inline citations support the lesson, and both cover only the counting rule and the stress rule. The rules for syllable division, length by position, x as two consonants and stop plus l or r are uncited.",
+            "The Collar citation points to 'pronunciation section: syllables and accent', but the source lists no sections, so the locator is unverified. Collar's 1886 text is dated, and Wikibooks is a non-core source.",
+            "The term 'stop' (p, b, t, d, c, g) is used in rule 3 and in the long-syllable discussion without being defined, which a beginner will not know.",
+            "Rule 3 and the later note on stop plus l or r are hedged ('normally', 'usually', 'for reading prose at this level') without saying why, so a beginner may not know when the pairs split.",
+            "The explanation for quiz question 4 ends with the vague line 'a different word can be stressed on a different syllable', which adds nothing and does not correct the 'second syllable' distractor.",
+            "Small style slips: 'has nothing to decide' gives the rule a human action, and 'the stress moves to the antepenult' describes a rule as if the stress travelled. The prose is otherwise plain.",
+            "The lesson is labelled 'practice' but teaches new rules at length, and Achilles is a Greek name in a Latin practice set. Both are minor."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 3.6,
+        "levelFit": 4.0,
+        "clarity": 4.0,
+        "sourceQuality": 3.0,
+        "plainStyle": 4.0
+      },
+      "cost_usd": 1.9292,
+      "cost_by_stage": {
+        "curriculum_map": 0.2461,
+        "verify_rank": 0.0068,
+        "outline": 0.3902,
+        "write_module": 0.5763,
+        "critic": 0.7098
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.6067,
+        "critic": 0.448,
+        "outline": 0.3902,
+        "curriculum_map": 0.2461,
+        "gate_quiz": 0.2314,
+        "source_rank": 0.0068
+      },
+      "rubric_cost_usd": 0.2483,
+      "repairs": 2,
+      "cutoff_retries": 1,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 13,
+          "blocking": 3,
+          "resolved": 0,
+          "kinds": {
+            "other": 2,
+            "quiz": 3,
+            "grounding": 2,
+            "style": 5,
+            "level": 1
+          },
+          "severities": {
+            "major": 3,
+            "minor": 10
+          },
+          "targets": {
+            "lesson": 11,
+            "gate": 2
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 2,
+          "gateRewritten": true
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 4,
+          "blocking": 1,
+          "resolved": 3,
+          "kinds": {
+            "quiz": 3,
+            "grounding": 1
+          },
+          "severities": {
+            "major": 1,
+            "minor": 3
+          },
+          "targets": {
+            "gate": 2,
+            "lesson": 2
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": true
+        },
+        {
+          "round": 3,
+          "scope": "changes",
+          "issues": 3,
+          "blocking": 2,
+          "resolved": 1,
+          "kinds": {
+            "quiz": 3
+          },
+          "severities": {
+            "major": 2,
+            "minor": 1
+          },
+          "targets": {
+            "gate": 3
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "quantum-cryptography",
+      "status": "succeeded",
+      "seconds": 616.1,
+      "tokens_in": 234988,
+      "tokens_out": 152442,
+      "failure": null,
+      "warnings": 1,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "10 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 10 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "8 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 25.6 h, lessons and gates 25.6 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "2 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 5,
+        "levelFit": 5,
+        "clarity": 5,
+        "sourceQuality": 2,
+        "plainStyle": 4,
+        "notes": [
+          "The only cited source is Fitzpatrick's Introductory Quantum Mechanics, which assumes prior linear algebra and complex numbers, so it does not suit a beginner who is starting from scratch.",
+          "The citation locator 'mathematical background: complex numbers' cannot be checked because the source lists no sections, and the lesson's content is not tied to specific material in it.",
+          "The sources cover only statistics and quantum mechanics, with no source for complex arithmetic, linear algebra or cryptography, so the course lacks an appropriate beginner reference for this lesson's topic.",
+          "The sentence 'This lesson follows the standard treatment in the mathematical background of Fitzpatrick's quantum mechanics text' says nothing about the mathematics. It is filler, and the citation is attached to no specific claim.",
+          "The paragraph 'Later modules describe the state of a qubit with complex numbers...' gives no concrete fact about how qubits use complex numbers, and it states twice that the connection is developed later.",
+          "The sentence 'This is a useful way to check a multiplication result' and the sentence 'Be careful with the signs...' are mild advice phrasing. They could instead state the specific fact, such as that the sign of the subtracted imaginary part flips."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 5,
+          "levelFit": 5,
+          "clarity": 5,
+          "sourceQuality": 2,
+          "plainStyle": 4,
+          "notes": [
+            "The only cited source is Fitzpatrick's Introductory Quantum Mechanics, which assumes prior linear algebra and complex numbers, so it does not suit a beginner who is starting from scratch.",
+            "The citation locator 'mathematical background: complex numbers' cannot be checked because the source lists no sections, and the lesson's content is not tied to specific material in it.",
+            "The sources cover only statistics and quantum mechanics, with no source for complex arithmetic, linear algebra or cryptography, so the course lacks an appropriate beginner reference for this lesson's topic.",
+            "The sentence 'This lesson follows the standard treatment in the mathematical background of Fitzpatrick's quantum mechanics text' says nothing about the mathematics. It is filler, and the citation is attached to no specific claim.",
+            "The paragraph 'Later modules describe the state of a qubit with complex numbers...' gives no concrete fact about how qubits use complex numbers, and it states twice that the connection is developed later.",
+            "The sentence 'This is a useful way to check a multiplication result' and the sentence 'Be careful with the signs...' are mild advice phrasing. They could instead state the specific fact, such as that the sign of the subtracted imaginary part flips."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 5,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 2,
+          "plainStyle": 4,
+          "notes": [
+            "The only cited source is Fitzpatrick's Introductory Quantum Mechanics, a non-core text that its own summary says assumes prior linear algebra and complex waves. It is a poor fit for a beginner's first complex-number lesson, and its section list is empty, so the locator 'mathematical background: complex numbers' can't be checked.",
+            "The lesson has one citation, on the definition of z = a + bi. The product formula, conjugate, modulus, the |zw| = |z||w| property and the claim that forgetting the i^2 sign change is the 'most common error' have no sources.",
+            "The course's source list has no beginner text on complex numbers or linear algebra and none on cryptography or QKD, only a statistics text and a quantum mechanics text, so the sources don't support the course goal.",
+            "The identity |zw| = |z||w| appears in the tip, in exercise 5 and on a flashcard without any explanation of why it holds, and the rules list leaves out subtraction, which Example 1 uses.",
+            "The heading 'A harder problem' judges difficulty instead of naming the topic. 'Solving a complex equation for z' would be more searchable and descriptive."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the only source cited is Fitzpatrick's quantum mechanics text, which the course's own summary says assumes prior linear algebra and complex waves, so it is a poor fit for a beginner, and its coverage of this material is unverified because no section list is given.",
+            "Source quality: the polar form, trigonometry recap, multiplication rule and worked examples carry no citation. The lesson says the trig review is general background, so the main content of the lesson has no source support.",
+            "Source quality: the sentence saying the physics text 'uses' Euler's formula supports almost nothing, and nothing in the lesson indicates that the source states or derives the formula.",
+            "Clarity: 'the polar method took three lines instead of a page' is filler. The check shows only that the two methods agree, and the claim about length is overstated for this example.",
+            "Plain style: 'These five angles appear constantly' announces importance instead of giving a reason. The sentence on the polar method taking 'three lines instead of a page' is written for effect.",
+            "Level fit: the lesson packs a trigonometry recap, polar conversion, Euler's formula and polar multiplication into about 20 minutes, which is heavy for a beginner. The 'Worked example 0' numbering also looks unplanned."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the only cited source is Fitzpatrick's quantum mechanics text, which assumes prior complex-number knowledge and so is poorly suited to a beginner learning polar form. It is cited for Euler's formula, but no section list is available to confirm the locator.",
+            "Source quality: the arctan quadrant rule, the power rule and the operation counts have no citation, and a standard precalculus or complex-number text would fit better.",
+            "Level fit: the lesson uses 'reference angle' without defining it and assumes the learner remembers exact sine and cosine values for pi/6, pi/4 and pi/3. It gives no unit-circle table or reminder.",
+            "Clarity: this is a practice lesson that mixes a formula recap with worked examples. The reference-angle step in Example 2 is explained quickly, and the exercise hints rely on values the lesson never lists.",
+            "Plain style: the warning callout says 'Always sketch which quadrant', which is stronger than needed. The tip claims a mismatch on converting back means the angle is in the wrong quadrant, but an arithmetic slip could also cause it.",
+            "Plain style: 'Both methods agree.' is a short closing line that restates what the calculation already shows, and 'The rectangular method is still worth using' gives no reason."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 2,
+          "plainStyle": 4,
+          "notes": [
+            "The only cited source, Fitzpatrick's Introductory Quantum Mechanics, assumes prior linear algebra, so it is a poor fit for a beginner learning vectors from scratch. A basic linear algebra text would suit better.",
+            "The citation locator 'mathematical background: vector spaces' is vague and cannot be checked, because the source has no section list. The lesson gives no evidence that the source covers this material at the stated depth.",
+            "The 'Where to read more' section repeats the earlier citation and adds nothing new. The only new claim is the unneeded point that the source covers more than two dimensions.",
+            "The callout says to replace i^2 with -1 'only after multiplying out'. That rule is unnecessary, since i^2 = -1 can be substituted at any step, and it may confuse learners.",
+            "The geometric description of vector addition (tail to tip) has no diagram, so a beginner has nothing to picture. Subtraction, which the practice exercise uses, is never shown as a separate operation.",
+            "The lesson points ahead to bases and qubit states that the learner has not met yet. This is minor, but it assumes some context.",
+            "The statement that the lesson computes C^2 vectors entry by entry 'because' they can't be drawn as one arrow gives a weak reason. The real reason is that the operations are defined entry by entry."
+          ]
+        },
+        "m1-l6": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The only citation points a beginner to Fitzpatrick's quantum mechanics text, which the source summary says assumes prior linear algebra. The cited section locator is unverified because the source has no section list, and an introductory linear algebra text would suit this lesson better.",
+            "A hint uses 1/i = -i without showing it (multiply top and bottom by i, or use i\u00b7(-i) = 1). Beginners meeting complex numbers for the first time may not know this step.",
+            "The second complex-scalar example (a(1, i) + b(1, -i) = (2, 0)) moves quickly: the 'forces a - b = 0' step is stated without showing the division by i.",
+            "The heading 'Rules to keep at hand' is vague and not a searchable topic name; 'Vector operations in R^2 and C^2' would be plainer. 'The method is the same every time' is a mild slogan and should say which kind of equations the method covers.",
+            "All arithmetic, worked examples, quiz answers and card answers were checked and are correct, so there are no accuracy deductions."
+          ]
+        },
+        "m1-l7": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 2,
+          "plainStyle": 4,
+          "notes": [
+            "The only source cited, Fitzpatrick's Introductory Quantum Mechanics, assumes prior linear algebra, so it does not suit a beginner learning vectors and bases from scratch.",
+            "The locator 'mathematical background: vector spaces' is vague and unverified, since the source lists no sections. A linear algebra text should back the claims about span, independence and bases.",
+            "The lesson proves that \u0394 \u2260 0 implies independence but only asserts that \u0394 = 0 implies dependence, which leaves a gap in the determinant test.",
+            "The lesson calls \u0394 the determinant of a 2x2 array, but matrices are not taught until the next module, so the term is used before the course introduces it.",
+            "Two sentences read as slogans rather than stated facts: 'Independent vectors each contribute a direction the other lacks' and 'Choosing a basis is a choice of description, not a change in the vector itself'. The 'complex line' phrasing is an unexplained analogy.",
+            "The case a = 0 is skipped when saying dependence means one vector is a multiple of the other, because it needs the remark that then w = 0."
+          ]
+        },
+        "m1-l8": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 5,
+          "notes": [
+            "Cards m1-l8-c5 and m1-l8-c6 ask for the same term, 'span', twice. The lesson never defines span, so the cards test something the learner hasn't been taught.",
+            "The only cited source, Fitzpatrick's Introductory Quantum Mechanics, is a physics text whose own summary says it assumes prior linear algebra. It is a weak fit for a beginner definition of linear independence, and the locator 'mathematical background: vector spaces' cannot be verified because no section list is given. A linear algebra text would suit this lesson better.",
+            "The letter c is used both for the first entry of v = (c, d) and for the coefficients c1 and c2, which can confuse a beginner reading the determinant derivation.",
+            "The claim that ad - bc = 0 gives a nonzero solution (c1, c2) is stated without showing one. The learner needs the explicit choice, such as c1 = c, c2 = -a, with a separate case when both are zero.",
+            "The statement 'Because ad - bc \u2260 0, the system has exactly one solution' appears before the coefficient system is tied to the determinant. A short reason is needed, for example that the same elimination gives (ad - bc)c1 and (ad - bc)c2 as the right-hand sides."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 4.88,
+        "levelFit": 4.25,
+        "clarity": 4.12,
+        "sourceQuality": 2.5,
+        "plainStyle": 4.12
+      },
+      "cost_usd": 1.7308,
+      "cost_by_stage": {
+        "curriculum_map": 0.1096,
+        "verify_rank": 0.0074,
+        "outline": 0.207,
+        "write_module": 0.8372,
+        "critic": 0.5695
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.9723,
+        "critic": 0.3804,
+        "outline": 0.207,
+        "curriculum_map": 0.1096,
+        "gate_quiz": 0.0541,
+        "source_rank": 0.0074
+      },
+      "rubric_cost_usd": 0.3258,
+      "repairs": 1,
+      "cutoff_retries": 0,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 10,
+          "blocking": 2,
+          "resolved": 0,
+          "kinds": {
+            "prerequisites": 1,
+            "format": 2,
+            "grounding": 1,
+            "style": 3,
+            "other": 2,
+            "quiz": 1
+          },
+          "severities": {
+            "major": 2,
+            "minor": 8
+          },
+          "targets": {
+            "lesson": 9,
+            "gate": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 2,
+          "gateRewritten": false
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 3,
+          "blocking": 0,
+          "resolved": 2,
+          "kinds": {
+            "style": 1,
+            "timing": 1,
+            "quiz": 1
+          },
+          "severities": {
+            "minor": 3
+          },
+          "targets": {
+            "lesson": 3
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "writing-poetry",
+      "status": "succeeded",
+      "seconds": 658.0,
+      "tokens_in": 249796,
+      "tokens_out": 138065,
+      "failure": null,
+      "warnings": 0,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "102 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 102 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "5 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 16.3 h, lessons and gates 16.3 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "skip",
+          "detail": "no ordering rule for this course"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "pass",
+          "detail": "21 projects, 10 critique lessons"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 5,
+        "clarity": 4,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The exercise prompt rewrites the poem as \"wheel barrow\" and \"rain water\" with spaces, but the hints and solution treat the words as \"wheelbarrow\" and \"rainwater\". The prose version should use the joined words so that it matches the original, and the instruction to \"rewrite\" text that is already supplied is confusing.",
+          "The claim that the title is what tells the reader \"wheel / barrow\" is one word is weak reasoning, because a reader already knows the word. The title was also added later, since the 1923 printing numbered the poem XXII. The lesson should say that the split word still reads as one word and that the break draws attention to its two parts.",
+          "The paragraph analogy for stanzas does not say where it stops fitting, since a stanza is not a unit of argument the way a paragraph is. The phrase that the speaker \"stays in the background\" gives the voice a human behaviour.",
+          "The Frost multiple-select and the explanation of \"I\" and \"me\" call the speaker \"himself\", which assumes a male speaker, even though the lesson has just said the speaker is separate from the poet.",
+          "The two LibreTexts citations are credible open textbooks, but they appear only as \"see\" pointers for further reading, and the second is a general composition text with partial poetry coverage. The lesson's definitions (stanza, speaker, line break) and the facts about the two poems carry no citation, and the poems themselves are not listed as sources."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 4,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The exercise prompt rewrites the poem as \"wheel barrow\" and \"rain water\" with spaces, but the hints and solution treat the words as \"wheelbarrow\" and \"rainwater\". The prose version should use the joined words so that it matches the original, and the instruction to \"rewrite\" text that is already supplied is confusing.",
+            "The claim that the title is what tells the reader \"wheel / barrow\" is one word is weak reasoning, because a reader already knows the word. The title was also added later, since the 1923 printing numbered the poem XXII. The lesson should say that the split word still reads as one word and that the break draws attention to its two parts.",
+            "The paragraph analogy for stanzas does not say where it stops fitting, since a stanza is not a unit of argument the way a paragraph is. The phrase that the speaker \"stays in the background\" gives the voice a human behaviour.",
+            "The Frost multiple-select and the explanation of \"I\" and \"me\" call the speaker \"himself\", which assumes a male speaker, even though the lesson has just said the speaker is separate from the poet.",
+            "The two LibreTexts citations are credible open textbooks, but they appear only as \"see\" pointers for further reading, and the second is a general composition text with partial poetry coverage. The lesson's definitions (stanza, speaker, line break) and the facts about the two poems carry no citation, and the poems themselves are not listed as sources."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 3,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The older-words table maps \"doth, does (as a helper verb)\" to \"does\", which gives the learner nothing to substitute. In \"Does thy life destroy\" the plain-prose form is \"destroys your life\".",
+            "The first practice MCQ marks \"announce your name all summer to an admiring crowd\" as the best paraphrase, yet the poem says \"the livelong June\" and \"an admiring Bog\". The lesson teaches literal restatement, so the key and its explanation (\"keeps the literal statements\") contradict it.",
+            "The Dickinson paraphrase renders \"Nobody\" as \"no one important\" and \"Somebody\" as \"someone important\". This adds an interpretive reading to a paraphrase that is supposed to be literal.",
+            "The sources are thin for a lesson that defines paraphrase, summary and interpretation. One textbook is cited twice, both times for general statements about reading. The lesson never shows that the chapter covers paraphrase, and the Dickinson and Blake texts and their dates have no citation.",
+            "The sentence \"a rose speaks of no real bed\" is garbled; it should say a rose has no literal bed.",
+            "Some phrasing is loose or editorial: \"A worm that flies is odd\", \"where the poem does its work\", and \"Poems also rearrange a sentence\" (personification). The text should state the specific facts instead.",
+            "Terms such as clause, exclamation and subject-verb-object are used without definition. This is probably fine for most beginners, but the Blake example is demanding for a first paraphrase lesson."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Citations are thin: one sentence carries both, and it describes the sources only in general terms (\"treats voice as something built from choices the poem makes\") without saying what they claim about speaker or tone. The definitions of tone, diction and connotation, the word table and the five-step method are uncited.",
+            "One source, Writing and Literature, is a general composition text, so it supports speaker and tone only partly. No poetry-focused reference supports the definitions.",
+            "\"Irony\" and \"wry\" are used in the dog-poem analysis, the short-answer check and a quiz question without being defined. A beginner has to guess the meaning, and the short-answer item relies on that word.",
+            "Some prose is written for effect, not to state a fact: \"The last two lines show how much a small detail can carry\" and \"A claim with no quoted words is only an opinion.\" The first should be replaced by the specific inference, the second by a plain statement of why evidence is needed.",
+            "Step 5 of the method (note any change in tone) is never demonstrated or practiced, and the ordering quiz item leaves it out. The lesson also asserts that the unlocked door \"tells us something about the speaker's state of mind\" without saying what.",
+            "Flashcards c3 and c4 test the same fact (diction means word choice) in two directions. Card c7 says \"three questions\" but the steps in the lesson are two identification steps plus the situation."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The lesson is inconsistent about the shifts in \"The Sick Rose\". The model marks `>>` only at line 8 for stanza 2, the exercise solution describes the shift as \"the last two lines\", and quiz question 5 puts it in \"lines 7 and 8\".",
+            "The claim that rhyme, alliteration and assonance \"can all be marked on a printed page without hearing anything\" conflicts with the lesson's own worm/storm example, where spelling and sound differ. The lesson also never names this as an eye rhyme or slant rhyme. It calls the pair a \"near rhyme on the page and not a full rhyme when spoken\", which is confusing for a beginner.",
+            "The model annotation's multi-line image mark is broken in the code block (`_bed` and `_of crimson *joy*_` across two lines), so the underscores are ambiguous. The nested `_*word*_` and `_howling *storm*_` marks are also hard to read at beginner level.",
+            "\"Invisible worm\" is marked as an image although \"invisible\" is not a sensory detail. The quiz explanation says the worm and storm can be \"pictured or heard\", which doesn't fit a worm that cannot be seen.",
+            "Sources are thin. Only one non-core general literature textbook is cited, for a single companion reading. The poetry-specific core source (Naming the Unnameable) is not used, and the definitions of alliteration and assonance carry no citation. The two Blake poems have no source reference, though they are public domain.",
+            "A few lines read as slogans or give inanimate things intent. Examples are \"Mark patterns, not every word\", \"A category you left empty is the place to reread\" and \"Repetition draws attention to an idea\". The \"Before you open the hints\" instruction is a command rather than a stated fact.",
+            "The exercise solution only points to the model annotation, and it describes the second shift loosely (\"where 'love' is joined to 'dark secret' and 'destroy'\"). That is a debatable reading presented as the expected answer."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The near-rhyme definition says words can be a near rhyme because they \"end in similar letters\". That describes an eye rhyme (similar spelling, different sound), so it blurs two concepts, and the worm/storm example repeats the blur.",
+            "The worked example says \"No word repeats\" in Dust of Snow, but function words such as \"a\", \"the\" and \"of\" do repeat. The sentence should say that no content word or phrase repeats.",
+            "The lesson never defines \"rued\", yet the tone argument and two quiz items depend on it. The meaning appears only in a quiz explanation, so a beginner may not understand the key evidence.",
+            "The exercise relies on the learner's own Sick Rose annotation from the previous lesson. A learner who skipped it or lost the marks has no fallback, and the solution is a single model.",
+            "The sources are two LibreTexts textbooks. One is a general composition text with only partial poetry coverage, and only two citations support the lesson's claims. The poems are reproduced without any source entry or edition.",
+            "Some phrasing is figurative or idiomatic where a plain statement would do: \"so the gaps show up\", \"makes you commit to what the marks add up to\" and \"The quoted words carry the claim\".",
+            "The Sick Rose model solution places a shift at line 8 and says a stanza-break shift is also defensible. It leaves a beginner unsure how many shifts to mark, and the mixed-sense terms in the solution are dense for this level."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 3.8,
+        "levelFit": 4.2,
+        "clarity": 4.0,
+        "sourceQuality": 3.4,
+        "plainStyle": 4.0
+      },
+      "cost_usd": 1.6416,
+      "cost_by_stage": {
+        "curriculum_map": 0.0823,
+        "verify_rank": 0.0064,
+        "outline": 0.1672,
+        "write_module": 0.5421,
+        "critic": 0.8436
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.8849,
+        "critic": 0.4273,
+        "outline": 0.1672,
+        "curriculum_map": 0.0823,
+        "gate_quiz": 0.0735,
+        "source_rank": 0.0064
+      },
+      "rubric_cost_usd": 0.302,
+      "repairs": 0,
+      "cutoff_retries": 0,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 11,
+          "blocking": 5,
+          "resolved": 0,
+          "kinds": {
+            "other": 6,
+            "style": 1,
+            "format": 2,
+            "quiz": 2
+          },
+          "severities": {
+            "major": 5,
+            "minor": 6
+          },
+          "targets": {
+            "lesson": 10,
+            "gate": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 4,
+          "gateRewritten": false
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 4,
+          "blocking": 1,
+          "resolved": 5,
+          "kinds": {
+            "other": 1,
+            "quiz": 1,
+            "style": 1,
+            "format": 1
+          },
+          "severities": {
+            "major": 1,
+            "minor": 3
+          },
+          "targets": {
+            "lesson": 4
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 1,
+          "gateRewritten": false
+        },
+        {
+          "round": 3,
+          "scope": "changes",
+          "issues": 0,
+          "blocking": 0,
+          "resolved": 1,
+          "kinds": {},
+          "severities": {},
+          "targets": {},
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

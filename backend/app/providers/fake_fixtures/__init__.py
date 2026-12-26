@@ -17,6 +17,7 @@ from app.providers.base import CompletionRequest
 from app.providers.fake_fixtures.intake_turn import intake_turn
 from app.providers.fake_fixtures.pipeline import (
     critic,
+    critic_followup,
     curriculum_map,
     gate_quiz,
     lesson_writer,
@@ -43,6 +44,7 @@ GENERATORS: dict[str, Generator] = {
     "lesson_writer": lesson_writer,
     "gate_quiz": gate_quiz,
     "critic": critic,
+    "critic_followup": critic_followup,
 }
 
 

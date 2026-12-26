@@ -325,10 +325,11 @@ async def test_critic_issues_go_back_to_the_writer_then_become_warnings(h: Harne
         "problem": "Two options are defensible.",
         "fix": "Make the distractor clearly wrong.",
     }
-    h.provider.script["critic"] = [{"issues": [lesson_issue], "summary": "one problem"}] * 3
+    h.provider.script["critic"] = [{"issues": [lesson_issue], "summary": "one problem"}]
+    h.provider.script["critic_followup"] = [{"issues": [lesson_issue], "summary": "still there"}] * 2
     job_id = await h.start()
     assert await execute_build(h.services, job_id, 1) == "succeeded"
-    critic_calls = [c for c in h.provider.calls if c.prompt_name == "critic"]
+    critic_calls = [c for c in h.provider.calls if c.prompt_name in ("critic", "critic_followup")]
     assert len(critic_calls) == 3  # the first review and one after each of the two rounds
     rewrites = [
         c for c in h.provider.calls if c.prompt_name == "lesson_writer" and c.inputs["revision_notes"]
@@ -337,8 +338,8 @@ async def test_critic_issues_go_back_to_the_writer_then_become_warnings(h: Harne
     assert "Two options are defensible." in rewrites[0].inputs["revision_notes"][0]
     # The first review reads the whole draft; the follow-ups read the rewritten lesson and the earlier issue.
     first, second, _ = critic_calls
-    assert first.inputs["review_scope"] == "full" and first.inputs["previous_issues"] == []
-    assert second.inputs["review_scope"] == "changes"
+    assert first.prompt_name == "critic" and "previous_issues" not in first.inputs
+    assert second.prompt_name == "critic_followup"
     assert [les.id for les in second.inputs["draft"]["lessons"]] == ["m1-l2"]
     assert "m1-l1" in [les["id"] for les in second.inputs["draft"]["unchanged"]]
     assert second.inputs["draft"]["gate"] is None
@@ -413,7 +414,8 @@ async def test_a_style_rewrite_that_changes_an_answer_is_rejected(
         "problem": "Ends a paragraph with a slogan.",
         "fix": "State the fact.",
     }
-    h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}] * 3
+    h.provider.script["critic"] = [{"issues": [issue], "summary": "x"}]
+    h.provider.script["critic_followup"] = [{"issues": [issue], "summary": "x"}] * 2
     job_id = await h.start()
     assert await execute_build(h.services, job_id, 1) == "succeeded"
     rewrites = [

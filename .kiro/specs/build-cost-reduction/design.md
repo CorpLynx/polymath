@@ -58,23 +58,26 @@ changes. Rejected, because the lesson writer reads the summary, so ignoring a re
 leave a lesson that no longer matches its outline entry. The patch also saves the outline's own
 output, which is about $0.40 per revision.
 
-### D2: Later reviews are a mode of the critic prompt
+### D2: Later reviews have their own prompt
 
-`critic.md` gets an input `review_scope` (`full` or `changes`) and `previous_issues` (data).
-`CriticReport` gains `resolved: list[str]` (IDs of previous issues now fixed). In `changes` mode
-the draft input holds the full outline, the rewritten lessons and gate, and `unchanged:
-[{id, title}]`.
+Follow-up reviews use `critic_followup.md`, with output `CriticFollowUpReport` (the critic's report plus
+`resolved`, the ids of earlier issues now fixed). First reviews keep `critic.md` v4 unchanged; both include
+the checklist and reporting rules from shared parts. A first version put both modes in one prompt, and the
+style eval caught fewer style problems in first reviews (2026-12-25 comparison, see `DECISIONS.md`), so the
+modes were split to keep the first review's text exactly as measured. The follow-up's draft input holds the
+full outline, the lessons and gate rewritten since the last review or named by an earlier issue, and
+`unchanged: [{id, title}]`.
 
 Prompt order, with the breakpoint marked by the existing `@cache` line:
 
 ```
 level, goal, brief, objectives, sources        <- same every round
 @cache
-review_scope, previous_issues, draft, validator_report
+previous_issues, draft, validator_report
 ```
 
 The loop in `critic.py` keeps its shape: review, route blocking issues, rewrite, repeat up to
-`MAX_ROUNDS`. Only `review()` changes what it sends.
+`MAX_ROUNDS`. Only `review()` changes what it sends and which prompt it uses.
 
 1-hour cache: the Anthropic adapter's `cache` part flag becomes `cache: "5m" | "1h"`. The critic
 prefix uses `1h` because a round's rewrites can take longer than 5 minutes. Writing a 1-hour cache

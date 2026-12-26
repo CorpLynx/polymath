@@ -20,6 +20,8 @@ CALLS = {
     "outline_revision": ("planner", "OutlinePatch"),
     "lesson_writer": ("writer", "LessonContent"),
     "critic": ("planner", "CriticReport"),
+    # The critic's later reviews, which read only what changed (build-cost-reduction Requirement 3).
+    "critic_followup": ("planner", "CriticFollowUpReport"),
     "tutor": ("writer", "text"),
     "grade": ("fast", "GradeResult"),
     "critique": ("vision", "Critique"),
@@ -36,14 +38,14 @@ VERSIONS = {
     "outline": 4,
     "lesson_writer": 4,
     "eval_rubric": 2,
-    "critic": 5,
+    "critic": 4,
     "gate_quiz": 3,
     "tutor": 3,
     "intake_turn": 3,
     "revise": 3,
 } | dict.fromkeys(["curriculum_map", "placement", "cards_from_selection", "grade", "critique"], 2)
 # Prompts called several times per build with the same leading input: the part above `@cache` is cached.
-CACHED = {"critic", "outline", "outline_revision", "lesson_writer", "gate_quiz"}
+CACHED = {"critic", "critic_followup", "outline", "outline_revision", "lesson_writer", "gate_quiz"}
 # Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the
 # critic and the eval rubric carry it to judge by.
 STYLED = {
@@ -60,6 +62,7 @@ STYLED = {
     "revise",
     "gate_quiz",
     "critic",
+    "critic_followup",
     "eval_rubric",
 }
 
@@ -96,7 +99,8 @@ def test_prompt_contract(name: str) -> None:
 
 def test_lesson_writer_and_critic_carry_the_format_checklist_and_copyright_rules() -> None:
     writer, critic = prompts.load("lesson_writer").system, prompts.load("critic").system
-    for text in (writer, critic):
+    followup = prompts.load("critic_followup").system
+    for text in (writer, critic, followup):
         assert "[[cite:SOURCE_ID @" in text
         assert "`check`" in text and "`callout`" in text and "safety" in text
         assert "600 to 2,500 words" in text
@@ -110,7 +114,7 @@ def test_lesson_writer_and_critic_carry_the_format_checklist_and_copyright_rules
         "Lesson time estimates add up to within 25% of the module estimate.",
         "Quiz questions have exactly one defensible answer (or a clear rubric) and plausible distractors.",
     ):
-        assert item in critic
+        assert item in critic and item in followup
     assert "worked example before" in writer and "every two or three sections" in writer
     assert "{{c1::answer}}" in writer  # the cloze syntax survives: it isn't a placeholder
 

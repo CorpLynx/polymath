@@ -51,8 +51,9 @@ their cost in `DECISIONS.md` with the result.
   - _Requirements: 4.1, 4.2_
 - [x] 3.2 Validator report grouped by item, each problem once
   - _Requirements: 4.3_
-- [x] 3.3 `critic.md` changes mode (version up): `review_scope`, `previous_issues`, `unchanged`,
-  `resolved` in `CriticReport`; stable inputs before `@cache`
+- [x] 3.3 Follow-up reviews in their own prompt, `critic_followup` (first reviews keep `critic` v4 as
+  it was): `previous_issues`, `unchanged`, `resolved` in `CriticFollowUpReport`; stable inputs before
+  `@cache`
   - _Requirements: 3.1, 3.2, 3.3, 3.4_
 - [ ] 3.4 1-hour cache TTL flag in the provider layer, used for the critic prefix (deferred: see
   `DECISIONS.md`, "Build cost: Phase 2"; decide with round timings from the comparison runs)
@@ -71,7 +72,8 @@ their cost in `DECISIONS.md` with the result.
   - _Requirements: 5.4_
 
 - [ ] 5. Comparison run for Phase 2 **(quality bar)**; confirm format issues are at most one per
-  build and record the saving
+  build and record the saving. First run 2026-12-25: cost −49%, style eval failed with both review
+  modes in one prompt; re-check the split prompts (style eval, then the four builds)
   - _Requirements: 2.7, 4.4, 5.3_
 
 - [x] 6. Kept calls on retry
