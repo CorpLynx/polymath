@@ -40,9 +40,10 @@ CALLS = {
 # tutor, intake_turn and revise went to 3 when the app's name became Eratos.
 VERSIONS = {
     "outline": 4,
-    "lesson_writer": 4,
+    "lesson_writer": 5,
     "eval_rubric": 2,
     "critic": 4,
+    "fact_check": 2,
     "gate_quiz": 3,
     "tutor": 3,
     "intake_turn": 3,

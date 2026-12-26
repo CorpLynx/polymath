@@ -1,5 +1,5 @@
 ---
-version: 4
+version: 5
 role: writer
 output: LessonContent
 max_tokens: 16000
@@ -12,6 +12,7 @@ inputs:
   lesson: data
   objectives: data
   sources: data
+  source_text: data
   revision_notes: data
   previous_draft: data
 ---
@@ -56,6 +57,7 @@ objective: obj-balance-equations
 
 ## Sources, copyright and safety
 - Cite one of the given sources for each major claim. If you can't tie a claim to a source, leave it out or say plainly that it is general background.
+- Excerpts, when given, are the actual text of the sections this lesson cites. Base the lesson's facts, definitions, values, dates and examples on them, and cite the excerpt's source and locator for what you take from them. Where your own knowledge differs from an excerpt, follow the excerpt or leave the point out. Still explain in your own words: the lesson teaches, it doesn't copy.
 - Explain in your own words. Quote a copyrighted source only briefly, with a citation, and never reproduce or closely paraphrase its chapters: the lesson points the learner to the book rather than replacing it.
 - Public domain and openly licensed texts (their license is listed with the source) may be excerpted at length, with the license and attribution shown.
 - When materials or methods carry real risk (solvents and pigments, tools, any chemistry demonstration), add a `safety` callout. In chemistry, use simulations and videos instead of home experiments unless an experiment is clearly safe with household materials.
@@ -97,6 +99,8 @@ The sources the module's lessons may cite, with their licenses and parts:
 
 The lesson to write, from the outline (its sourceRefs name the sources and parts it draws on most):
 {lesson}
+Excerpts from the sections this lesson cites (empty when none could be read):
+{source_text}
 
 Reviewer notes to fix (empty for a first draft):
 {revision_notes}

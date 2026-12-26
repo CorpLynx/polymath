@@ -23,7 +23,7 @@ from app.pipeline.stages.verify_rank import Verified
 from app.providers.base import StructuredOutputInvalid
 from app.providers.structured import Check
 from app.schemas.base import APIModel
-from app.schemas.course_package import Quiz
+from app.schemas.course_package import Quiz, SourceRef
 from app.schemas.pipeline import (
     LessonContent,
     LessonPatch,
@@ -33,10 +33,12 @@ from app.schemas.pipeline import (
     OutlineModule,
     Replacement,
 )
+from app.sources.excerpts import Excerpt, excerpt
 
 log = logging.getLogger("polymath.pipeline")
 
 PARALLEL_LESSONS = 3
+MAX_LESSON_EXCERPT_CHARS = 20_000  # two full excerpts, about 5,000 tokens
 MIN_GATE, MAX_GATE = 8, 15
 
 
@@ -201,6 +203,26 @@ def module_sources(module: OutlineModule, verified: Verified) -> list[dict[str, 
     ]
 
 
+async def lesson_excerpts(ctx: BuildContext, refs: list[SourceRef]) -> list[dict[str, Any]]:
+    """The text of the openly licensed source sections in `refs`, for the prompts' `source_text`, at most
+    MAX_LESSON_EXCERPT_CHARS in all. Builds that don't fetch pages (mock builds, offline evals) get none."""
+    if not ctx.verify_links:
+        return []
+    sources = {v.source.id: v.source for v in ctx.output("verify_rank", Verified).sources}
+    wanted = list(dict.fromkeys((r.source_id, r.locator) for r in refs if r.source_id in sources))
+    found: list[Excerpt | None] = await asyncio.gather(
+        *(excerpt(sources[sid], loc, ctx.http, ctx.cache) for sid, loc in wanted)
+    )
+    kept: list[dict[str, Any]] = []
+    left = MAX_LESSON_EXCERPT_CHARS
+    for item in found:
+        if item is None or left <= 0:
+            continue
+        kept.append(item.model_dump(by_alias=True, exclude={"url"}) | {"text": item.text[:left]})
+        left -= len(item.text)
+    return kept
+
+
 def _replace_once(text: str, quote: str, replacement: str, where: str) -> tuple[str, str | None]:
     count = text.count(quote) if quote else 0
     if count != 1:
@@ -289,7 +311,7 @@ async def patch_lesson(
             "lesson": lesson,
             "objectives": [objectives[o].to_objective() for o in module.objective_ids if o in objectives],
             "sources": module_sources(module, verified),
-            "source_text": "",
+            "source_text": await lesson_excerpts(ctx, lesson.source_refs),
             "previous_draft": previous,
             "revision_notes": notes,
         },
@@ -323,6 +345,7 @@ async def write_lesson(
             "lesson": lesson,
             "objectives": [objectives[o].to_objective() for o in module.objective_ids if o in objectives],
             "sources": module_sources(module, verified),
+            "source_text": await lesson_excerpts(ctx, lesson.source_refs),
             "revision_notes": notes,
             "previous_draft": previous if previous is not None and notes else "",
         },

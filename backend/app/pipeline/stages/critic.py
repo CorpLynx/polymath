@@ -22,7 +22,7 @@ from app.pipeline.stages.brief import BriefOutput
 from app.pipeline.stages.outline import revise_outline
 from app.pipeline.stages.package import assemble
 from app.pipeline.stages.verify_rank import Verified
-from app.pipeline.stages.write_module import ModuleContent, write_module
+from app.pipeline.stages.write_module import ModuleContent, lesson_excerpts, write_module
 from app.schemas.base import APIModel
 from app.schemas.pipeline import (
     CriticFollowUpReport,
@@ -147,10 +147,15 @@ async def fact_check(
         items = [item for item in items if item[0] in only]
     gate = asyncio.Semaphore(PARALLEL_FACT_CHECKS)
 
+    refs = {les.id: les.source_refs for les in outline.modules[0].lessons}
+
     async def one(key: str, kind: str, item: Any) -> tuple[str, list[CriticIssue]]:
         async with gate:
+            source_text = await lesson_excerpts(ctx, refs.get(key, []))  # the gate pool cites nothing
             report = await ctx.structured(
-                "fact_check", {**shared, "item_kind": kind, "item": item}, FactCheckReport
+                "fact_check",
+                {**shared, "source_text": source_text, "item_kind": kind, "item": item},
+                FactCheckReport,
             )
         return key, [fact_issue(found, key, outline) for found in report.issues]
 

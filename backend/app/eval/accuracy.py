@@ -93,6 +93,7 @@ def check_values(text: str) -> dict[str, Any]:
         "goal": data["goal"],
         "objectives": [objective],
         "sources": [],
+        "source_text": [],
         "item_kind": "one lesson",
         "item": lesson,
     }
