@@ -1,0 +1,1680 @@
+{
+  "date": "2026-12-25",
+  "provider": "anthropic",
+  "network": true,
+  "passed": true,
+  "courses": [
+    {
+      "name": "intro-chemistry",
+      "status": "succeeded",
+      "seconds": 687.2,
+      "tokens_in": 281019,
+      "tokens_out": 163947,
+      "failure": null,
+      "warnings": 1,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "434 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 434 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "9 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 24.2 h, lessons and gates 24.2 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 4,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The mcq explanation calls the gram \"a prefixed form of the base unit\". This is muddled, because the kilogram is the base unit and already carries the prefix, and the gram is 10^-3 kg.",
+          "The sentence \"The kelvin is capitalized (K) because it is named after a person\" mixes up the unit name and its symbol. The name kelvin is written in lowercase and only the symbol K is capitalized.",
+          "The sentence \"the number of the prefixed unit equals the base unit multiplied by that power\" is confusing. It should say that 1 prefixed unit equals the power of ten times 1 base unit.",
+          "The lesson uses powers of ten, including negative exponents, in the prefix table before scientific notation is taught in the next lesson. A beginner gets no short explanation of what 10^-3 means.",
+          "Exercise (d) says to treat the gram as the base unit for kg, which contradicts the lesson's statement that the kilogram is the SI base unit of mass. The exercise should explain why it uses the gram.",
+          "The parenthetical \"this is general background and not tied to the cited sections\" is generation metadata shown to the learner. The terms \"elementary entities\" and the 2019 redefinition are also unexplained for a beginner.",
+          "The dozen-of-eggs analogy for the mole does not say what it corresponds to or where it stops being accurate. The mole counts a fixed, very large number of particles.",
+          "Some claims have no citation, including the kilogram being the only base unit with a prefix in its name, the capitalization rules, and the mu/u substitution. The LibreTexts source lists no license or year.",
+          "Some prose is rhetorical or filler, for example \"12 tells you nothing\" and \"from the width of an atom to the mass of a cargo of ore\". The phrase \"prefixes combine with one base unit only\" is also unclear, since the real rule is that you don't stack prefixes."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The mcq explanation calls the gram \"a prefixed form of the base unit\". This is muddled, because the kilogram is the base unit and already carries the prefix, and the gram is 10^-3 kg.",
+            "The sentence \"The kelvin is capitalized (K) because it is named after a person\" mixes up the unit name and its symbol. The name kelvin is written in lowercase and only the symbol K is capitalized.",
+            "The sentence \"the number of the prefixed unit equals the base unit multiplied by that power\" is confusing. It should say that 1 prefixed unit equals the power of ten times 1 base unit.",
+            "The lesson uses powers of ten, including negative exponents, in the prefix table before scientific notation is taught in the next lesson. A beginner gets no short explanation of what 10^-3 means.",
+            "Exercise (d) says to treat the gram as the base unit for kg, which contradicts the lesson's statement that the kilogram is the SI base unit of mass. The exercise should explain why it uses the gram.",
+            "The parenthetical \"this is general background and not tied to the cited sections\" is generation metadata shown to the learner. The terms \"elementary entities\" and the 2019 redefinition are also unexplained for a beginner.",
+            "The dozen-of-eggs analogy for the mole does not say what it corresponds to or where it stops being accurate. The mole counts a fixed, very large number of particles.",
+            "Some claims have no citation, including the kilogram being the only base unit with a prefix in its name, the capitalization rules, and the mu/u substitution. The LibreTexts source lists no license or year.",
+            "Some prose is rhetorical or filler, for example \"12 tells you nothing\" and \"from the width of an atom to the mass of a cargo of ore\". The phrase \"prefixes combine with one base unit only\" is also unclear, since the real rule is that you don't stack prefixes."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 5,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The lesson introduces the alternative terms 'mantissa' and 'digit term' for the coefficient, which a beginner doesn't need and which can confuse because 'mantissa' also has a different meaning for logarithms.",
+            "Only the opening paragraph and the closing 'Where to read more' section carry citations. The procedures, the exponent rules and the opening figures (particles in a mole, mass of a hydrogen atom) have no specific citation, so the learner can't trace them to a source.",
+            "Both sources are credible, but the LibreTexts source lists no license or year, and the lesson cites only section numbers without pointing to the passages that support each claim.",
+            "'Invites counting errors with the zeros' gives writing a human motive. A plain statement would be that long strings of zeros are easy to miscount.",
+            "The lesson has an inline check for multiplication but none for division, so the division method is only tested in the end-of-lesson exercise."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the lesson cites only one source (LibreTexts \u00a71.10), and that source's license and year aren't listed. OpenStax \u00a71.6 is available in the source list but isn't used for cross-checking.",
+            "Clarity: the estimate in the problem (6.0 \u00d7 10^-3)(5.0 \u00d7 10^-4) is vague ('10^-7 is a tiny number, so about 3 \u00d7 10^-6'). It should show how the power of ten gives the size.",
+            "Clarity: the lesson never states that a negative exponent means a reciprocal power of ten, so the learner has to rely on the earlier lesson.",
+            "Level fit: the absolute-value notation 1 \u2264 |a| < 10 and the exponent laws are introduced without explanation, which may be unfamiliar to some beginners.",
+            "Plain style: 'The coefficient carries the digits and the power of ten carries the size' is a slogan-like line. The sentence 'Writing such values with long strings of zeros invites mistakes' gives the object human behavior. Both should be replaced with the specific fact, such as that miscounting zeros changes the value by a factor of ten.",
+            "Plain style: 'which is worth reading alongside this lesson' is filler, and 'the step most often done wrong' is an unsupported claim that announces difficulty instead of explaining it.",
+            "Plain style: 'A calculator gives a wrong result when a number is keyed in incorrectly' blames the device. It should say the result is wrong because the entered value was wrong."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 4,
+          "levelFit": 5,
+          "clarity": 5,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The phrase 'A procedure that works for every conversion' overclaims, because the multiply-by-a-factor method fails for offset conversions such as \u00b0C to K or \u00b0F; it should be limited to conversions between proportional units.",
+            "The section on squared and cubed units has no citation, although the LibreTexts source has a matching section (\u00a71.16, Units Raised to a Power) that could back it.",
+            "The callout tip repeats the earlier statement that wrong remaining units mean an upside-down factor, so it adds little; the sentence 'Using 100 once would be a common mistake' also asserts how common the error is without support.",
+            "The second source is a single instructor's college course page whose license and year the source list says are unverified, so it is less authoritative than OpenStax.",
+            "The in-lesson checks (5200 g to kg and 42.0 cm\u00b3 to L) repeat quiz questions q1 and q4 word for word, which reduces the quiz's value as a separate test."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "Only one source (LibreTexts \u00a71.15) is cited, and it is a community-college course with no listed license or year; OpenStax \u00a71.6, which covers dimensional analysis, is in the source list but is not cited.",
+            "The lesson refers to significant figures (\"covered in the significant-figures lessons\") although those lessons come after this one, and it uses scientific notation in answers, so a beginner has to take the digit-count rule on trust.",
+            "The opening instruction to cover each setup and write your own is only repeated in Example 1; later examples print the setup directly after the problem, which weakens the approach described at the top.",
+            "Example 6 includes the phrase \"Keep the units attached to the original fraction\", which is vague, and the tip about placing \"the same unit on the opposite side of the fraction line\" is hard for a beginner to follow without an example.",
+            "Some wording is loose or unsupported: \"a wrong number usually traces back to one factor written upside down\", \"Three quick checks catch most errors\", and \"happened to work by luck\" state claims without evidence.",
+            "Flashcard c4 has a front answer of 1 but a back of \"1 mL\", which is inconsistent with the other cloze cards."
+          ]
+        },
+        "m1-l6": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "Every conversion, quiz answer and flashcard checks out numerically, so the deductions are for precision and consistency rather than factual errors.",
+            "Significant figures are handled inconsistently: Problem 2 turns 350 mL into 0.350 L and Problem 9 turns 250 \u00b5m into 0.250 mm, which implies three significant figures from a number that is ambiguous. Problem 5 gives 2500 cm\u00b3 from 2.5 L with no comment. The significant-figures lessons come later, so the lesson should either note this or choose unambiguous values.",
+            "The sentence in Problem 1, 'so 1000 g goes in the denominator of the factor's side that holds grams', is garbled and hard to parse. It should say that the factor is written with grams in the denominator so the grams cancel.",
+            "The cubing aside (1 m\u00b3 = (100 cm)\u00b3 = 10\u2076 cm\u00b3) uses powers of units, which the course has not taught and no worked example covers. It is correct, but a beginner may be confused by it.",
+            "The SI base units, the prefix table and the 1 mL = 1 cm\u00b3 equality have no citation. Only the method paragraph and the closing pointer are cited, so these major claims should cite OpenStax \u00a71.4 or LibreTexts \u00a71.13.",
+            "The table column 'Equality with the base unit' lists 1 km = 1000 m, and the lesson says nothing about the kilogram being the base unit that already contains a prefix, which could confuse a beginner. Mass conversions with kg in the practice problems depend on this point.",
+            "Some phrasing is loose, for example 'Passing through the base unit is a reliable route' and 'a quick plausibility check', which could state the reason more directly. These are minor and the rest of the prose is plain and specific."
+          ]
+        },
+        "m1-l7": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The OpenStax citation for the rounding advice and the closing 'measurement results' pointer is \u00a71.6, which covers mathematical treatment such as unit conversions; significant figures and rounding are in \u00a71.5, so the locator looks wrong.",
+            "The lesson covers counting rules, exact numbers, rounding, all four arithmetic operations and combined calculations in 20 minutes, which overlaps the separate next lesson 'Significant figures in calculations' and is heavy for a beginner.",
+            "The tip callout 'When a value has a unit conversion, such as 100 cm = 1 m, treat the conversion factor as exact' is clumsy and not well placed before the learner has practised unit conversions with this rule.",
+            "The final exercise bundles a three-factor volume and a sum into one prompt, and its hints largely give away the limiting value, so it checks little independent reasoning.",
+            "'A calculator doesn't know any of this' gives software a human trait; state instead that a calculator displays all digits regardless of the precision of the inputs.",
+            "The Berger LibreTexts source is a reasonable beginner course but has no listed license or year, so it is less authoritative than the OpenStax text that supports only part of the lesson."
+          ]
+        },
+        "m1-l8": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 5,
+          "notes": [
+            "Only one citation appears in the whole lesson. The multiplication/division rule, the addition/subtraction rule, the rounding rule and the multistep advice carry no citation, even though the cited LibreTexts text covers them in \u00a71.12 and the OpenStax core source covers them in \u00a71.6.",
+            "The one citation sits on the definition and counting rules for significant figures. The cited source lists those in \u00a71.11, so \u00a71.12 looks like the wrong locator for that sentence.",
+            "The core OpenStax source is never cited. The lesson relies on the non-core LibreTexts text, whose license and year the source record says are unchecked.",
+            "The rounding rule covers only 'first dropped digit 5 or more rounds up' and does not say how a dropped digit of exactly 5 is handled. The table's 7.85 \u2192 7.9 depends on this, which could confuse a beginner who has met round-half-to-even.",
+            "Practice exercise 4 is hard to picture: one balance reading is the 'mass' of the solid and a second reading is of 'the container alone'. Saying that the first reading is the solid plus its container would make the subtraction step clear.",
+            "The lesson assumes scientific notation from earlier lessons without a brief reminder, and practice exercise 5 needs that skill. This is acceptable in sequence but slightly weak for a stand-alone beginner.",
+            "'Check which operation you are doing before you count' is a mild command-style line. It could be replaced by the fact that the two rules limit the answer in different ways."
+          ]
+        },
+        "m1-l9": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The methane combustion equation CH4 + 2O2 -> CO2 + 2H2O appears before the course teaches equations, balancing or coefficients, and the lesson does not say it is only an illustration, so a beginner may be confused.",
+            "The worked-example table does not apply the stated second question (can it be broken down chemically?) to the copper wire and sucrose rows. The reasoning uses 'one kind of atom' and 'fixed ratio' instead, so the table does not match the procedure it introduces.",
+            "The heading 'Evidence for each kind of change' does not match the content, which lists only signs of chemical change and then cautions that they are not proof.",
+            "Terms such as alloy and precipitate are used with little or no definition; precipitate is only glossed in a parenthesis, and alloy is never explained.",
+            "Some sentences are slogan-like, for example 'These are signs, not proof.' The cause of the temperature change when some solids dissolve is not given.",
+            "Several claims have no citation: the definitions of physical and chemical properties, the 118-element count (tagged 'general background'), and the milk and scale remark. The libretexts source lists no license or date, so it is weaker than OpenStax.",
+            "Quiz question 4 is wordy and slightly artificial: 'the liquid is collected' implies condensation without saying so, and a matching boiling point alone does not prove that no change occurred."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 4.67,
+        "levelFit": 4.11,
+        "clarity": 4.22,
+        "sourceQuality": 3.89,
+        "plainStyle": 4.11
+      },
+      "cost_usd": 1.9244,
+      "cost_by_stage": {
+        "curriculum_map": 0.1025,
+        "verify_rank": 0.0085,
+        "outline": 0.4796,
+        "write_module": 0.7826,
+        "critic": 0.5512
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.8473,
+        "outline": 0.4796,
+        "critic": 0.3042,
+        "critic_followup": 0.1129,
+        "curriculum_map": 0.1025,
+        "gate_quiz": 0.0694,
+        "source_rank": 0.0085
+      },
+      "rubric_cost_usd": 0.6993,
+      "repairs": 1,
+      "cutoff_retries": 0,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 7,
+          "blocking": 2,
+          "resolved": 0,
+          "kinds": {
+            "grounding": 3,
+            "style": 3,
+            "other": 1
+          },
+          "severities": {
+            "major": 2,
+            "minor": 5
+          },
+          "targets": {
+            "lesson": 6,
+            "outline": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 2,
+          "gateRewritten": false
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 1,
+          "blocking": 0,
+          "resolved": 2,
+          "kinds": {
+            "style": 1
+          },
+          "severities": {
+            "minor": 1
+          },
+          "targets": {
+            "lesson": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "critic_issues": [
+        {
+          "round": 1,
+          "prompt": "critic",
+          "issues": [
+            {
+              "itemId": "m1-l1",
+              "severity": "major",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The sentence \"each of the last three is a factor of 1000 smaller than the one before it\" is wrong. The last three prefixes in the table are milli, micro and nano. Milli is only a factor of 10 smaller than centi, so the claim contradicts the table beside it.",
+              "fix": "Say that milli, micro and nano are each 1000 times smaller than the one before. Say that centi is 10 times larger than milli, or drop the claim about centi."
+            },
+            {
+              "itemId": "m1-l2",
+              "severity": "major",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "In worked example 6, \"When the coefficient gets larger by moving the point one place left, the exponent goes up by one\" is wrong. In 20 \u00d7 10^3 \u2192 2.0 \u00d7 10^4, moving the point left makes the coefficient smaller, and the exponent rises to keep the value the same.",
+              "fix": "Rewrite as: \"Moving the decimal point one place left makes the coefficient 10 times smaller, so the exponent increases by one to keep the value the same.\""
+            },
+            {
+              "itemId": "m1-l1",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "The sentence \"the number of the prefixed unit equals the base unit multiplied by that power\" is garbled and loses the meaning.",
+              "fix": "Write: \"One prefixed unit equals the base unit multiplied by that power of ten, so 1 km = 10^3 m.\""
+            },
+            {
+              "itemId": "m1-l1",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "\"The kelvin is capitalized (K) because it is named after a person\" mixes the unit name with its symbol. The unit name \"kelvin\" is written lowercase, and only the symbol K is capitalized.",
+              "fix": "Write: \"The symbol K is capitalized because the unit is named after Lord Kelvin, but the unit name kelvin is written in lowercase, like meter and second.\""
+            },
+            {
+              "itemId": "m1-l7",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"A calculator doesn't know any of this.\" gives the device cognition and is written for effect.",
+              "fix": "State the fact: \"A calculator displays as many digits as its screen allows, regardless of the precision of the inputs, so you must round the result yourself.\""
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "The sentence in Problem 1, \"so 1000 g goes in the denominator of the factor's side that holds grams\", is garbled. The lesson also spells \"metre\" and \"centimetre\", while the rest of the module uses \"meter\".",
+              "fix": "Write: \"The given unit is g, so the factor is written with 1000 g in the denominator.\" Use \"meter\" and \"centimeter\" consistently."
+            },
+            {
+              "itemId": "m5-l4",
+              "severity": "minor",
+              "kind": "other",
+              "part": "other",
+              "problem": "The lesson summary says \"an interactive three-dimensional model simulation where one is available\". A lesson cannot depend on a resource that may not exist, and no source is specified.",
+              "fix": "Name a specific free simulation and add it to sourceRefs, or remove the simulation and rely on the textbook diagrams."
+            }
+          ],
+          "resolved": []
+        },
+        {
+          "round": 2,
+          "prompt": "critic_followup",
+          "issues": [
+            {
+              "itemId": "m1-l1",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "In the Prefixes section, \"the number of the prefixed unit equals the base unit multiplied by that power\" is garbled. It does not say what equals what, so a beginner cannot tell how a prefix changes a quantity.",
+              "fix": "Replace it with: \"A prefixed unit equals the base unit multiplied by that power of ten, so 1 km = 10^3 m and 1 mg = 10^-3 g.\""
+            }
+          ],
+          "resolved": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "replay": null,
+      "passed": true
+    },
+    {
+      "name": "beginner-latin",
+      "status": "succeeded",
+      "seconds": 779.5,
+      "tokens_in": 297796,
+      "tokens_out": 172049,
+      "failure": null,
+      "warnings": 1,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "8 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 8 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "7 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 19.8 h, lessons and gates 19.8 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "1 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 3,
+        "levelFit": 4,
+        "clarity": 3,
+        "sourceQuality": 3,
+        "plainStyle": 4,
+        "notes": [
+          "The rule of thumb for telling vowel V from consonant V (before a vowel is consonant, before a consonant or word end is vowel) is only a heuristic, and it is stated as if it were reliable.",
+          "The sentence 'Others keep v for both and write servvs or vivvs in capitals only' is garbled: it mixes lowercase spelling with capitals and does not describe a real convention clearly.",
+          "Step 5 of the VIVVS worked example depends on the next step ('see the next step'), so the reasoning is circular for a beginner. The V is resolved by looking ahead at the third V.",
+          "The Collar citation supports no specific claim. The sentence about it is filler ('worth reading to see how one school textbook handles these conventions'), and an 1886 text is not checked for the claims it appears to back.",
+          "Wikipedia's Latin article is flagged as orientation only, yet it is the sole citation for the 23-letter count and the Y/Z/K claims. A better alphabet or pronunciation reference would be stronger.",
+          "Uncited claims, such as the Roman inscription spelling SERVVS and K surviving in Kalendae, rest on 'general background' or no source.",
+          "Flashcard c4 blanks only Y while the back says 'Y (and Z)', so the card is inconsistent. Y and Z also appear in the lesson's own differences list without a clear cue.",
+          "The lesson says U is not in the classical alphabet but the course then uses u in every word. The distinction between the classical 23-letter set and the course's printed spelling could be stated more plainly.",
+          "Minor style: 'The separation is a printing convention that came later' is fine, but 'it is worth reading' and 'In practice you learn which words...' are mild padding."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 3,
+          "levelFit": 4,
+          "clarity": 3,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The rule of thumb for telling vowel V from consonant V (before a vowel is consonant, before a consonant or word end is vowel) is only a heuristic, and it is stated as if it were reliable.",
+            "The sentence 'Others keep v for both and write servvs or vivvs in capitals only' is garbled: it mixes lowercase spelling with capitals and does not describe a real convention clearly.",
+            "Step 5 of the VIVVS worked example depends on the next step ('see the next step'), so the reasoning is circular for a beginner. The V is resolved by looking ahead at the third V.",
+            "The Collar citation supports no specific claim. The sentence about it is filler ('worth reading to see how one school textbook handles these conventions'), and an 1886 text is not checked for the claims it appears to back.",
+            "Wikipedia's Latin article is flagged as orientation only, yet it is the sole citation for the 23-letter count and the Y/Z/K claims. A better alphabet or pronunciation reference would be stronger.",
+            "Uncited claims, such as the Roman inscription spelling SERVVS and K surviving in Kalendae, rest on 'general background' or no source.",
+            "Flashcard c4 blanks only Y while the back says 'Y (and Z)', so the card is inconsistent. Y and Z also appear in the lesson's own differences list without a clear cue.",
+            "The lesson says U is not in the classical alphabet but the course then uses u in every word. The distinction between the classical 23-letter set and the course's printed spelling could be stated more plainly.",
+            "Minor style: 'The separation is a printing convention that came later' is fine, but 'it is worth reading' and 'In practice you learn which words...' are mild padding."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the pronunciation guidance rests on an 1886 school grammar and a general Wikipedia article, with no modern pronunciation reference or audio, and the locators (\"chapter on pronunciation: vowels\", \"Phonology\") are vague.",
+            "Clarity: the callout says listening to a recording helps more than any description, but the lesson supplies no audio or link, so the learner cannot act on it.",
+            "Level fit: the lesson mentions past tense, grammatical function, stress and \"by land, from land\" (ablative) before the course has taught them, which a beginner may find confusing, even though it points ahead to later lessons.",
+            "Level fit: several English comparison words are only approximate (for example short o as in \"off\", short a as in \"aha\"), and the lesson itself admits this and offers no fallback for learners whose accents differ.",
+            "Plain style: some sentences are written for effect or are slogan-like, such as \"it is part of the vocabulary, not a decoration\" and \"For now, the point is that each vowel is read with its own steady length and quality\".",
+            "Plain style: the \"Never read...\" and \"A few habits help\" lines are command-style advice, and the word \"never\" is stronger than the facts need.",
+            "Clarity: the length-guideline section lists three rules but only the third has a worked example, and \"pastor\" is introduced before the learner knows about syllable weight."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 3,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The list 2 intro says \"Several of them have two long vowels\", but only \u014dr\u0101tor has two long vowels, so the statement is wrong. Strictly, a factual error caps accuracy at 2; this is a minor slip in the lesson's own description, so I scored it 3.",
+            "The lesson cites wikipedia-en-latin three times, but the source list contains only Collar's book, so those citations cannot be checked against the listed sources.",
+            "The vowel-quality claims are supported by vague locators such as \"pronunciation section, vowels\" and by a single 1886 textbook with no check of its content. The \"ten vowel sounds\", \"twice as long\" and 'put'/'cot' comparisons have no precise source.",
+            "Some prose is awkward or garbled: \"roughly twice as long as a rule of thumb\", the hint \"there are three long and short vowels: i, e, a\", and \"The vowels of Collar's pronunciation chapter and its exercises give more words\".",
+            "The tip callout ends with a slogan-like line, \"Length, not volume, is what you are practicing.\", which restates the point for effect.",
+            "The sentence \"M\u012bles R\u014dmam amat\" uses an accusative and a verb the learner has not met yet, and the lesson does not say it is for pronunciation only.",
+            "The \"type macrons from a description\" tasks give the answer in the prompt, so they test copying more than knowledge of vowel length, and the three check questions repeat the same skill."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The claim that Collar's book gives a short list of rules and that 'this lesson follows the same plan' cannot be checked, because the source has no section data and the locator is a vague chapter description.",
+            "The statement that soft c and g are 'the most common error for English speakers' is presented as fact and cited to Collar, but no support for it is given.",
+            "The sources are weak for a pronunciation lesson: Collar's book is from 1886 and uses older conventions such as j, and the Wikipedia article is general orientation only. There is no audio or modern pronunciation source, and the citation locators are coarse.",
+            "The lesson uses the terms 'voiceless', 'trill or tap' and 'diaeresis' without defining them, and shows stressed syllables in capitals (pu-EL-lai) before the stress rule is taught in a later lesson.",
+            "The 'check each letter in this order' procedure is arbitrary and doesn't match how a learner reads a word left to right. The worked examples don't follow that order.",
+            "Some wording is slightly figurative or stiff, such as 'The letter i has two jobs' and 'Say it in every position', and could be replaced with plain statements such as 'i is a vowel in some positions and a consonant in others'.",
+            "The quiz and cards mostly repeat the lesson's check questions word for word, which adds little practice variety, and the 'SEE-vis' style distractors are easy."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Sourcing is thin. The only source is an 1886 grammar with no section list, so the pronunciation claims cannot be checked against it. Most claims (v as w, consonant i as y, s always voiceless, r pronounced everywhere) carry no citation, and the same locator is cited twice.",
+            "The locators disagree: the in-text citations say 'introductory section on pronunciation' and the sourceRefs entry says 'chapter on pronunciation: exercises'. The lesson also admits that the v\u0113n\u012b, v\u012bd\u012b, v\u012bc\u012b attribution and the Gallic War opening line are not from its sources, so those facts rest on no source at all.",
+            "The claim that short and long vowels differ in quality 'for e and i' is incomplete, since o and u differ in quality too. The respelling key also leaves short and long a, o and u approximate, which weakens the practice.",
+            "Beginner terms are used without being defined: 'voiceless', 'glide' and 'trilled or tapped'. 'Voiceless' appears in the explanation and in a quiz option, and the learner has no way to hear the difference from the text.",
+            "The respelling system is mostly consistent but ambiguous in places, for example 'keye-sahr', 'seye-peh' and 'ih' versus 'ee'. The lesson also separates respelling chunks from syllable breaks, which adds a little confusion.",
+            "Some wording has a slight personification or an inconsistency: 'The letter i has two jobs', and 'Your English r is acceptable... but the sound should always be present'. The meta note 'this line is general background and is not taken from the listed sources' reads as stiff and interrupts the teaching.",
+            "The maior example, with i between vowels read as mah-yor, glosses over the doubled consonant sound (mai-yor) without saying so. The simplification is fine for a beginner but is not flagged."
+          ]
+        },
+        "m1-l6": {
+          "accuracy": 2,
+          "levelFit": 4,
+          "clarity": 3,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Quiz question m1-l6-q1 has a wrong explanation: it says the single consonant g goes with the following vowel and writes this as 'ma-'. The g actually goes with the following i (ma-gis-ter), and the 'ma' syllable comes from m and a.",
+            "The sentence about x is muddled: 'the syllable before it ends where the x begins' does not say whether x stays with the preceding vowel or splits as c-s. No example shows the division, and no worked word contains x apart from dux.",
+            "The text says 'work through four steps' but lists three steps and then a note about two-syllable words, so the count does not match.",
+            "Both sources are 1886 and 1898 textbooks, and the citation locators ('chapter on syllables and accent') are generic. The source metadata lists no sections, so a reader cannot verify them. Modern sources on pronunciation and stress are missing.",
+            "The terms 'stop', 'penult' and 'antepenult' are used with little introduction. 'Stop' is only defined by listing letters, and 'penult' and 'antepenult' appear as bold terms with a one-line gloss. Both are manageable but slightly demanding for a beginner.",
+            "The stated objective uses the vague word 'ordinary' ('divide ordinary Latin words'). The callout on stop plus l or r gives an exception without saying which words it affects, and it could confuse a beginner.",
+            "The cloze card on long-by-position syllables and the main text mention x and z, but the lesson gives no example of z and no word with x divided into syllables."
+          ]
+        },
+        "m1-l7": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The section \"Practice: four- and five-syllable words\" includes r\u0113g\u012bna, which the solution itself counts as three syllables, so the heading and exercise don't match.",
+            "The lesson uses \"closed syllable\" (in the solution for Gallia and in the error paragraph) without defining it, and \"stop\" in the note about patrem, which a beginner may not know.",
+            "The sentence \"The most frequent error is treating a closed syllable such as gis as short\" gives no evidence for \"most frequent\". It should be rephrased as a common error or tied to a source.",
+            "The lesson relies on a single 1886 textbook, cited only as \"chapter on syllables and accent\". The sourceRefs locator says \"exercises\" instead, and neither points to a specific section a learner could look up.",
+            "The lesson doesn't mention that x counts as two consonants for length by position. It only needs a short note, but the omission leaves the rule incomplete for later words."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 3.71,
+        "levelFit": 4.0,
+        "clarity": 3.71,
+        "sourceQuality": 3.0,
+        "plainStyle": 4.0
+      },
+      "cost_usd": 2.0643,
+      "cost_by_stage": {
+        "curriculum_map": 0.1174,
+        "verify_rank": 0.0065,
+        "outline": 0.1975,
+        "write_module": 0.8258,
+        "critic": 0.9172
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 1.0575,
+        "critic": 0.333,
+        "critic_followup": 0.2659,
+        "outline": 0.1975,
+        "curriculum_map": 0.1174,
+        "gate_quiz": 0.0865,
+        "source_rank": 0.0065
+      },
+      "rubric_cost_usd": 0.305,
+      "repairs": 2,
+      "cutoff_retries": 0,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 19,
+          "blocking": 5,
+          "resolved": 0,
+          "kinds": {
+            "grounding": 4,
+            "style": 6,
+            "coverage": 1,
+            "other": 1,
+            "format": 2,
+            "copyright": 1,
+            "quiz": 2,
+            "prerequisites": 1,
+            "timing": 1
+          },
+          "severities": {
+            "blocker": 1,
+            "minor": 14,
+            "major": 4
+          },
+          "targets": {
+            "lesson": 17,
+            "gate": 1,
+            "outline": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 4,
+          "gateRewritten": false
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 7,
+          "blocking": 1,
+          "resolved": 5,
+          "kinds": {
+            "grounding": 3,
+            "style": 2,
+            "prerequisites": 1,
+            "format": 1
+          },
+          "severities": {
+            "major": 1,
+            "minor": 6
+          },
+          "targets": {
+            "lesson": 7
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 1,
+          "gateRewritten": false
+        },
+        {
+          "round": 3,
+          "scope": "changes",
+          "issues": 2,
+          "blocking": 0,
+          "resolved": 1,
+          "kinds": {
+            "grounding": 1,
+            "style": 1
+          },
+          "severities": {
+            "minor": 2
+          },
+          "targets": {
+            "lesson": 2
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "critic_issues": [
+        {
+          "round": 1,
+          "prompt": "critic",
+          "issues": [
+            {
+              "itemId": "m1-l1",
+              "severity": "blocker",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The worked example for VIVVS is wrong. It treats the second V as the vowel ('comes right after a consonant sound and before s') and ends with 'consonant v, vowel i, vowel u, then s'. VIVVS has three Vs: the first and second are consonants and the third is the vowel, so the word is v-i-v-u-s. The step list also skips the middle V.",
+              "fix": "Redo the steps for three Vs: first V is consonant v, I is a vowel, second V (after a vowel, before another V) is consonant v, third V (before s) is vowel u. Result: vivus. Make the exercise hint 'In VIVVS, the two V letters in the middle and end are not the same' match this."
+            },
+            {
+              "itemId": "m1-l1",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "The sentence 'Others keep v for both and write *servvs* or *vivvs* in capitals only' is garbled. It mixes lowercase spellings with capital-only inscription spelling.",
+              "fix": "State that inscriptions and capital-only texts write SERVVS and VIVVS with V for both sounds, and that modern editions that separate the letters print servus and vivus."
+            },
+            {
+              "itemId": "m1-l1",
+              "severity": "minor",
+              "kind": "coverage",
+              "part": "body",
+              "problem": "The K section says 'the details are covered with consonant pronunciation later', but lesson m1-l4 never mentions k. This is a promise the course does not keep.",
+              "fix": "Remove the forward reference, or add one sentence in m1-l4 saying that k, like c, is pronounced as in English kit."
+            },
+            {
+              "itemId": "m1-l4",
+              "severity": "major",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The summary checklist at the end says 'any i before a vowel or between vowels (y)'. This contradicts the rule given earlier (consonant i only at the start of a word before a vowel, or between two vowels). Read literally it would misread Gallia, filia and similar words, where i follows a consonant and stays a vowel.",
+              "fix": "Rewrite the checklist item to match the rule above: 'any i at the start of a word before a vowel, or between two vowels (y)'."
+            },
+            {
+              "itemId": "m1-l4",
+              "severity": "major",
+              "kind": "style",
+              "part": "body",
+              "problem": "The worked example opens with an unedited self-correction: 'Worked example: *Caesar v\u0113nit*? No; take the word *i\u0101nua* (door).' This is a drafting remnant and confuses the reader.",
+              "fix": "Open with 'Worked example: i\u0101nua (door).' and delete the abandoned Caesar v\u0113nit line."
+            },
+            {
+              "itemId": "m1-l4",
+              "severity": "minor",
+              "kind": "other",
+              "part": "body",
+              "problem": "The text refers to 'Chapter 1 of this module' for the j/i spelling difference, but the course has lessons, not chapters. The reader has to guess where that material is.",
+              "fix": "Change it to 'lesson m1-l1'."
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "major",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The respellings 'low-doh' (laud\u014d) and 'low-daht' (laudat) conflict with the lesson's own key, where au is 'ow' as in 'how'. Written this way, 'low' reads as 'loh', which is the wrong sound.",
+              "fix": "Respell with a clear au sound, for example 'lowd-oh' and 'lowd-aht' (ow as in how), and use one consistent diphthong notation in the key and every solution."
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "The lesson says 'Your English r is acceptable while you learn', which undercuts the earlier requirement of a trilled or tapped r (and lesson m1-l4). It also contains the meta remark 'that attribution is general background and is not taken from the course sources', which reads stiffly.",
+              "fix": "Say that the English r is a temporary approximation and the goal is a tap or trill. State the Caesar attribution plainly, or cite a source for it."
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "other",
+              "problem": "The ae respellings are inconsistent: 'eye' in the key, 'seye-peh', 'keye-sahr', and 'ai' in m1-l4 (KAI-sar). Learners get conflicting notation for the same sound.",
+              "fix": "Choose one respelling for ae (for example 'eye') and use it in m1-l4, m1-l5 and the gate explanations."
+            },
+            {
+              "itemId": "m1-l2",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "The sentence 'so it is part of the vocabulary, not a decoration' is a slogan and does not state the fact behind it.",
+              "fix": "Replace it with a statement such as 'Vowel length separates words like liber (book) and l\u012bber (free), so it must be learned with each word.'"
+            },
+            {
+              "itemId": "m1-l3",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "'The vowels of Collar's pronunciation chapter and its exercises give more words of the same kind for further practice' is garbled; vowels do not give words.",
+              "fix": "Write: 'Collar's pronunciation chapter and its exercises contain more words of the same kind for further practice.'"
+            },
+            {
+              "itemId": "m1-l3",
+              "severity": "minor",
+              "kind": "format",
+              "part": "other",
+              "problem": "The body cites wikipedia-en-latin (Phonology, Orthography) and an 'introductory/pronunciation section' of the textbook, but the lesson's sourceRefs list only 'chapter on pronunciation: exercises'. The same mismatch occurs in m1-l5. Locators also differ between the outline and the lessons.",
+              "fix": "Make each lesson's sourceRefs list every source and locator cited in its body, with matching locator wording."
+            },
+            {
+              "itemId": "m1-l2",
+              "severity": "minor",
+              "kind": "copyright",
+              "part": "body",
+              "problem": "The lesson calls Collar's textbook 'a public-domain school grammar' and attributes the sources to Collar. The source metadata gives license null and no author, so neither the licence nor the identification is supported.",
+              "fix": "Remove the public-domain claim and 'Collar' attribution unless the source record confirms them, or refer to the book by its listed title. Keep any quotation or close paraphrase minimal."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "major",
+              "kind": "quiz",
+              "part": "quiz",
+              "problem": "The explanation for m1-l6-q1 says 'Two consonants (gs) between vowels are split'. Magister has a single g between a and i and the pair st between i and e, and the explanation itself then says 'single consonant g'. It contradicts itself and names the wrong cluster.",
+              "fix": "Rewrite: 'The single consonant g goes with the following vowel (ma-). The two consonants st between i and e are split, so s stays with i and t goes forward: ma-gis-ter.'"
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "The text says 'work through four steps' but gives three steps plus a note about two-syllable words.",
+              "fix": "Say 'three steps' and number them, or list the four steps as count/divide, check the penult, assign stress."
+            },
+            {
+              "itemId": "m1-l7",
+              "severity": "minor",
+              "kind": "prerequisites",
+              "part": "body",
+              "problem": "The lesson says words with a stop plus l or r 'need an extra rule that comes up later', but m1-l6 already teaches that rule (pa-tris, a-gri) and a callout on it. The lessons disagree. 'Closed syllable' is also used without being defined.",
+              "fix": "Refer to the rule in m1-l6 instead of 'later', or drop the sentence. Define 'closed syllable' (a syllable that ends in a consonant) or replace it with 'a syllable ending in a consonant'."
+            },
+            {
+              "itemId": "m1-g14",
+              "severity": "minor",
+              "kind": "quiz",
+              "part": "quiz",
+              "problem": "The ordering question lists its options already in the correct order, so the answer is visible if options are displayed as stored. Step 2 ('If there are only two syllables') also reads as an optional branch rather than a sequential step.",
+              "fix": "Store the options in a scrambled order, and word the steps as a strict sequence."
+            },
+            {
+              "itemId": "m1-l4-c7",
+              "severity": "minor",
+              "kind": "format",
+              "part": "card",
+              "problem": "The card tests two ideas (au = ow in how, oe = oy in boy) with two blanks. This breaks the one-idea-per-card rule.",
+              "fix": "Split it into two cards, one for au and one for oe."
+            },
+            {
+              "itemId": "m9-l2",
+              "severity": "minor",
+              "kind": "timing",
+              "part": "other",
+              "problem": "This lesson is estimated at 25 minutes, above the learner's stated 20 minutes per day.",
+              "fix": "Split the project into two sessions of about 12 to 15 minutes, or reduce the estimate and scope to 20 minutes."
+            }
+          ],
+          "resolved": []
+        },
+        {
+          "round": 2,
+          "prompt": "critic_followup",
+          "issues": [
+            {
+              "itemId": "m1-l6",
+              "severity": "major",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The long-by-position bullet gives \"rex\" as an example of a short vowel in a long syllable (\"as in *mag-nus*, *ter-ra* and *rex*. The vowel itself is still pronounced short\"). The vowel of r\u0113x is long, and the lesson itself writes \"*r\u0113x*\" in the one-syllable stress example.",
+              "fix": "Replace \"rex\" with a word whose vowel really is short, such as \"dux\" (genitive ducis), or drop it. Keep the macron form r\u0113x in the one-syllable stress example."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The opening statement \"A Latin word has as many syllables as it has vowels and diphthongs\" does not fit aqua and equi, which rule 4 later divides as a-qua and e-qui. The u after q is not a separate vowel, so counting vowel letters gives three syllables for aqua.",
+              "fix": "Add an exception: the u in qu does not count as a vowel (aqua has two syllables). Also say that consonant i and v are not counted."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"work through four steps\" is followed by only three (\"First...\", \"Next...\", \"Then...\"). The sentence \"A word of two syllables needs only the first step\" is also unclear, since a two-syllable word needs no stress decision at all.",
+              "fix": "Say \"three steps\". Replace the last sentence with \"A word of two syllables is always stressed on the first syllable, so the steps are only needed for words of three or more syllables.\""
+            },
+            {
+              "itemId": "m1-l1",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"Others keep v for both and write *servvs* or *vivvs* in capitals only\" is confusing. Lowercase forms are shown for capital-only writing, and the sentence adds nothing to the contrast with the separated spelling.",
+              "fix": "Replace it with: \"Some editions print V (or v) for both sounds, as in the inscription SERVVS.\" Do not give lowercase forms in this sentence."
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "minor",
+              "kind": "prerequisites",
+              "part": "body",
+              "problem": "The hint \"Split each word into syllables first, then respell the syllables\" asks for syllable division, which is taught in the next lesson (m1-l6). The key also says the respelling hyphens \"do not always match the Latin syllable breaks\".",
+              "fix": "Remove the syllable-splitting hint, or change it to \"Respell the word chunk by chunk, using the key.\""
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "other",
+              "problem": "The lesson cites the locator \"introductory section on pronunciation\", but sourceRefs lists only \"chapter on pronunciation: exercises\". Diphthongs are respelled as eye/ow/oy here and as ai/ow/oy (KAI-sar, pu-EL-lai) in m1-l4, with no note on the change.",
+              "fix": "Add the cited locator to sourceRefs or align the citations with the listed one. Add a sentence to the key saying that \"eye\" here is the same sound as \"ai\" in m1-l4."
+            },
+            {
+              "itemId": "m1-l4-c7",
+              "severity": "minor",
+              "kind": "format",
+              "part": "card",
+              "problem": "The card tests two ideas: au as ow in how, and oe as oy in boy (c1 and c2 on one card). Each card should hold one idea.",
+              "fix": "Split it into one card for au and one for oe."
+            }
+          ],
+          "resolved": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": "critic_followup",
+          "issues": [
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The sentence \"the syllable before it ends where the x begins\" is unclear and seems to conflict with the lesson's own use of dux as a syllable that contains x. In syllable division the x stays with the vowel before it (dux, dix-it). The syllable is long because the short vowel is followed by x.",
+              "fix": "Rewrite to say that x counts as two consonants (cs) for syllable weight. For example: \"x is written as one letter but sounds like cs, so a short vowel before it makes a long syllable, as in dux and dix-it.\""
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"To apply the rule, work through four steps\" is followed by only three sequential steps (\"First\u2026 Next\u2026 Then\u2026\") and a note about two-syllable words.",
+              "fix": "Say \"three steps\", and put the two-syllable case in a separate sentence."
+            }
+          ],
+          "resolved": [
+            "p1"
+          ]
+        }
+      ],
+      "replay": null,
+      "passed": true
+    },
+    {
+      "name": "quantum-cryptography",
+      "status": "succeeded",
+      "seconds": 696.3,
+      "tokens_in": 294805,
+      "tokens_out": 163376,
+      "failure": null,
+      "warnings": 1,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "165 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 165 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "8 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 25.5 h, lessons and gates 25.5 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "pass",
+          "detail": "2 ordering rules hold"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "skip",
+          "detail": "not a craft course"
+        }
+      ],
+      "rubric": {
+        "accuracy": 5,
+        "levelFit": 5,
+        "clarity": 4,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The callout repeats the closing paragraph of the Modulus section almost word for word, which is filler.",
+          "The lesson tells the reader to picture a+bi as the point (a, b) but gives no figure or coordinates example, so a beginner has nothing concrete to look at.",
+          "The sentence 'This picture becomes important when we measure size and when we meet polar form' announces importance instead of stating the fact. It should say that the modulus is the distance from the origin.",
+          "Only one source is cited, and the lesson attributes the modulus idea to the same property the source uses for division. A reader cannot tell whether \u00a72.4 of the source covers the modulus.",
+          "Section-level citations such as '\u00a72.4' are coarse, and no citation supports the motivating claim that qubit amplitudes can be complex."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 5,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The callout repeats the closing paragraph of the Modulus section almost word for word, which is filler.",
+            "The lesson tells the reader to picture a+bi as the point (a, b) but gives no figure or coordinates example, so a beginner has nothing concrete to look at.",
+            "The sentence 'This picture becomes important when we measure size and when we meet polar form' announces importance instead of stating the fact. It should say that the modulus is the distance from the origin.",
+            "Only one source is cited, and the lesson attributes the modulus idea to the same property the source uses for division. A reader cannot tell whether \u00a72.4 of the source covers the modulus.",
+            "Section-level citations such as '\u00a72.4' are coarse, and no citation supports the motivating claim that qubit amplitudes can be complex."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 5,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the modulus definition and the identity z times its conjugate equals |z|^2 are cited to \u00a72.4, but the source summary says that section covers only rectangular arithmetic, so those claims may not be supported by the cited text.",
+            "Source quality: the same single locator is cited four times, and one sentence says the textbook 'covers the same operations in more detail'. This repeats the first citation and adds no new source.",
+            "Source quality: the lesson relies on one textbook section and has no second source for the modulus or the geometric meaning.",
+            "Level fit: the modulus row refers to 'the point (a, b) in the plane' and the product rule to 'binomials', without recalling either. A true beginner may not have these.",
+            "Plain style: the closing sentence, 'This fact returns in the lesson on polar form, where it follows directly from the way angles and lengths combine', is a teaser that gives no reason. It should state the fact and why it holds.",
+            "Plain style: the common-errors bullet 'Every power of i beyond the first must be reduced, and i^2 always becomes -1' is loose. Higher powers such as i^3 are not covered, and 'always' is not needed.",
+            "Accuracy: all worked examples, quiz answers, cards and exercise solutions check out arithmetically. The score is held at 4 only because the cited section may not contain the modulus material."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "Accuracy: the sentence 'Writing cos \u03b8 + i sin \u03b8 repeatedly is tedious, so it gets a short name' presents Euler's formula as shorthand notation, when it is a statement about the exponential function. The formula itself is stated correctly, and every worked example, exercise and quiz answer checks out.",
+            "Source quality: Euler's formula and the claim that its proof compares power series have no citation. The cited Algebra and Trigonometry source has no section list in the metadata, so the locators ('polar form of complex numbers', 'radian measure, unit circle...') cannot be checked against it.",
+            "Source quality: the only trigonometry and complex-number source is one OpenStax book, and no second reference backs the Euler's formula material.",
+            "Clarity: the long trigonometry background section (radians, unit circle table, symmetries, arctan, angle addition) comes before the lesson's main idea, which delays polar form. There is no diagram of the complex plane or the unit circle to support the text.",
+            "Level fit: the trigonometry review is compressed for a true beginner. Symmetry identities and arctan values are listed with little explanation, and the power-series remark for Euler's formula assumes series the course has not introduced.",
+            "Plain style: some phrases are filler or editorial rather than stated facts, such as 'Some values worth knowing', 'The safest habit is to sketch the point first', and the slogan-like callout 'Use rectangular form for sums and polar form for products'. The reason in the callout's second sentence is good, but the first sentence could state the fact directly.",
+            "Plain style: '\u03b8 says how far around the circle to go' is loose wording. It would be clearer as '\u03b8 is the angle, measured counterclockwise from the positive real axis, of the point on the unit circle.'"
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 5,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Sources: the lesson has a single citation to OpenStax Algebra and Trigonometry 2e with the vague locator 'full text', and the source metadata lists no sections, so coverage of the quadrant rule, phase factors and the power rule can't be confirmed.",
+            "Sources: the course's source list contains only a statistics textbook and an algebra/trigonometry textbook, so nothing credible supports the quantum or cryptography modules.",
+            "Level fit: 'reference angle' is used without a definition, and the exact-value table covers only angles from 0 to \u03c0, although the examples and hints use 5\u03c0/6, 2\u03c0/3 and 3\u03c0/4.",
+            "Plain style: 'Multiplication is simple in polar form' announces simplicity instead of stating why moduli multiply and angles add.",
+            "Plain style: 'The values below come up in almost every problem' is a vague claim of importance; it should say the values are the exact sine and cosine values the problems use.",
+            "Minor precision: 'four multiplications and two additions' counts a subtraction as an addition, so 'four multiplications and two additions or subtractions' would be exact."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 4,
+          "levelFit": 5,
+          "clarity": 5,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The claim that C^2 scalar multiplication uses complex multiplication is cited to OpenStax Algebra and Trigonometry, whose vectors section covers R^2 and not C^2, so the citation does not support it.",
+            "The statement that a qubit state is a vector in C^2 is cited to a low-profile arXiv paper whose level and depth the source metadata calls unclear, where a standard quantum computing text would be a stronger source.",
+            "Locators such as 'full text (vectors)' and 'full text (mathematical background)' are vague because neither source has a section list, so a learner can't find the cited passage.",
+            "The key definition of length in C^2 has no source, and the lesson says so openly, but the course would be stronger with a citable linear algebra or quantum text for it.",
+            "Some prose announces or instructs instead of stating a fact: 'This matters for the rest of the course', 'It is tempting to reuse the real formula' and 'Remember i^2 = -1 whenever a product produces it'.",
+            "The first in-lesson check repeats quiz question 1 verbatim, which wastes practice on a lesson with only a few distinct items."
+          ]
+        },
+        "m1-l6": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the only cited source is OpenStax Algebra and Trigonometry 2e, and its section list is empty, so the locator \"full text (vectors)\" can't be checked and is too vague to find the passage.",
+            "Source quality: a precalculus text is unlikely to cover vectors in C^2 or the modulus-based length formula, so the lesson's main claims have no matching source. The cited source is also marked non-core, and no linear algebra source supports this lesson.",
+            "Source quality: the claims that the C^2 length uses |z|^2, that ||cv|| = |c|\u00b7||v||, and the normalization procedure carry no citation of their own.",
+            "Clarity: the second C^2 exercise hint says \"Multiply out each product by FOO\", which is a typo for FOIL and could confuse a beginner.",
+            "Level fit: this is a practice lesson, but it introduces new material (the C^2 length formula, the ||cv|| property and normalization) alongside the drills. It also adds normalization, which the module objective doesn't name, and ||cv|| = |c|\u00b7||v|| is stated without a derivation or a check on a second example.",
+            "Plain style: \"so the practice here is worth getting right\" announces importance instead of giving the specific reason, which the same sentence already states.",
+            "Plain style: the callout calls one fix \"the most common fix\", a claim with no evidence behind it. The instruction \"Try each exercise before opening the hints\" is a command in the body text, though a mild one."
+          ]
+        },
+        "m1-l7": {
+          "accuracy": 5,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 2,
+          "plainStyle": 4,
+          "notes": [
+            "Source quality: the only source cited is a general arXiv paper on quantum cryptography with no section list, so the locator 'mathematical background' can't be checked, and the lesson itself says the content is not taken from it.",
+            "Source quality: a linear algebra textbook or course notes would suit a beginner better, and the other listed source (OpenStax Statistics) is unrelated to this lesson.",
+            "Source quality: the second citation ('used to describe measurement bases for qubits') rests on the same unverifiable locator.",
+            "Clarity: quiz question m1-l7-q4 is worded confusingly ('has a positive real number c as both components' scale'); it should say 'v = (c, ci) with c a positive real number'.",
+            "Clarity: orthogonality in C^2 is defined only by the inner product, with no explanation of what the zero result means beyond the real-vector case.",
+            "Plain style: the opening says the inner product 'matters later for qubit states', which announces importance without giving the specific use.",
+            "Plain style: 'overlap' in scare quotes is a loose metaphor and isn't tied to anything the lesson defines.",
+            "Plain style: the paragraph about quantum cryptography papers is filler, and its disclaimer says the lesson's content doesn't come from that paper."
+          ]
+        },
+        "m1-l8": {
+          "accuracy": 5,
+          "levelFit": 4,
+          "clarity": 5,
+          "sourceQuality": 2,
+          "plainStyle": 4,
+          "notes": [
+            "The only cited source is a little-known arXiv paper on cryptography from a quantum viewpoint, which the course's own summary says has unclear level and depth and no section list. It is not a credible or suitable reference for complex inner products, and the course has no linear algebra source at all.",
+            "The citation uses the vague locator 'full text (mathematical background)' and appears once, in the final paragraph, so none of the formulas or worked examples are tied to a source.",
+            "The heading 'The three formulas' does not match its content, which gives the inner product, an orthogonality test, a normalization test and a length formula.",
+            "The sentence 'look like it had length zero' gives the vector a kind of appearance, and the claim that conjugating both vectors or neither is 'the most common slip' has no support.",
+            "The section 'Finding an orthogonal vector' and the aside on the alternative conjugate convention add material beyond the stated objective in a practice lesson. This is a small extra load for a beginner."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 4.75,
+        "levelFit": 4.38,
+        "clarity": 4.5,
+        "sourceQuality": 3.0,
+        "plainStyle": 4.0
+      },
+      "cost_usd": 1.9775,
+      "cost_by_stage": {
+        "curriculum_map": 0.2345,
+        "verify_rank": 0.0071,
+        "outline": 0.2196,
+        "write_module": 0.8228,
+        "critic": 0.6935
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.9487,
+        "critic": 0.2469,
+        "curriculum_map": 0.2345,
+        "outline": 0.2196,
+        "critic_followup": 0.1366,
+        "gate_quiz": 0.1106,
+        "outline_revision": 0.0734,
+        "source_rank": 0.0071
+      },
+      "rubric_cost_usd": 0.4212,
+      "repairs": 2,
+      "cutoff_retries": 1,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 9,
+          "blocking": 4,
+          "resolved": 0,
+          "kinds": {
+            "other": 1,
+            "quiz": 2,
+            "prerequisites": 1,
+            "level": 1,
+            "style": 2,
+            "format": 2
+          },
+          "severities": {
+            "major": 4,
+            "minor": 5
+          },
+          "targets": {
+            "lesson": 6,
+            "gate": 2,
+            "outline": 1
+          },
+          "outlineRevised": true,
+          "lessonsRewritten": 2,
+          "gateRewritten": true
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 3,
+          "blocking": 0,
+          "resolved": 4,
+          "kinds": {
+            "timing": 1,
+            "level": 1,
+            "quiz": 1
+          },
+          "severities": {
+            "minor": 3
+          },
+          "targets": {
+            "lesson": 1,
+            "outline": 1,
+            "gate": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "critic_issues": [
+        {
+          "round": 1,
+          "prompt": "critic",
+          "issues": [
+            {
+              "itemId": "m1-l4",
+              "severity": "major",
+              "kind": "other",
+              "part": "body",
+              "problem": "The solution to the exercise 'Compute e^(i\u03c0/4) \u00b7 (1 - i)' starts with a wrong expression and then corrects it: \"The product is \u221a2 e^(i\u03c0/4) e^(-i\u03c0/4)... more precisely \u221a2 e^(-i\u03c0/4) \u00b7 e^(i\u03c0/4)\". The first expression is incorrect because 1 - i = \u221a2 e^(-i\u03c0/4). A learner checking against it sees a wrong factor and an unfinished sentence.",
+              "fix": "Replace the solution with the clean steps: 1 - i = \u221a2 e^(-i\u03c0/4), so e^(i\u03c0/4)\u00b7(1 - i) = \u221a2 e^(i0) = \u221a2. Keep the rectangular check (1+i)(1-i)/\u221a2 = 2/\u221a2 = \u221a2."
+            },
+            {
+              "itemId": "m1-g8",
+              "severity": "major",
+              "kind": "quiz",
+              "part": "quiz",
+              "problem": "The ordering question has more than one defensible answer. Multiplying the moduli and adding the angles are independent steps, so either can come first.",
+              "fix": "Replace it with an mcq or multiSelect on what happens to moduli and angles. Alternatively, give the steps a strictly forced order, such as converting to polar form, applying the product rule, and converting back, and state that order in the prompt."
+            },
+            {
+              "itemId": "m1-l3",
+              "severity": "major",
+              "kind": "prerequisites",
+              "part": "body",
+              "problem": "The lesson assumes radians, exact sine and cosine values at \u03c0/6, \u03c0/4 and \u03c0/3, the arctangent and the angle-addition identities. The course teaches none of these and the brief says the learner has no prior knowledge. The angle-addition formulas are used in the product derivation without being stated.",
+              "fix": "Add a short recap section covering radians, sine and cosine on the unit circle with the key values, and the two angle-addition formulas. Alternatively, add a prerequisite trigonometry lesson or a pointer to the Algebra and Trigonometry source."
+            },
+            {
+              "itemId": "m10-l1",
+              "severity": "major",
+              "kind": "level",
+              "part": "body",
+              "problem": "The capstone has the learner write BB84 simulation programs, error correction and privacy amplification code. The only programming support is a 15-minute 'Project Plan and Python Tools' reading. The brief says the learner has no prior knowledge, so a beginner cannot write this code with that preparation.",
+              "fix": "Add one or two Python basics lessons before m10-l2, covering lists, loops, functions and random choice with practice. Alternatively, provide starter code and extend m10-l1 so the later project lessons are achievable."
+            },
+            {
+              "itemId": "m1-l3",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"Writing cos \u03b8 + i sin \u03b8 repeatedly is tedious, so it gets a short name.\" This presents Euler's formula as shorthand. The lesson then says a proof compares power series, so the formula is a statement about the exponential function.",
+              "fix": "State that Euler's formula relates the exponential e^{i\u03b8} to cos \u03b8 + i sin \u03b8, and give the reason it is used: it turns polar form into r e^{i\u03b8} and makes multiplication follow the rule for exponents."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "format",
+              "part": "body",
+              "problem": "The second exercise hint contains a stray placeholder: \"Multiply out each product by FOO and then replace i^2 with -1\".",
+              "fix": "Change it to \"Multiply out each product term by term, then replace i^2 with -1\"."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"so the practice here is worth getting right\" announces importance without giving a fact.",
+              "fix": "Delete it, or state the fact: qubit state vectors must have length 1, so the normalization step in this lesson is used again."
+            },
+            {
+              "itemId": "m1-l7-q4",
+              "severity": "minor",
+              "kind": "quiz",
+              "part": "quiz",
+              "problem": "The prompt is garbled: \"The vector v = (c, c i) has a positive real number c as both components' scale.\"",
+              "fix": "Rewrite it as: \"Let c be a positive real number and v = (c, ci). Find c so that v is normalized, and show the inner product you use.\""
+            },
+            {
+              "itemId": "m1-gate",
+              "severity": "minor",
+              "kind": "format",
+              "part": "quiz",
+              "problem": "Gate questions g13 and g14 write the inner product as \u27e8u|v\u27e9 (bra-ket style). The lessons only introduce \u27e8u, v\u27e9, so the notation is not defined for the learner at this point.",
+              "fix": "Use \u27e8u, v\u27e9 in the gate questions and explanations, matching lessons m1-l7 and m1-l8."
+            }
+          ],
+          "resolved": []
+        },
+        {
+          "round": 2,
+          "prompt": "critic_followup",
+          "issues": [
+            {
+              "itemId": "m1-l3",
+              "severity": "minor",
+              "kind": "timing",
+              "part": "other",
+              "problem": "The added trigonometry recap (radians, unit circle table, arctangent, angle-addition formulas) makes the lesson roughly twice as long as before, yet estMinutes is still 20. A beginner reading it, working the examples and doing the checks will take longer.",
+              "fix": "Raise estMinutes to about 30, or split the trigonometry recap into its own short lesson. Then re-check the module 1 total against the module estimate."
+            },
+            {
+              "itemId": "m10-l8",
+              "severity": "minor",
+              "kind": "level",
+              "part": "other",
+              "problem": "The new Python lessons list lists, loops, functions, random choice, XOR and sums mod 2. The summaries do not mention nested lists, indexing a list of rows, or a random number compared with a probability. m10-l3 (noise parameter) and m10-l5 (binary matrix multiplication mod 2) need these. The lessons are also listed as m10-l7 and m10-l8 before m10-l2, which is confusing.",
+              "fix": "Add nested lists and a matrix-vector product mod 2 to m10-l7/m10-l8, plus random.random() used as a probability for noise. Renumber the Python lessons so the ids follow reading order."
+            },
+            {
+              "itemId": "m1-g1",
+              "severity": "minor",
+              "kind": "quiz",
+              "part": "quiz",
+              "problem": "The distractor \"3 \u2212 2\" is not a complex number in a + bi form, so no learner would pick it. It makes the question easier than intended.",
+              "fix": "Replace it with a plausible error, such as \"3 + 2i\" (a sign slip) or \"3 \u2212 8i\"."
+            }
+          ],
+          "resolved": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "replay": null,
+      "passed": true
+    },
+    {
+      "name": "writing-poetry",
+      "status": "succeeded",
+      "seconds": 588.5,
+      "tokens_in": 188830,
+      "tokens_out": 123466,
+      "failure": null,
+      "warnings": 0,
+      "checks": [
+        {
+          "name": "package_check",
+          "outcome": "pass",
+          "detail": "no errors, 0 warnings"
+        },
+        {
+          "name": "denylist",
+          "outcome": "pass",
+          "detail": "103 links, none denied"
+        },
+        {
+          "name": "links",
+          "outcome": "pass",
+          "detail": "all 103 links resolve"
+        },
+        {
+          "name": "gates_and_cards",
+          "outcome": "pass",
+          "detail": "1 ready modules gated, every module has objectives"
+        },
+        {
+          "name": "lesson_format",
+          "outcome": "pass",
+          "detail": "7 written lessons are valid"
+        },
+        {
+          "name": "hours",
+          "outcome": "pass",
+          "detail": "estimated 24.1 h, lessons and gates 24.1 h (0% apart)"
+        },
+        {
+          "name": "prerequisite_order",
+          "outcome": "skip",
+          "detail": "no ordering rule for this course"
+        },
+        {
+          "name": "critique_lessons",
+          "outcome": "pass",
+          "detail": "31 projects, 11 critique lessons"
+        }
+      ],
+      "rubric": {
+        "accuracy": 4,
+        "levelFit": 4,
+        "clarity": 5,
+        "sourceQuality": 4,
+        "plainStyle": 4,
+        "notes": [
+          "The lesson tells learners to describe only what the words support, but the sample exercise answer says the speaker was \"walking\" under the tree, and the speaker section says \"standing\". The poem states neither, so both are unsupported inferences.",
+          "Only the opening paragraph carries citations, and it supports a general claim about textbooks. The definitions are in the lesson's own words and carry no citation, so the cited chapters do not visibly back the specific content.",
+          "The second source is a composition and literary-analysis textbook, which the course's own summary says covers writing practice poorly. It is a weaker fit than the poetry text for a learner who wants to write poems.",
+          "The note about the first stanza having \"no main verb\" assumes grammar vocabulary that the lesson does not explain, which may confuse some beginners.",
+          "A few sentences are written for effect rather than information, such as \"Nothing in the lines changed; only the information supplied before them did\" and \"the lightness of the change in mood would carry more weight\". The first repeats the preceding point, and the second is vague about what it means.",
+          "Tone is defined as an attitude toward the subject \"and the listener\", but the lesson never says who the listener is in \"Dust of Snow\"."
+        ]
+      },
+      "rubric_lessons": {
+        "m1-l1": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 5,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The lesson tells learners to describe only what the words support, but the sample exercise answer says the speaker was \"walking\" under the tree, and the speaker section says \"standing\". The poem states neither, so both are unsupported inferences.",
+            "Only the opening paragraph carries citations, and it supports a general claim about textbooks. The definitions are in the lesson's own words and carry no citation, so the cited chapters do not visibly back the specific content.",
+            "The second source is a composition and literary-analysis textbook, which the course's own summary says covers writing practice poorly. It is a weaker fit than the poetry text for a learner who wants to write poems.",
+            "The note about the first stanza having \"no main verb\" assumes grammar vocabulary that the lesson does not explain, which may confuse some beginners.",
+            "A few sentences are written for effect rather than information, such as \"Nothing in the lines changed; only the information supplied before them did\" and \"the lightness of the change in mood would carry more weight\". The first repeats the preceding point, and the second is vague about what it means.",
+            "Tone is defined as an attitude toward the subject \"and the listener\", but the lesson never says who the listener is in \"Dust of Snow\"."
+          ]
+        },
+        "m1-l2": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The first multiple-choice check calls the semicolon pause \"medium\", but Reading 2 and the procedure mark semicolons with // (the longer pause). The lesson never defines a medium level, so the labels conflict.",
+            "The practice exercise uses three lines that all end with punctuation, so stopping at every line end and stopping at punctuation give almost the same reading. The comparison the exercise asks for therefore shows little, and none of the lines is enjambed. The solution's claim of a different effect rests only on pause length.",
+            "Sourcing is thin. The whole lesson cites one textbook chapter, and the lesson admits the procedure is not drawn from it. The claim that chapter 2 treats reading poetry as an active skill is unverified. The Wordsworth text and its 1807 publication date have no cited source.",
+            "The pause hierarchy appears in three forms: prose (comma short, semicolon and colon longer, period longest), the // marking scheme (all non-comma marks the same) and card c4. A beginner could be confused about whether colons and semicolons pause as long as periods.",
+            "The prose has small style lapses, such as \"Reading 1 hides it\" and \"Reading aloud forces a decision\", which give the readings or the act of reading agency. The lesson also says the reading \"is a first interpretation\" without explaining why.",
+            "The lesson says little about how the line break still matters in speech beyond \"a slight lift or a change of weight\". A beginner gets no example of this, which leaves a gap relative to the later line-break lessons."
+          ]
+        },
+        "m1-l3": {
+          "accuracy": 4,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The definition says a paraphrase turns figures of speech into literal statements, but the worked example keeps the frog comparison as a comparison, so the two instructions conflict and could confuse a beginner.",
+            "Only one source is cited, and the citation is a vague pointer to a 'wider discussion'. The paraphrase method, the three questions and the distinction between subject and theme have no specific citation, and the poem texts and dates are not sourced.",
+            "The Blake exercise is demanding for a beginner: its images have no literal reading, and the hints do not explain how to flag unclear phrases beyond a single sentence of solution.",
+            "Describing the Dickinson opening as 'two short questions' is slightly off, because line 1 begins with the statement 'I'm Nobody!' before the question.",
+            "A few lines read as slogans or filler: 'A paraphrase is a working tool, not a finished reading', 'that is expected' and 'Marking the problem is more useful than hiding it'. Each should state the specific reason or be cut.",
+            "The note about what a paraphrase loses mentions 'the mocking tone' as a fact, but tone is an interpretation, and the lesson has not yet taught tone or said paraphrase should avoid interpretation."
+          ]
+        },
+        "m1-l4": {
+          "accuracy": 4,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "Only one source is used, and it is a poetry-writing textbook cited only for a general claim that attention to the words on the page is the starting point; denotation and connotation, the lesson's core terms, and the Wordsworth analysis carry no citation.",
+            "The same Evory chapter locator is cited twice, once in the body and once in the closing reading note, which adds no new support, and no dictionary or other source backs the definitions.",
+            "The claim that moving from 'crowd' to 'host' 'raises the speaker's excitement a notch' is an interpretation stated as fact, and the stanza itself applies 'crowd' to the flowers rather than to people.",
+            "The quiz explanation that river and stream differ in denotation because of size is debatable, since the pair could also serve as a near-synonym example.",
+            "Exercise hint 3 is ungrammatical ('what kind of creature or person usually fluttering or dancing') and is hard to follow.",
+            "Some phrasing is loose or for effect: 'raises ... a notch', 'Connotations are real, but they are not exact', and 'the substitution test makes the poet's choice visible' state impressions where a plain statement of the fact would do.",
+            "The generalization that in a short poem each word 'has to do more work' than in prose is asserted without a reason or support."
+          ]
+        },
+        "m1-l5": {
+          "accuracy": 3,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The lesson says to read aloud 'as in the previous lesson', but reading aloud is lesson 2 and the previous lesson (lesson 4) covers denotation and connotation, so the cross-reference is wrong.",
+            "The Dust of Snow solution is loosely argued: it says the poem 'relies on sound (crow, snow)' because no key word repeats, though rhyme is not an alternative to repetition. It also treats a one-sentence poem's two stanzas as a neutral-to-relieved tone shift, which is debatable.",
+            "The lesson defines tone as the speaker's attitude toward the subject, but the Frost quiz item marks a change of 'mood' as a tone shift. The terms are blurred without comment.",
+            "Only one citation supports the lesson, a single sentence about close reading drawn from a composition textbook. The poetry-specific core source (Evory) is not used, and the claims about the 1891 text and later editions carry no source.",
+            "Some phrasing is slogan-like or figurative, for example 'An unclear passage isn't a mistake on your part. A precise question ... is already the start of a reading' and 'form a club of two'. The latter is inside a model reading but is not explained as a metaphor.",
+            "Imperative bullets such as 'Treat repetition as a question' are compressed. They give the instruction without saying what the learner should check.",
+            "'Livelong' and 'hemlock' are not glossed. This is minor, since 'rued' is explained in a hint."
+          ]
+        },
+        "m1-l6": {
+          "accuracy": 2,
+          "levelFit": 4,
+          "clarity": 4,
+          "sourceQuality": 3,
+          "plainStyle": 4,
+          "notes": [
+            "The exercise solution says \"Remember\" opens lines 1, 5 and 7, but line 7 begins \"Only remember me\". The first hint (\"first word of lines 1, 5 and 7\") repeats the mistake. A beginner checking against the poem would be confused, and the lesson's own sample paragraph states it correctly.",
+            "Only one citation appears, a \"for more on\" pointer to the \u00a74.1 analysis section. The five-part paragraph structure, the annotation categories and the quotation conventions have no sources. The course's core poetry text (Evory) is not used, and the one cited source is a composition textbook that the source list says covers writing practice poorly.",
+            "The first MCQ asks about \"Remember\" \"(printed below)\" and appears before the poem is printed, so the learner must answer a question about a poem they haven't seen yet.",
+            "Some prose is figurative or slogan-like where a plain statement would do: \"Your marks are raw material\" and \"Stay inside the poem\". The first could say that a claim is built from two or three annotations that point the same way.",
+            "The annotation exercise (two marks of each kind) and the 100-150 word paragraph together are tight for the stated 25 minutes for a beginner, and the pace is not acknowledged.",
+            "The sample solution's closing sentence, that the reader \"can't tell whether forgetting is a loss or a relief\", is only loosely tied to the \"vestige\" quotation. It is a weak model of a closing qualification."
+          ]
+        },
+        "m1-l7": {
+          "accuracy": 4,
+          "levelFit": 5,
+          "clarity": 4,
+          "sourceQuality": 4,
+          "plainStyle": 4,
+          "notes": [
+            "The lesson says the checklist order exists because later questions depend on earlier ones, but accuracy does not depend on having a claim. Only support does, so the stated rationale is slightly off and the quiz explanation repeats it.",
+            "The closing tip says misquotations and missing claims are easier to hear than to see. This is unsupported, and a one-word slip like 'in' for 'of' is hard to catch by ear.",
+            "Only one citation supports the lesson, for the general idea of a claim backed by quoted evidence. The Frost poem text and its 1923 date have no source reference, and the cited textbook is aimed at literary-analysis essays rather than short poem paragraphs.",
+            "The 'careful editor' comparison in the first section is not tied to any mechanism. The sentence could simply say that reviewing means reading the paragraph against the poem and the checklist.",
+            "The ordering quiz question leaves out the paraphrase step, which the lesson lists as the fourth checklist question, so the quiz does not fully match the lesson sequence.",
+            "The exercise relies on the learner's own paragraph from the previous lesson, but the lesson does not say what to do if that paragraph covers a different poem. The paraphrase check then needs a paraphrase the lesson has not shown how to make for that poem."
+          ]
+        }
+      },
+      "rubric_mean": {
+        "accuracy": 3.57,
+        "levelFit": 4.29,
+        "clarity": 4.14,
+        "sourceQuality": 3.29,
+        "plainStyle": 4.0
+      },
+      "cost_usd": 1.4298,
+      "cost_by_stage": {
+        "curriculum_map": 0.107,
+        "verify_rank": 0.0068,
+        "outline": 0.2046,
+        "write_module": 0.6817,
+        "critic": 0.4297
+      },
+      "cost_by_prompt": {
+        "lesson_writer": 0.6503,
+        "critic": 0.2805,
+        "outline": 0.2046,
+        "curriculum_map": 0.107,
+        "gate_quiz": 0.0968,
+        "critic_followup": 0.0837,
+        "source_rank": 0.0068
+      },
+      "rubric_cost_usd": 0.3523,
+      "repairs": 0,
+      "cutoff_retries": 0,
+      "critic_rounds": [
+        {
+          "round": 1,
+          "scope": "full",
+          "issues": 12,
+          "blocking": 1,
+          "resolved": 0,
+          "kinds": {
+            "other": 5,
+            "grounding": 3,
+            "quiz": 1,
+            "style": 1,
+            "coverage": 1,
+            "timing": 1
+          },
+          "severities": {
+            "major": 1,
+            "minor": 11
+          },
+          "targets": {
+            "lesson": 11,
+            "gate": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 1,
+          "gateRewritten": false
+        },
+        {
+          "round": 2,
+          "scope": "changes",
+          "issues": 1,
+          "blocking": 0,
+          "resolved": 1,
+          "kinds": {
+            "quiz": 1
+          },
+          "severities": {
+            "minor": 1
+          },
+          "targets": {
+            "lesson": 1
+          },
+          "outlineRevised": false,
+          "lessonsRewritten": 0,
+          "gateRewritten": false
+        }
+      ],
+      "critic_issues": [
+        {
+          "round": 1,
+          "prompt": "critic",
+          "issues": [
+            {
+              "itemId": "m1-l2",
+              "severity": "major",
+              "kind": "other",
+              "part": "body",
+              "problem": "The callout tip says to look for the capital letter that starts the next sentence, then says \"only 'My', 'A' (after a colon...), 'So', 'Or', 'The' and 'And' begin lines\". Every line of the poem starts with a capital, and the tip ends by saying capitals can't be used alone, so it contradicts itself and gives a beginner no usable advice.",
+              "fix": "Replace the tip with a rule that works. For example: capitals at line starts are unreliable in verse because every line may begin with one, so find sentence boundaries by terminal punctuation (period, question mark, exclamation mark) and read the grammar."
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "minor",
+              "kind": "other",
+              "part": "body",
+              "problem": "The lesson says to read aloud \"as in the previous lesson\", but the previous lesson is the denotation and connotation lesson (m1-l4). Reading aloud was taught in m1-l2.",
+              "fix": "Change the reference to \"as in the reading-aloud lesson\", or name m1-l2."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "other",
+              "part": "body",
+              "problem": "The exercise hint and solution say \"Remember\" opens lines 1, 5 and 7, and the hint refers to \"the first word of lines 1, 5 and 7\". Line 7 begins \"Only remember me\", so its first word is \"Only\". The sample paragraph in the same solution correctly says \"Remember me\" opens lines 1 and 5.",
+              "fix": "Say \"Remember\" opens lines 1 and 5 and returns in line 7 (\"Only remember me\"). Change the hint to \"lines 1 and 5, then line 7\"."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "other",
+              "part": "body",
+              "problem": "The sample paragraph ends: \"so the reader can't tell whether forgetting is a loss or a relief.\" Lines 13 and 14 state that forgetting and smiling is better, so the closing claim overstates what the poem leaves open.",
+              "fix": "Rewrite the closing sentence so it matches the text. For example, the poem leaves unclear what the \"vestige\" of the speaker's thoughts in line 12 is, or why the speaker prefers the listener's smile."
+            },
+            {
+              "itemId": "m1-l3",
+              "severity": "minor",
+              "kind": "other",
+              "part": "body",
+              "problem": "The lesson says a paraphrase \"turns figures of speech into literal statements\", but the worked example keeps the frog comparison as a comparison (\"as exposed as a frog\"). The card says the paraphrase leaves out the effect of figures of speech. The three statements do not agree on how a paraphrase treats figures.",
+              "fix": "State one rule. For example: a paraphrase restates a figure in plain words and keeps a clear comparison as a comparison, but does not explain why the poet used it."
+            },
+            {
+              "itemId": "m1-l2",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The lesson refers to \"Chapter 2 of Evory's open textbook\" as treating reading poetry as an active skill. The source list gives no author for this book and does not show what chapter 2 says. The lesson also admits that the procedure is not a summary of the chapter.",
+              "fix": "Remove the author name and the claim about the chapter's content. Cite the chapter only as further reading, or cite a source that supports the procedure."
+            },
+            {
+              "itemId": "m1-l4",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The lesson twice attributes claims to \"Evory's chapter on reading poetry\", including that it \"treats attention to the words on the page as the starting point\". The sources list does not support the author name or the characterization.",
+              "fix": "Cite the chapter without the author name, and limit the attribution to what the listed section is known to cover. Otherwise drop the characterization."
+            },
+            {
+              "itemId": "m1-l4",
+              "severity": "minor",
+              "kind": "grounding",
+              "part": "body",
+              "problem": "The lesson says the poem was \"published 1807, revised 1815\", then quotes and analyzes \"golden daffodils\". That wording is from the 1815 revision. A learner who finds the 1807 text will see \"dancing daffodils\" instead, so the analysis of \"golden\" will not match their copy.",
+              "fix": "Say that the stanza is quoted from the 1815 revised text and that the 1807 version reads differently in line 4."
+            },
+            {
+              "itemId": "m1-l4-quiz",
+              "severity": "minor",
+              "kind": "quiz",
+              "part": "quiz",
+              "problem": "The ordering question m1-l4-q4 lists its options in the same order as the correct answer, so it gives the answer away if the options are shown as written.",
+              "fix": "Shuffle the options so the listed order differs from the answer order."
+            },
+            {
+              "itemId": "m1-l5",
+              "severity": "minor",
+              "kind": "style",
+              "part": "body",
+              "problem": "\"An unclear passage isn't a mistake on your part. A precise question written next to a line is already the start of a reading.\" The second sentence is a slogan-like line for effect. It adds no fact beyond what the table row and the bullet on unclear passages already say.",
+              "fix": "Delete the second sentence, or state the fact: a specific question beside a line tells you which passage to reread or resolve before you write."
+            },
+            {
+              "itemId": "m1-gate",
+              "severity": "minor",
+              "kind": "coverage",
+              "part": "quiz",
+              "problem": "The objective obj-annotate-poem includes writing a one-paragraph reading supported by quoted lines. The gate items (g17 to g20) test only the order of the steps and review checks, not the production of a claim with quotations.",
+              "fix": "Add a workedProblem or rubric-scored item that gives a short poem and asks for a claim supported by quoted lines."
+            },
+            {
+              "itemId": "m1-l6",
+              "severity": "minor",
+              "kind": "timing",
+              "part": "other",
+              "problem": "The lesson is estimated at 25 minutes, but the brief sets dailyMinutes to 20. A beginner could not finish annotating, drafting and revising in one session.",
+              "fix": "Split the lesson into an annotation session and a drafting session, or trim it to about 20 minutes."
+            }
+          ],
+          "resolved": []
+        },
+        {
+          "round": 2,
+          "prompt": "critic_followup",
+          "issues": [
+            {
+              "itemId": "m1-l2",
+              "severity": "minor",
+              "kind": "quiz",
+              "part": "body",
+              "problem": "The lesson ranks pauses as comma < semicolon/colon < period, question mark and exclamation mark (the longest). The quiz option \"At periods, question marks, exclamation marks, colons and semicolons\" and the procedure's single // mark for all of them group colons and semicolons with the longest pauses. The check answer calls the semicolon \"a medium pause\" while Reading 2 marks it \"//\" (a longer one).",
+              "fix": "Make the wording consistent. Either say in the lesson that colons, semicolons and periods all get the long pause (//), or add a third mark for the medium pause. Then reword q1 and card c4 to match."
+            }
+          ],
+          "resolved": [
+            "p1"
+          ]
+        }
+      ],
+      "replay": null,
+      "passed": true
+    }
+  ]
+}

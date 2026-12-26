@@ -72,10 +72,10 @@ their cost in `DECISIONS.md` with the result.
 - [x] 4.3 Fix the `estMinutes` message to "10 to 30"
   - _Requirements: 5.4_
 
-- [ ] 5. Comparison run for Phase 2 **(quality bar)**; confirm format issues are at most one per
+- [x] 5. Comparison run for Phase 2 **(quality bar)**; confirm format issues are at most one per
   build and record the saving. First run 2026-12-25: cost −49%, style eval failed with both review
-  modes in one prompt. Split re-check: style eval passed; the four builds wait for the API limit
-  to reset on 2027-01-01
+  modes in one prompt. Split re-check the same day: passes, cost −47% ($14.03 → $7.40); format
+  issues 5 in four builds, all minor
   - _Requirements: 2.7, 4.4, 5.3_
 
 - [x] 6. Kept calls on retry
