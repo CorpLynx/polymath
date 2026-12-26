@@ -358,4 +358,15 @@ Choices the spec leaves open, and deliberate deviations from it. Newest last wit
 - **The critic's schema gained the `accuracy` issue kind.** Its prompt text is unchanged (v4).
 - **Accuracy eval** (`python -m app.eval accuracy --runs 5`): the real fact check on a correct beginner chemistry lesson (`eval/fixtures/accuracy_lesson.yaml`) and on the same lesson with seven planted mistakes, one of each kind the grading found (`accuracy_plants.yaml`): a wrong check-block answer, an arithmetic slip, a count that doesn't match, a wrong quiz key, a wrong card, a false claim, a wrong solution. It passes when every run catches every plant with a blocking issue and no run flags the correct lesson.
 - **Eval runs report lessons with a factual error** (accuracy 2 or lower) per course, and the comparison shows when their number changes. The cost spec's quality bar now includes both.
-- **Cost:** one extra call per module 1 lesson and one for the gate pool, plus re-checks of rewritten items. Not yet measured.
+- **Results (2026-12-25).** Accuracy eval: every planted mistake caught in 5 of 5 runs, the correct lesson never flagged (`2026-12-25-accuracy.json`). Replay from the critic stage on the split run's saved stages, so the critic and the fact check reviewed the exact drafts the split critic had (`2026-12-25-factcheck.json`; stages and packages in `~/pm-eval-runs`):
+
+  | | Split (critic only) | With the fact check | Baseline |
+  | --- | --- | --- | --- |
+  | Lessons with a factual error (accuracy 2 or lower) | 2 | **0** | 1 |
+  | Lessons at accuracy 3 or lower | 5 | 4 | 2 |
+  | Lessons at accuracy 5 | 14 | 17 | 16 |
+  | Mean accuracy | 4.23 | **4.42** | 4.41 |
+  | Mean levelFit, clarity, sourceQuality, plainStyle | 4.19, 4.16, 3.32, 4.03 | 4.26, 4.16, 3.29, 4.00 | 4.16, 4.22, 3.22, 4.06 |
+
+  The fact check found 17 mistakes in four courses, including the ones the earlier grading had found (*magister*, "four steps", line 7 of "Remember", "several" long vowels, VIVVS, the "FOO" placeholder). Critic stage cost $2.59 → $3.70 for the four courses, about $0.28 more per build: a whole build is about $2.13 instead of $1.85, 39% below the baseline's $3.51.
+- **Not fixed: minor findings.** 9 of the 17 were `minor`, which don't start a rewrite and don't become warnings. Some are real errors: a Quantum Cryptography lesson gives 1 − i the angle +π/4 before correcting itself.
