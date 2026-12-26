@@ -11,6 +11,8 @@
     python -m app.eval issues eval/results/<file>.json --kind format
                                                list the critic's issues in a results file
     python -m app.eval style --runs 5          the real critic on the style fixtures, five times each
+    python -m app.eval accuracy --runs 5       the real fact check on a correct lesson and on the same lesson
+                                               with seven planted mistakes, five times each
 
 Results go to backend/eval/results/<date>[-<label>].json (or --out) and are compared with the previous run.
 The exit code is 0 only when every course builds and passes every check.
@@ -30,6 +32,7 @@ from typing import Any
 import httpx
 
 from app.config import Settings
+from app.eval.accuracy import accuracy_json, accuracy_summary, run_accuracy_eval
 from app.eval.golden import by_name
 from app.eval.run import (
     RESULTS_DIR,
@@ -82,6 +85,12 @@ def _parser() -> argparse.ArgumentParser:
         choices=[s for s in STAGE_ORDER if s != "brief"],
         help="with --resume-from: the first stage to run again (earlier stages come from the folder)",
     )
+    accuracy = sub.add_parser("accuracy", help="run the fact check on the accuracy fixtures (eval/fixtures)")
+    accuracy.add_argument("--runs", type=int, default=5, help="fact-check runs per version of the lesson")
+    accuracy.add_argument("--provider", help="provider name (default: the server's default provider)")
+    accuracy.add_argument("--no-network", action="store_true", help="FakeProvider (checks the harness only)")
+    accuracy.add_argument("--fixtures", type=Path, default=FIXTURES, help="folder with the fixture files")
+    accuracy.add_argument("--out", type=Path, default=RESULTS_DIR, help="results folder")
     issues = sub.add_parser("issues", help="list the critic's issues in a results file")
     issues.add_argument("results", type=Path, help="a results file from `run`")
     issues.add_argument("--kind", help="only issues of this kind, e.g. format")
@@ -125,6 +134,26 @@ def eval_settings() -> Settings:
 
 def _refuse(request: httpx.Request) -> httpx.Response:
     raise RuntimeError(f"--no-network run tried to fetch {request.url}")
+
+
+async def _accuracy(args: argparse.Namespace) -> int:
+    provider: LLMProvider
+    if args.no_network:
+        provider = FakeProvider()
+    else:
+        router = ProviderRegistry.from_settings(eval_settings()).router(args.provider)
+        if router is None:
+            print(
+                "No AI provider is configured: set ANTHROPIC_API_KEY, or use --no-network.", file=sys.stderr
+            )
+            return 2
+        provider = router
+    result = await run_accuracy_eval(provider, args.runs, args.fixtures)
+    args.out.mkdir(parents=True, exist_ok=True)
+    path = args.out / f"{date.today().isoformat()}-accuracy.json"
+    path.write_text(json.dumps(accuracy_json(result), indent=2, ensure_ascii=False) + "\n")
+    print("\n".join([*accuracy_summary(result), "", f"Saved {path}"]))
+    return 0 if result.passed else 1
 
 
 def _issues(args: argparse.Namespace) -> int:
@@ -210,6 +239,8 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "issues":
         return _issues(args)
+    if args.command == "accuracy":
+        return asyncio.run(_accuracy(args))
     return asyncio.run(_style(args) if args.command == "style" else _run(args))
 
 

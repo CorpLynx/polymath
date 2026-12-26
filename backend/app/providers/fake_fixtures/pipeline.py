@@ -603,5 +603,10 @@ def critic_followup(req: CompletionRequest) -> dict[str, Any]:
     return {"issues": [], "summary": "The fixes hold; no new problems.", "resolved": [r for r in refs if r]}
 
 
+def fact_check(req: CompletionRequest) -> dict[str, Any]:
+    """Nothing wrong."""
+    return {"issues": []}
+
+
 def critic(req: CompletionRequest) -> dict[str, Any]:
     return {"issues": [], "summary": "The draft teaches and gates every objective; no blocking problems."}

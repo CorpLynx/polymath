@@ -1,0 +1,44 @@
+# Mistakes planted in accuracy_lesson.yaml for the accuracy eval, one of each kind the 2026-12-25 grading found
+# in real lessons. `find` must occur exactly once in the lesson file. A blocking fact-check issue catches a plant
+# when it quotes or names one of its `markers` (text only the planted mistake contains) or is about one of its
+# `items` (for a wrong quiz key, whose wrong answer is also a genuine option elsewhere in the lesson).
+- id: check-key
+  kind: wrong answer key in a check block
+  find: |-
+    answer: "0.500 mol"
+        explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol.
+  replace: |-
+    answer: "0.450 mol"
+        explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.450 mol.
+  markers: ["0.450"]
+- id: arithmetic
+  kind: arithmetic slip in a calculation
+  find: "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol"
+  replace: "Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 42.01 g/mol"
+  markers: ["42.01"]
+- id: count
+  kind: a count that doesn't match the list
+  find: "## From grams to moles in three steps"
+  replace: "## From grams to moles in four steps"
+  markers: ["four steps"]
+- id: quiz-key
+  kind: wrong quiz answer key
+  find: 'answer: "44.01 g/mol"'
+  replace: 'answer: "28.01 g/mol"'
+  markers: []
+  items: [m1-l1-q1]
+- id: card-back
+  kind: wrong fact on a card
+  find: "back: Exactly 6.02214076 × 10²³ per mole (mol⁻¹)."
+  replace: "back: Exactly 6.02214076 × 10²² per mole (mol⁻¹)."
+  markers: ["10²²", "10^22", "10^{22}", "x 10^22"]
+- id: claim
+  kind: false claim in the body
+  find: "the number of atoms in exactly 12 g of carbon-12"
+  replace: "the number of atoms in exactly 12 g of carbon-14"
+  markers: ["carbon-14", "c-14", "¹⁴c"]
+- id: solution
+  kind: wrong exercise solution
+  find: "solution: 0.250 mol × 44.01 g/mol = 11.0 g."
+  replace: "solution: 0.250 mol × 44.01 g/mol = 1.10 g."
+  markers: ["1.10 g", "1.10g"]

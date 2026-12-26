@@ -19,6 +19,7 @@ from app.providers.fake_fixtures.pipeline import (
     critic,
     critic_followup,
     curriculum_map,
+    fact_check,
     gate_quiz,
     lesson_writer,
     outline,
@@ -45,6 +46,7 @@ GENERATORS: dict[str, Generator] = {
     "gate_quiz": gate_quiz,
     "critic": critic,
     "critic_followup": critic_followup,
+    "fact_check": fact_check,
 }
 
 

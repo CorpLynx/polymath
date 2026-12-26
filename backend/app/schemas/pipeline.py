@@ -284,6 +284,7 @@ IssueKind = Literal[
     "safety",
     "format",
     "style",
+    "accuracy",  # from the fact check: a wrong answer key, solution, calculation, count or claim
     "other",
 ]
 # Which part of the item the issue is about. Style issues in titles and objectives go back to the outline.
@@ -306,6 +307,21 @@ class CriticReport(APIModel):
     def blocking(self) -> list[CriticIssue]:
         """Issues worth another writing round (blockers and major ones)."""
         return [issue for issue in self.issues if issue.severity != "minor"]
+
+
+class FactIssue(APIModel):
+    """One mistake the fact check found in a lesson or the gate pool."""
+
+    item_id: str  # the lesson, question or card id
+    severity: Severity
+    part: IssuePart
+    quote: str  # the exact words that are wrong, as printed in the item
+    problem: str  # what is wrong and why
+    correction: str  # the corrected text or value
+
+
+class FactCheckReport(APIModel):
+    issues: list[FactIssue] = []
 
 
 class CriticFollowUpReport(CriticReport):

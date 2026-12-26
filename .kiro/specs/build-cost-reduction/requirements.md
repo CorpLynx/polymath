@@ -93,6 +93,8 @@ code without the change, shows all of these:
   module 1 lessons is no more than 0.2 below the baseline, and no course's mean for any score
   drops by 1 or more.
 - Blocking issues left after the critic (`leftover`) are no more frequent than in the baseline.
+- No more graded lessons have a factual error (rubric accuracy 2 or lower) than in the baseline, and
+  `python -m app.eval accuracy` still passes.
 - `python -m app.eval style --runs 5` passes at least as often as the recorded result (bad lesson
   9 of 10, good lesson 10 of 10, from 2026-12-24).
 - Build time stays under the 10-minute target for 9 of 10 builds.

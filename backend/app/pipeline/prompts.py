@@ -43,6 +43,7 @@ from app.schemas.learning import CardList, Critique, GradeResult
 from app.schemas.pipeline import (
     CriticFollowUpReport,
     CriticReport,
+    FactCheckReport,
     LessonContent,
     ObjectiveGraph,
     Outline,
@@ -72,6 +73,7 @@ OUTPUT_SCHEMAS: dict[str, type[BaseModel]] = {
     "LessonContent": LessonContent,
     "CriticReport": CriticReport,
     "CriticFollowUpReport": CriticFollowUpReport,
+    "FactCheckReport": FactCheckReport,
     "GradeResult": GradeResult,
     "Critique": Critique,
     "CardList": CardList,

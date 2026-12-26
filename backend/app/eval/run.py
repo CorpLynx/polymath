@@ -190,6 +190,14 @@ async def build(
     return result, pkg, stages
 
 
+LOW_ACCURACY = 2  # the rubric's score for a lesson with a factual error
+
+
+def low_accuracy(rubric_lessons: dict[str, dict[str, Any]] | None) -> list[str]:
+    """Ids of graded lessons whose accuracy score shows a factual error."""
+    return [lid for lid, s in (rubric_lessons or {}).items() if s.get("accuracy", 5) <= LOW_ACCURACY]
+
+
 def rubric_mean(scores: list[dict[str, Any]]) -> dict[str, float]:
     """The mean of each rubric score over the graded lessons."""
     return {
@@ -285,6 +293,11 @@ def compare(current: dict[str, Any], previous: dict[str, Any] | None) -> list[st
                 for stage, value in (course.get("cost_by_stage") or {}).items()
                 if stage in old_stages and abs(old_stages[stage] - value) >= 0.01
             ]
+        if old.get("rubric_lessons") and course.get("rubric_lessons"):
+            low_before = low_accuracy(old["rubric_lessons"])
+            low_after = low_accuracy(course["rubric_lessons"])
+            if len(low_before) != len(low_after):
+                changes.append(f"lessons with a factual error {len(low_before)} -> {len(low_after)}")
         if old.get("rubric_mean") and course.get("rubric_mean"):
             changes += [
                 f"mean {key} {old['rubric_mean'][key]} -> {value}"
@@ -323,7 +336,11 @@ def summary(results: list[CourseResult]) -> list[str]:
         lines += [f"     {c.outcome:4} {c.name}: {c.detail}" for c in r.checks]
         if r.rubric_mean:
             means = ", ".join(f"{k} {v}" for k, v in r.rubric_mean.items())
-            lines.append(f"     rubric mean over {len(r.rubric_lessons or {})} lessons: {means}")
+            low = low_accuracy(r.rubric_lessons)
+            lines.append(
+                f"     rubric mean over {len(r.rubric_lessons or {})} lessons: {means}; "
+                f"factual errors (accuracy {LOW_ACCURACY} or lower): {', '.join(low) if low else 'none'}"
+            )
         elif r.rubric:
             scores = ", ".join(f"{k} {v}" for k, v in r.rubric.items() if k != "notes")
             lines.append(f"     rubric: {scores}")

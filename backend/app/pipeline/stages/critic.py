@@ -1,13 +1,17 @@
 """Stage 7, critic: a separate model call reviews the draft against the critic checklist, with the package
-checker's findings attached. Blocking issues (blockers and major ones) go back for up to two rounds: issues
-about a module 1 lesson or its quiz, cards or rubric rewrite that lesson; issues about the gate rewrite the
-gate pool; anything else (modules, objectives, later lessons, the course as a whole) patches the outline, then
-rewrites the module 1 lessons the patch changed. What's still open after two rounds becomes a build-report
-warning.
+checker's findings attached. Beside it, a fact check works through each module 1 lesson and the gate pool on
+its own (answer keys, solutions, calculations, counts, quoted texts, claims), because a whole-module review
+misses those; in later rounds only rewritten items are checked again.
+
+Blocking issues (blockers and major ones) go back for up to two rounds: issues about a module 1 lesson or its
+quiz, cards or rubric rewrite that lesson; issues about the gate rewrite the gate pool; anything else
+(modules, objectives, later lessons, the course as a whole) patches the outline, then rewrites the module 1
+lessons the patch changed. What's still open after two rounds becomes a build-report warning.
 """
 
 from __future__ import annotations
 
+import asyncio
 from collections import Counter
 from dataclasses import dataclass
 from typing import Any
@@ -20,11 +24,21 @@ from app.pipeline.stages.package import assemble
 from app.pipeline.stages.verify_rank import Verified
 from app.pipeline.stages.write_module import ModuleContent, write_module
 from app.schemas.base import APIModel
-from app.schemas.pipeline import CriticFollowUpReport, CriticIssue, CriticReport, ObjectiveGraph, Outline
+from app.schemas.pipeline import (
+    CriticFollowUpReport,
+    CriticIssue,
+    CriticReport,
+    FactCheckReport,
+    FactIssue,
+    ObjectiveGraph,
+    Outline,
+)
 
 MAX_ROUNDS = 2
 MAX_LEFTOVER_WARNINGS = 10
 MAX_VALIDATOR_WARNINGS = 40
+PARALLEL_FACT_CHECKS = 4
+GATE = "gate"
 
 # The source fields the critic reads, and the ones it's deliberately not sent (it checks citations and
 # licenses by id, title, kind and section names; it never opens a link). Every Source field is in one of the
@@ -41,6 +55,8 @@ class CriticRound(APIModel):
     issues: int = 0
     blocking: int = 0
     resolved: int = 0  # earlier issues the follow-up review found fixed
+    fact_checks: int = 0  # lessons and gate pools fact-checked this round
+    accuracy_issues: int = 0  # mistakes the fact checks found this round
     kinds: dict[str, int] = {}
     severities: dict[str, int] = {}
     targets: dict[str, int] = {}  # "lesson", "gate" or "outline"
@@ -87,6 +103,65 @@ def grouped_findings(findings: PackageReport) -> dict[str, dict[str, list[str]]]
         return items
 
     return {"errors": group(findings.errors), "warnings": group(findings.warnings[:MAX_VALIDATOR_WARNINGS])}
+
+
+def fact_issue(found: FactIssue, key: str, outline: Outline) -> CriticIssue:
+    """A fact-check finding as a reviewer issue, always routed to the item that was checked (a stray id
+    would otherwise send it to the outline)."""
+    issue = CriticIssue(
+        item_id=found.item_id,
+        severity=found.severity,
+        kind="accuracy",
+        part=found.part,
+        problem=f'{found.problem} Wrong text: "{found.quote}"',
+        fix=found.correction,
+    )
+    if target(issue, outline) != key:
+        issue.item_id = f"{outline.modules[0].id}-gate" if key == GATE else key
+    return issue
+
+
+async def fact_check(
+    ctx: BuildContext, outline: Outline, content: ModuleContent, only: set[str] | None = None
+) -> dict[str, list[CriticIssue]]:
+    """Fact-checks module 1's written lessons and its gate pool (or just the ones in `only`), one focused
+    call each, and returns the issues per lesson id (and "gate")."""
+    b = ctx.output("brief", BriefOutput)
+    graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
+    module = assemble(ctx, outline, content).modules[0]
+    objectives = graph.by_id()
+    shared = {
+        "level": b.brief.level,
+        "goal": b.brief.goal,
+        "objectives": [
+            objectives[o].to_objective() for o in outline.modules[0].objective_ids if o in objectives
+        ],
+        "sources": critic_sources(ctx.output("verify_rank", Verified)),
+    }
+    items: list[tuple[str, str, Any]] = [
+        (lesson.id, "one lesson", lesson) for lesson in module.lessons if lesson.body_markdown
+    ]
+    if module.gate_quiz is not None:
+        items.append((GATE, "the module's gate quiz pool", module.gate_quiz))
+    if only is not None:
+        items = [item for item in items if item[0] in only]
+    gate = asyncio.Semaphore(PARALLEL_FACT_CHECKS)
+
+    async def one(key: str, kind: str, item: Any) -> tuple[str, list[CriticIssue]]:
+        async with gate:
+            report = await ctx.structured(
+                "fact_check", {**shared, "item_kind": kind, "item": item}, FactCheckReport
+            )
+        return key, [fact_issue(found, key, outline) for found in report.issues]
+
+    return dict(await asyncio.gather(*(one(*item) for item in items)))
+
+
+def changed_items(before: ModuleContent, after: ModuleContent) -> set[str]:
+    """Lesson ids (and "gate") whose content differs between two versions of module 1."""
+    old = {c.lesson_id: c for c in before.lessons}
+    changed = {c.lesson_id for c in after.lessons if old.get(c.lesson_id) != c}
+    return changed | ({GATE} if before.gate_quiz != after.gate_quiz else set())
 
 
 def count_round(number: int, report: CriticReport, outline: Outline) -> CriticRound:
@@ -186,6 +261,10 @@ async def review(
     )
 
 
+async def _no_checks() -> dict[str, list[CriticIssue]]:
+    return {}
+
+
 async def run(ctx: BuildContext) -> StageResult:
     try:
         return await _run(ctx)
@@ -202,14 +281,27 @@ async def _run(ctx: BuildContext) -> StageResult:
     rejected: list[str] = []
     stats: list[CriticRound] = []
     previous: Reviewed | None = None
+    # The fact checks' open issues per lesson id (and "gate"), and the content they last checked. Only items
+    # rewritten since are checked again; the others keep their open issues.
+    open_facts: dict[str, list[CriticIssue]] = {}
+    fact_checked: ModuleContent | None = None
     for attempt in range(MAX_ROUNDS + 1):
         # A round is one review plus the rewrites it causes; its model calls carry the round number.
         ctx.round = attempt + 1
         await ctx.say("Reviewing the draft" if attempt == 0 else f"Reviewing the fixes (round {attempt})")
-        report = await review(ctx, outline, content, previous)
-        stats.append(count_round(ctx.round, report, outline))
+        recheck = None if fact_checked is None else changed_items(fact_checked, content)
+        report, found = await asyncio.gather(
+            review(ctx, outline, content, previous),
+            fact_check(ctx, outline, content, recheck) if recheck is None or recheck else _no_checks(),
+        )
+        fact_checked = content
+        current = {les.id for les in outline.modules[0].lessons} | {GATE}
+        open_facts = {k: v for k, v in {**open_facts, **found}.items() if k in current}
+        new_facts = [issue for issues in found.values() for issue in issues]
+        stats.append(count_round(ctx.round, CriticReport(issues=[*report.issues, *new_facts]), outline))
         stats[-1].scope = "full" if previous is None else "changes"
         stats[-1].resolved = len(report.resolved) if isinstance(report, CriticFollowUpReport) else 0
+        stats[-1].fact_checks, stats[-1].accuracy_issues = len(found), len(new_facts)
         if ctx.review_log is not None:
             ctx.review_log.append(
                 {
@@ -219,8 +311,23 @@ async def _run(ctx: BuildContext) -> StageResult:
                     "resolved": report.resolved if isinstance(report, CriticFollowUpReport) else [],
                 }
             )
-        blocking = report.blocking()
-        previous = Reviewed(content=content, issues=blocking)
+        if ctx.review_log is not None and found:
+            ctx.review_log.append(
+                {
+                    "round": ctx.round,
+                    "prompt": "fact_check",
+                    "issues": [issue.model_dump(mode="json", by_alias=True) for issue in new_facts],
+                    "resolved": [],
+                }
+            )
+        # The critic's follow-up sees its own issues; the fact checks own theirs and check again what changed.
+        critic_blocking = report.blocking()
+        blocking = [
+            *critic_blocking,
+            *(issue for issues in open_facts.values() for issue in issues if issue.severity != "minor"),
+        ]
+        stats[-1].blocking = len(blocking)
+        previous = Reviewed(content=content, issues=critic_blocking)
         if not blocking:
             break
         if attempt == MAX_ROUNDS:

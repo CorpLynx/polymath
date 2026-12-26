@@ -137,9 +137,11 @@ async def test_a_jobs_calls_break_down_by_stage_prompt_and_critic_round(h: Harne
     assert job["jobId"] == job_id and job["total"]["calls"] == len(h.provider.calls)
     stages = [g["name"] for g in job["stages"]]
     assert stages == ["curriculum_map", "verify_rank", "outline", "write_module", "critic"]
-    # Round 1 is the first review plus the rewrite it caused; round 2 is the review that found nothing.
+    # Round 1 is the first review, the fact checks of three lessons and the gate, and the rewrite the review
+    # caused; round 2 is the follow-up that found nothing (the fake rewrite is unchanged, so nothing is
+    # fact-checked again).
     rounds = {g["name"]: g["calls"] for g in job["rounds"]}
-    assert rounds == {"round 1": 2, "round 2": 1}
+    assert rounds == {"round 1": 6, "round 2": 1}
     async with h.sessionmaker() as session:
         saved = await session.get(Job, job_id)
         assert saved is not None
@@ -150,6 +152,8 @@ async def test_a_jobs_calls_break_down_by_stage_prompt_and_critic_round(h: Harne
         "issues": 1,
         "blocking": 1,
         "resolved": 0,
+        "factChecks": 4,
+        "accuracyIssues": 0,
         "kinds": {"quiz": 1},
         "severities": {"major": 1},
         "targets": {"lesson": 1},

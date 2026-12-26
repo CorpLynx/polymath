@@ -1,0 +1,89 @@
+# A correct beginner chemistry lesson for the accuracy eval (python -m app.eval accuracy). The fact check must
+# find nothing to fix in it, and must catch every mistake in accuracy_plants.yaml once they're planted.
+# Values: H 1.008, C 12.01, O 16.00, Na 22.99, Cl 35.45 g/mol; the 2019 SI definition of the mole.
+level: beginner
+goal: Pass my first-year chemistry course
+objective: Convert a mass in grams to an amount in moles, and back, using molar mass.
+lesson:
+  id: m1-l1
+  kind: read
+  title: Converting between grams and moles
+  estMinutes: 20
+  objectiveIds: [obj-moles]
+  bodyMarkdown: |
+    Objective: convert a mass in grams to an amount in moles, and back, using molar mass.
+
+    ## What a mole is
+
+    Chemists count particles in moles. Since 2019, one mole is defined as exactly 6.02214076 × 10²³ particles. The Avogadro constant is that number per mole: 6.02214076 × 10²³ mol⁻¹. The older definition, the number of atoms in exactly 12 g of carbon-12, gives almost the same number.
+
+    ## Molar mass
+
+    The molar mass of a substance is the mass of one mole of it, in grams per mole (g/mol). Add up the atomic masses of the atoms in one formula unit, taken from the periodic table:
+
+    - Water, H₂O: 2 × 1.008 + 16.00 = 18.016, which rounds to 18.02 g/mol
+    - Carbon dioxide, CO₂: 12.01 + 2 × 16.00 = 44.01 g/mol
+    - Sodium chloride, NaCl: 22.99 + 35.45 = 58.44 g/mol
+
+    ## From grams to moles in three steps
+
+    1. Find the molar mass of the substance.
+    2. Divide the mass in grams by the molar mass.
+    3. Check the units: grams divided by grams per mole leaves moles.
+
+    Worked example: how many moles are in 88.02 g of carbon dioxide? Its molar mass is 44.01 g/mol, so 88.02 g ÷ 44.01 g/mol = 2.000 mol.
+
+    ```check
+    type: shortAnswer
+    prompt: How many moles of water are in 9.01 g of water?
+    answer: "0.500 mol"
+    explanation: Dividing 9.01 g by the molar mass of water, 18.02 g/mol, gives 0.500 mol.
+    objective: obj-moles
+    ```
+
+    ## From moles to grams
+
+    To go the other way, multiply the amount in moles by the molar mass. Two moles of sodium chloride have a mass of 2.000 mol × 58.44 g/mol = 116.9 g.
+
+    ```exercise
+    prompt: What is the mass of 0.250 mol of carbon dioxide?
+    hints: ["Multiply the amount in moles by the molar mass.", "The molar mass of carbon dioxide is 44.01 g/mol."]
+    solution: 0.250 mol × 44.01 g/mol = 11.0 g.
+    ```
+  quiz:
+    id: m1-l1-quiz
+    kind: lesson
+    questions:
+      - id: m1-l1-q1
+        type: mcq
+        prompt: What is the molar mass of carbon dioxide, CO₂?
+        options: ["28.01 g/mol", "44.01 g/mol", "60.01 g/mol"]
+        answer: "44.01 g/mol"
+        explanation: One carbon atom (12.01) plus two oxygen atoms (2 × 16.00) gives 44.01 g/mol.
+        objectiveId: obj-moles
+      - id: m1-l1-q2
+        type: shortAnswer
+        prompt: How many moles are in 36.04 g of water?
+        answer: "2.000 mol"
+        explanation: 36.04 g ÷ 18.02 g/mol = 2.000 mol.
+        objectiveId: obj-moles
+      - id: m1-l1-q3
+        type: mcq
+        prompt: Which unit is left when you divide grams by grams per mole?
+        options: ["grams", "moles", "grams per mole"]
+        answer: moles
+        explanation: The grams cancel, so g ÷ (g/mol) leaves mol.
+        objectiveId: obj-moles
+  cards:
+    - id: m1-l1-c1
+      type: basic
+      front: What is the Avogadro constant?
+      back: Exactly 6.02214076 × 10²³ per mole (mol⁻¹).
+    - id: m1-l1-c2
+      type: basic
+      front: How do you convert a mass in grams to an amount in moles?
+      back: Divide the mass in grams by the molar mass in g/mol.
+    - id: m1-l1-c3
+      type: basic
+      front: What is the molar mass of water?
+      back: 18.02 g/mol

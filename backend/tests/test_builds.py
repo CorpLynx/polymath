@@ -22,8 +22,8 @@ from app.package_check import check_package
 from app.pipeline.build import execute_build
 from app.pipeline.context import BuildContext, StageError, StageResult
 from app.pipeline.stages import write_module as write_module_stage
-from app.providers.base import CompletionRequest, CompletionResult, ProviderUnavailable
-from app.schemas.course_package import CoursePackage
+from app.providers.base import CompletionRequest, CompletionResult, ProviderUnavailable, Usage
+from app.schemas.course_package import CoursePackage, Quiz
 from app.schemas.jobs import STAGES
 from app.schemas.pipeline import LessonContent
 from tests.conftest import make_settings
@@ -475,3 +475,106 @@ async def test_real_builds_keep_issue_counts_but_never_the_issue_text(h: Harness
         assert job is not None
         saved = json.dumps(job.stage_outputs["critic"])
     assert "roundStats" in saved and "Two options are defensible." not in saved
+
+
+def fact_finding(item_id: str, quote: str, problem: str, correction: str) -> dict[str, Any]:
+    return {
+        "itemId": item_id,
+        "severity": "blocker",
+        "part": "body",
+        "quote": quote,
+        "problem": problem,
+        "correction": correction,
+    }
+
+
+def answer_fact_checks(
+    h: Harness, monkeypatch: pytest.MonkeyPatch, findings: dict[str, list[dict[str, Any]]]
+) -> list[CompletionRequest]:
+    """Make the fake fact check report `findings[item id]` on the first check of that lesson or gate pool
+    ("gate"); returns the fact-check requests as they're made."""
+    real = h.provider.complete
+    checks: list[CompletionRequest] = []
+    seen: set[str] = set()
+
+    async def complete(req: CompletionRequest) -> CompletionResult:
+        if req.prompt_name != "fact_check":
+            return await real(req)
+        checks.append(req)
+        item = req.inputs["item"]
+        key = "gate" if item.kind == "gate" else item.id
+        issues = findings.get(key, []) if key not in seen else []
+        seen.add(key)
+        data = {"issues": issues}
+        return CompletionResult(json.dumps(data), data, Usage(100, 50), "fake", "fake-planner", "end_turn")
+
+    monkeypatch.setattr(h.provider, "complete", complete)
+    return checks
+
+
+async def test_fact_check_issues_go_to_the_checked_lesson_and_stay_open_until_it_changes(
+    h: Harness, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The fake writer returns the same lesson when asked to fix it, so the mistake is never fixed.
+    wrong = fact_finding("m9-nowhere", "1.00 mol", "Half of 18.02 g of water is 0.500 mol.", "0.500 mol")
+    checks = answer_fact_checks(h, monkeypatch, {"m1-l2": [wrong]})
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    first = [c for c in checks if c.round == 1]
+    assert sorted("gate" if c.inputs["item"].kind == "gate" else c.inputs["item"].id for c in first) == [
+        "gate",
+        "m1-l1",
+        "m1-l2",
+        "m1-l3",
+    ]
+    assert len(checks) == len(first)  # nothing changed, so nothing was checked again
+    fixes = [c for c in h.provider.calls if c.prompt_name == "lesson_writer" and c.inputs["revision_notes"]]
+    assert len(fixes) == 2 and {c.inputs["lesson"].id for c in fixes} == {"m1-l2"}  # not the outline
+    assert (
+        "(accuracy, blocker): Half of 18.02 g of water is 0.500 mol." in fixes[0].inputs["revision_notes"][0]
+    )
+    assert "Fix: 0.500 mol" in fixes[0].inputs["revision_notes"][0]
+    pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
+    assert any("0.500 mol" in w and w.startswith("Review:") for w in pkg["buildReport"]["warnings"])
+
+
+async def test_a_rewritten_lesson_is_checked_again_and_its_fix_closes_the_issue(
+    h: Harness, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_write = write_module_stage.write_lesson
+
+    async def fixes_it(*args: Any, **kwargs: Any) -> LessonContent:
+        content = await real_write(*args, **kwargs)
+        if (kwargs.get("previous", args[5] if len(args) > 5 else None)) is not None:
+            content.body_markdown += "\n\nNine grams of water is half a mole."
+        return content
+
+    real_gate = write_module_stage.write_gate
+
+    async def fixes_the_gate(*args: Any, **kwargs: Any) -> Quiz:
+        quiz = await real_gate(*args, **kwargs)
+        if args[3] if len(args) > 3 else kwargs.get("notes"):
+            quiz.questions[2].explanation += " C is the right option."
+        return quiz
+
+    monkeypatch.setattr(write_module_stage, "write_lesson", fixes_it)
+    monkeypatch.setattr(write_module_stage, "write_gate", fixes_the_gate)
+    wrong = fact_finding("m1-l2", "1.00 mol", "Half of 18.02 g of water is 0.500 mol.", "0.500 mol")
+    gate_wrong = fact_finding("m1-g3", "Answer: B", "Option B is wrong; C is right.", "Answer: C")
+    checks = answer_fact_checks(h, monkeypatch, {"m1-l2": [wrong], "gate": [gate_wrong]})
+    job_id = await h.start()
+    assert await execute_build(h.services, job_id, 1) == "succeeded"
+    later = [c for c in checks if c.round > 1]
+    assert sorted("gate" if c.inputs["item"].kind == "gate" else c.inputs["item"].id for c in later) == [
+        "gate",
+        "m1-l2",
+    ]
+    gate_fixes = [c for c in h.provider.calls if c.prompt_name == "gate_quiz" and c.inputs["revision_notes"]]
+    assert gate_fixes and "Option B is wrong; C is right." in gate_fixes[0].inputs["revision_notes"][0]
+    pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
+    assert not [w for w in pkg["buildReport"]["warnings"] if w.startswith("Review:")]
+    async with h.sessionmaker() as session:
+        job = await session.get(Job, job_id)
+        assert job is not None
+        stats = job.stage_outputs["critic"]["output"]["roundStats"]
+    assert (stats[0]["factChecks"], stats[0]["accuracyIssues"], stats[1]["factChecks"]) == (4, 2, 2)

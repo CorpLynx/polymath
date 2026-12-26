@@ -22,6 +22,8 @@ CALLS = {
     "critic": ("planner", "CriticReport"),
     # The critic's later reviews, which read only what changed (build-cost-reduction Requirement 3).
     "critic_followup": ("planner", "CriticFollowUpReport"),
+    # Accuracy: one lesson or the gate pool at a time, beside the critic.
+    "fact_check": ("planner", "FactCheckReport"),
     "tutor": ("writer", "text"),
     "grade": ("fast", "GradeResult"),
     "critique": ("vision", "Critique"),
@@ -45,7 +47,15 @@ VERSIONS = {
     "revise": 3,
 } | dict.fromkeys(["curriculum_map", "placement", "cards_from_selection", "grade", "critique"], 2)
 # Prompts called several times per build with the same leading input: the part above `@cache` is cached.
-CACHED = {"critic", "critic_followup", "outline", "outline_revision", "lesson_writer", "gate_quiz"}
+CACHED = {
+    "critic",
+    "critic_followup",
+    "fact_check",
+    "outline",
+    "outline_revision",
+    "lesson_writer",
+    "gate_quiz",
+}
 # Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the
 # critic and the eval rubric carry it to judge by.
 STYLED = {
