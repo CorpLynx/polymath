@@ -341,9 +341,13 @@ async def _run(ctx: BuildContext) -> StageResult:
             kinds.setdefault(where, set()).add(issue.kind)
         style_only = {where for where, k in kinds.items() if k == {"style"}}
         noted = set(by_target) - {"outline"}
+        # Notes that name exact text (wording, fact-check findings) are fixed with a patch, unless the outline
+        # patch changed the lesson too, which needs a whole rewrite.
+        patchable = {where for where, k in kinds.items() if k <= {"style", "accuracy"}} - {"outline", GATE}
         if "outline" in by_target:
             await ctx.say(f"Revising the outline (round {rounds})")
             revised = await revise_outline(ctx, outline, by_target["outline"])
+            patchable -= to_rewrite(outline, revised, set())
             redo = to_rewrite(outline, revised, noted)
             outline = revised
             stats[-1].outline_revised = True
@@ -362,6 +366,7 @@ async def _run(ctx: BuildContext) -> StageResult:
             previous=content,
             style_only=style_only,
             rejected=rejected,
+            patchable=patchable,
         )
     output = CriticOutput(
         outline=outline,

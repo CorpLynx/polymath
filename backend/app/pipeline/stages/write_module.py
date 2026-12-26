@@ -20,10 +20,19 @@ from app.package_check import PackageReport, check_lesson, check_quiz
 from app.pipeline.context import BuildContext, StageResult
 from app.pipeline.stages.brief import BriefOutput
 from app.pipeline.stages.verify_rank import Verified
+from app.providers.base import StructuredOutputInvalid
 from app.providers.structured import Check
 from app.schemas.base import APIModel
 from app.schemas.course_package import Quiz
-from app.schemas.pipeline import LessonContent, ObjectiveGraph, Outline, OutlineLesson, OutlineModule
+from app.schemas.pipeline import (
+    LessonContent,
+    LessonPatch,
+    ObjectiveGraph,
+    Outline,
+    OutlineLesson,
+    OutlineModule,
+    Replacement,
+)
 
 log = logging.getLogger("polymath.pipeline")
 
@@ -192,6 +201,105 @@ def module_sources(module: OutlineModule, verified: Verified) -> list[dict[str, 
     ]
 
 
+def _replace_once(text: str, quote: str, replacement: str, where: str) -> tuple[str, str | None]:
+    count = text.count(quote) if quote else 0
+    if count != 1:
+        found = "isn't in" if count == 0 else f"appears {count} times in"
+        return text, f"{where}: the quote {found} it; copy it exactly, with enough words to be unique"
+    return text.replace(quote, replacement), None
+
+
+def _apply_replacement(content: LessonContent, r: Replacement) -> str | None:
+    """Applies one replacement to `content` in place; returns a problem or None."""
+    if r.target == "body":
+        if r.field != "body":
+            return f"body: the field must be body, not {r.field}"
+        content.body_markdown, problem = _replace_once(content.body_markdown, r.quote, r.replacement, "body")
+        return problem
+    question = next((q for q in content.quiz.questions if q.id == r.target), None)
+    card = next((c for c in content.cards if c.id == r.target), None)
+    where = f"{r.target} {r.field}"
+    if question is not None and r.field in ("prompt", "explanation"):
+        text, problem = _replace_once(getattr(question, r.field), r.quote, r.replacement, where)
+        setattr(question, r.field, text)
+        return problem
+    if question is not None and r.field == "options":
+        options = question.options or []
+        if options.count(r.quote) != 1:
+            return f"{where}: quote one option's whole text exactly"
+        question.options = [r.replacement if o == r.quote else o for o in options]
+        return None
+    if question is not None and r.field == "answer":
+        if isinstance(question.answer, list):
+            if question.answer.count(r.quote) != 1:
+                return f"{where}: quote one of the answer's items exactly"
+            question.answer = [r.replacement if a == r.quote else a for a in question.answer]
+            return None
+        question.answer, problem = _replace_once(question.answer, r.quote, r.replacement, where)
+        return problem
+    if card is not None and r.field in ("front", "back"):
+        text, problem = _replace_once(getattr(card, r.field), r.quote, r.replacement, where)
+        setattr(card, r.field, text)
+        return problem
+    if question is None and card is None:
+        return f"{r.target}: there is no question or card with this id; use body for the lesson body"
+    return f"{where}: a {'question' if question is not None else 'card'} has no field {r.field}"
+
+
+def apply_lesson_patch(previous: LessonContent, patch: LessonPatch) -> tuple[LessonContent, list[str]]:
+    """The earlier draft with the patch's replacements, in order, and any problems (for the repair call). A
+    patch may not add, remove or reorder fenced blocks; the lesson checks run on the result separately."""
+    content = previous.model_copy(deep=True)
+    problems = [p for r in patch.replacements if (p := _apply_replacement(content, r)) is not None]
+    if not problems and [b[0] for b in fenced_blocks(previous.body_markdown)] != [
+        b[0] for b in fenced_blocks(content.body_markdown)
+    ]:
+        problems.append("the replacements add, remove or break a fenced block; keep every block's fences")
+    return content, problems
+
+
+async def patch_lesson(
+    ctx: BuildContext,
+    outline: Outline,
+    module: OutlineModule,
+    lesson: OutlineLesson,
+    notes: list[str],
+    previous: LessonContent,
+) -> LessonContent:
+    """The earlier draft with only the passages the notes are about replaced (lesson_patch). Raises
+    StructuredOutputInvalid when no valid patch comes back; the caller then rewrites the lesson whole."""
+    b = ctx.output("brief", BriefOutput)
+    graph = outline.reword(ctx.output("curriculum_map", ObjectiveGraph))
+    verified = ctx.output("verify_rank", Verified)
+    objectives = graph.by_id()
+    checks = lesson_check(lesson, set(module.objective_ids), {v.source.id for v in verified.sources})
+
+    def check(patch: LessonPatch) -> list[str]:
+        patched, problems = apply_lesson_patch(previous, patch)
+        return problems or list(checks(patched))
+
+    patch = await ctx.structured(
+        "lesson_patch",
+        {
+            "level": b.brief.level,
+            "goal": b.brief.goal,
+            "language": b.brief.language,
+            "course_title": outline.title,
+            "module": module_for_prompt(module),
+            "lesson": lesson,
+            "objectives": [objectives[o].to_objective() for o in module.objective_ids if o in objectives],
+            "sources": module_sources(module, verified),
+            "source_text": "",
+            "previous_draft": previous,
+            "revision_notes": notes,
+        },
+        LessonPatch,
+        check=check,
+    )
+    patched, _ = apply_lesson_patch(previous, patch)
+    return renumber_lesson(patched, lesson.id)
+
+
 async def write_lesson(
     ctx: BuildContext,
     outline: Outline,
@@ -259,14 +367,17 @@ async def write_module(
     previous: ModuleContent | None = None,
     style_only: set[str] | None = None,
     rejected: list[str] | None = None,
+    patchable: set[str] | None = None,
 ) -> ModuleContent:
     """Writes module 1. With `only`, rewrites just those lesson ids (and "gate"), keeping the rest of
     `previous`; a rewrite gets its earlier draft. `notes` holds reviewer notes per lesson id (and "gate").
     For lessons in `style_only` (every note is about wording), a rewrite that changes citations, code, check
     answers or the quiz's answer key is rejected: the earlier draft stays and the lesson id goes in
-    `rejected`."""
+    `rejected`. Lessons in `patchable` (every note names exact text: wording or a fact-check finding) are
+    fixed with a patch first, and rewritten whole only when no valid patch comes back."""
     notes = notes or {}
     style_only = style_only or set()
+    patchable = patchable or set()
     module = outline.modules[0]
     kept = {c.lesson_id: c for c in previous.lessons} if previous else {}
     todo = [les for les in module.lessons if only is None or les.id in only or les.id not in kept]
@@ -281,7 +392,14 @@ async def write_module(
             # write it before the others start.
             await asyncio.sleep(ctx.cache_warmup_seconds)
         async with gate:
-            content = await write_lesson(ctx, outline, module, lesson, notes.get(lesson.id, []), earlier)
+            content = None
+            if earlier is not None and lesson.id in patchable and notes.get(lesson.id):
+                try:
+                    content = await patch_lesson(ctx, outline, module, lesson, notes[lesson.id], earlier)
+                except StructuredOutputInvalid:
+                    log.warning("lesson patch failed, rewriting", extra={"lesson": lesson.id})
+            if content is None:
+                content = await write_lesson(ctx, outline, module, lesson, notes.get(lesson.id, []), earlier)
         if (
             earlier is not None
             and lesson.id in style_only

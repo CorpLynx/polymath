@@ -24,6 +24,8 @@ CALLS = {
     "critic_followup": ("planner", "CriticFollowUpReport"),
     # Accuracy: one lesson or the gate pool at a time, beside the critic.
     "fact_check": ("planner", "FactCheckReport"),
+    # Fixes to a written lesson that change only the passages the notes are about (cost spec Requirement 11).
+    "lesson_patch": ("writer", "LessonPatch"),
     "tutor": ("writer", "text"),
     "grade": ("fast", "GradeResult"),
     "critique": ("vision", "Critique"),
@@ -54,6 +56,7 @@ CACHED = {
     "outline",
     "outline_revision",
     "lesson_writer",
+    "lesson_patch",
     "gate_quiz",
 }
 # Every prompt that writes text a learner sees carries the plain-writing standard (prompts/_style.md); the
@@ -63,6 +66,7 @@ STYLED = {
     "outline",
     "outline_revision",
     "lesson_writer",
+    "lesson_patch",
     "placement",
     "cards_from_selection",
     "tutor",

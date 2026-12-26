@@ -603,6 +603,15 @@ def critic_followup(req: CompletionRequest) -> dict[str, Any]:
     return {"issues": [], "summary": "The fixes hold; no new problems.", "resolved": [r for r in refs if r]}
 
 
+def lesson_patch(req: CompletionRequest) -> dict[str, Any]:
+    """Adds a sentence at the end of the earlier draft's body: the lesson changes, nothing else does."""
+    raw = _plain(req.inputs)
+    inputs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+    body = _text(_as_dict(inputs.get("previous_draft")).get("bodyMarkdown"), "(no draft)")
+    replacement = body.rstrip("\n") + "\n\nIt is checked.\n"
+    return {"replacements": [{"target": "body", "field": "body", "quote": body, "replacement": replacement}]}
+
+
 def fact_check(req: CompletionRequest) -> dict[str, Any]:
     """Nothing wrong."""
     return {"issues": []}

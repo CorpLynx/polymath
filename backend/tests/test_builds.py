@@ -406,7 +406,15 @@ async def test_a_style_rewrite_that_changes_an_answer_is_rejected(
             content.quiz.questions[0].answer = "a different answer"
         return content
 
+    real_patch = write_module_stage.patch_lesson
+
+    async def patch_changes_the_answer(*args: Any, **kwargs: Any) -> LessonContent:
+        content = await real_patch(*args, **kwargs)
+        content.quiz.questions[0].answer = "a different answer"
+        return content
+
     monkeypatch.setattr(write_module_stage, "write_lesson", changes_the_answer)
+    monkeypatch.setattr(write_module_stage, "patch_lesson", patch_changes_the_answer)
     issue = {
         "itemId": "m1-l2",
         "severity": "major",
@@ -419,10 +427,13 @@ async def test_a_style_rewrite_that_changes_an_answer_is_rejected(
     h.provider.script["critic_followup"] = [{"issues": [issue], "summary": "x"}] * 2
     job_id = await h.start()
     assert await execute_build(h.services, job_id, 1) == "succeeded"
-    rewrites = [
+    # Style notes name exact text, so the lesson is patched, not rewritten; a patch that changes an answer is
+    # rejected like a rewrite would be.
+    patches = [c for c in h.provider.calls if c.prompt_name == "lesson_patch"]
+    assert len(patches) == 2 and all(c.inputs["previous_draft"] for c in patches)
+    assert not [
         c for c in h.provider.calls if c.prompt_name == "lesson_writer" and c.inputs["revision_notes"]
     ]
-    assert len(rewrites) == 2 and all(c.inputs["previous_draft"] for c in rewrites)
     async with h.sessionmaker() as session:
         job = await session.get(Job, job_id)
         assert job is not None
@@ -517,7 +528,12 @@ def answer_fact_checks(
 async def test_fact_check_issues_go_to_the_checked_lesson_and_stay_open_until_it_changes(
     h: Harness, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # The fake writer returns the same lesson when asked to fix it, so the mistake is never fixed.
+    # Every patch quotes text that isn't in the lesson, so each one falls back to a whole rewrite, and the fake
+    # writer returns the same lesson then: the mistake is never fixed.
+    bad_patch = {
+        "replacements": [{"target": "body", "field": "body", "quote": "not here", "replacement": "x"}]
+    }
+    h.provider.script["lesson_patch"] = [bad_patch] * 4  # two rounds, each a patch and its repair
     wrong = fact_finding("m9-nowhere", "1.00 mol", "Half of 18.02 g of water is 0.500 mol.", "0.500 mol")
     checks = answer_fact_checks(h, monkeypatch, {"m1-l2": [wrong]})
     job_id = await h.start()
@@ -536,6 +552,8 @@ async def test_fact_check_issues_go_to_the_checked_lesson_and_stay_open_until_it
         "(accuracy, blocker): Half of 18.02 g of water is 0.500 mol." in fixes[0].inputs["revision_notes"][0]
     )
     assert "Fix: 0.500 mol" in fixes[0].inputs["revision_notes"][0]
+    patches = [c for c in h.provider.calls if c.prompt_name == "lesson_patch"]
+    assert [c.attempt for c in patches] == ["first", "repair", "first", "repair"]
     pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()
     assert any("0.500 mol" in w and w.startswith("Review:") for w in pkg["buildReport"]["warnings"])
 
@@ -572,6 +590,9 @@ async def test_a_rewritten_lesson_is_checked_again_and_its_fix_closes_the_issue(
         "gate",
         "m1-l2",
     ]
+    # The lesson's finding names exact text, so it is patched (the fake patch adds a sentence) and checked again.
+    (patch,) = [c for c in h.provider.calls if c.prompt_name == "lesson_patch"]
+    assert patch.inputs["lesson"].id == "m1-l2" and "0.500 mol" in patch.inputs["revision_notes"][0]
     gate_fixes = [c for c in h.provider.calls if c.prompt_name == "gate_quiz" and c.inputs["revision_notes"]]
     assert gate_fixes and "Option B is wrong; C is right." in gate_fixes[0].inputs["revision_notes"][0]
     pkg = (await h.client.get(f"/v1/builds/{job_id}/package", headers=h.auth)).json()

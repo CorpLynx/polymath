@@ -309,6 +309,26 @@ class CriticReport(APIModel):
         return [issue for issue in self.issues if issue.severity != "minor"]
 
 
+PatchField = Literal["body", "prompt", "options", "answer", "explanation", "front", "back"]
+
+
+class Replacement(APIModel):
+    """One exact edit: `quote` appears once in the field of the target, and becomes `replacement`."""
+
+    target: str  # "body", or the id of a quiz question or card
+    field: (
+        PatchField  # body for the body; prompt, options, answer or explanation for a question; front or back
+    )
+    quote: str
+    replacement: str
+
+
+class LessonPatch(APIModel):
+    """A fix to a written lesson that changes only the passages reviewer notes are about (lesson_patch)."""
+
+    replacements: list[Replacement] = Field(min_length=1)
+
+
 class FactIssue(APIModel):
     """One mistake the fact check found in a lesson or the gate pool."""
 

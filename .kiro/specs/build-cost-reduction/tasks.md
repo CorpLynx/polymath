@@ -137,17 +137,17 @@ their cost in `DECISIONS.md` with the result.
 
 Task 12 can be done any time after task 1. Task 13 goes with the other specs' tasks.
 
-- [ ] 12. Lesson patch mode
-- [ ] 12.1 `LessonPatch` schema, patch mode in `lesson_writer.md` (version up), server-side
+- [x] 12. Lesson patch mode (also used for fact-check findings)
+- [x] 12.1 `LessonPatch` schema, patch mode in `lesson_writer.md` (version up), server-side
   application with exact-match quotes and the fenced-block rule
   - _Requirements: 11.1, 11.2_
-- [ ] 12.2 Critic loop uses it when every blocking note is `style`; `lesson_check` and
+- [x] 12.2 Critic loop uses it when every blocking note is `style`; `lesson_check` and
   `substance_changes` on the patched lesson; other notes still rewrite whole
   - _Requirements: 11.3, 11.4_
 - [ ] 12.3 Comparison run: patched style issues resolved at least as often as whole rewrites;
   style eval **(quality bar)**
   - _Requirements: 11.6_
-- [ ] 12.4 Expose patch mode for video swaps (accounts-offline-and-reading task 6.7)
+- [x] 12.4 Expose patch mode for video swaps (accounts-offline-and-reading task 6.7)
   - _Requirements: 11.5_
 
 - [ ] 13. Other specs' work

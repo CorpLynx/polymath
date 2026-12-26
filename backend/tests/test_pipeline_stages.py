@@ -20,7 +20,13 @@ from app.pipeline.stages.curriculum_map import drop_known, known
 from app.pipeline.stages.outline import apply_patch, hours_warning, outline_problems
 from app.pipeline.stages.package import finish, long_quotes, risky_word, scrub_links
 from app.pipeline.stages.verify_rank import pick_core, slug, to_source
-from app.pipeline.stages.write_module import gate_size, renumber_gate, renumber_lesson, substance_changes
+from app.pipeline.stages.write_module import (
+    apply_lesson_patch,
+    gate_size,
+    renumber_gate,
+    renumber_lesson,
+    substance_changes,
+)
 from app.schemas.course_package import (
     Card,
     CourseInfo,
@@ -39,6 +45,7 @@ from app.schemas.pipeline import (
     CriticIssue,
     GraphObjective,
     LessonContent,
+    LessonPatch,
     ObjectiveGraph,
     ObjectiveWording,
     Outline,
@@ -46,6 +53,7 @@ from app.schemas.pipeline import (
     OutlineModule,
     OutlinePatch,
     RankedSource,
+    Replacement,
     RevisionChange,
     RevisionOp,
     SourceLocator,
@@ -574,3 +582,54 @@ def test_validator_findings_are_grouped_by_item_and_listed_once() -> None:
             "course": ["a course should have exactly one core text, found 2"],
         },
     }
+
+
+def patched_lesson(
+    content: LessonContent, *edits: tuple[str, str, str, str]
+) -> tuple[LessonContent, list[str]]:
+    patch = LessonPatch(
+        replacements=[Replacement(target=t, field=f, quote=q, replacement=r) for t, f, q, r in edits]
+    )
+    return apply_lesson_patch(content, patch)
+
+
+def test_a_lesson_patch_replaces_exact_text_in_the_body_quiz_and_cards() -> None:
+    before = draft(BODY).model_copy(
+        update={"cards": [Card(id="l-c1", type="basic", front="Atoms count", back="once")]}
+    )
+    after, problems = patched_lesson(
+        before,
+        ("body", "body", "Each atom counts once", "Each atom is counted once"),
+        ("q", "prompt", "P", "Which one?"),
+        ("q", "options", "b", "c"),
+        ("q", "explanation", "E", "Because a is right."),
+        ("l-c1", "back", "once", "exactly once"),
+    )
+    assert problems == []
+    assert "Each atom is counted once [[cite:chem @ ch. 4]]." in after.body_markdown
+    question = after.quiz.questions[0]
+    assert (question.prompt, question.options, question.explanation) == (
+        "Which one?",
+        ["a", "c"],
+        "Because a is right.",
+    )
+    assert after.cards[0].back == "exactly once" and before.cards[0].back == "once"  # the draft is untouched
+    assert patched_lesson(before, ("q", "answer", "a", "b"))[0].quiz.questions[0].answer == "b"
+
+
+def test_bad_lesson_patches_are_refused_with_the_problems_for_the_repair_call() -> None:
+    before = draft(BODY)
+    assert patched_lesson(before, ("body", "body", "not in the lesson", "x"))[1] == [
+        "body: the quote isn't in it; copy it exactly, with enough words to be unique"
+    ]
+    # "bjective" is in "Objective: count atoms." and in the check block's "objective: o1".
+    assert "appears 2 times" in patched_lesson(before, ("body", "body", "bjective", "x"))[1][0]
+    assert patched_lesson(before, ("q9", "prompt", "P", "x"))[1] == [
+        "q9: there is no question or card with this id; use body for the lesson body"
+    ]
+    assert patched_lesson(before, ("q", "front", "P", "x"))[1] == ["q front: a question has no field front"]
+    assert patched_lesson(before, ("q", "options", "z", "x"))[1] == [
+        "q options: quote one option's whole text exactly"
+    ]
+    broken = patched_lesson(before, ("body", "body", "```python\nprint(2 + 2)\n```", "print(2 + 2)"))[1]
+    assert broken == ["the replacements add, remove or break a fenced block; keep every block's fences"]
