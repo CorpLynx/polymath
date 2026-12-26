@@ -477,10 +477,12 @@ async def test_real_builds_keep_issue_counts_but_never_the_issue_text(h: Harness
     assert "roundStats" in saved and "Two options are defensible." not in saved
 
 
-def fact_finding(item_id: str, quote: str, problem: str, correction: str) -> dict[str, Any]:
+def fact_finding(
+    item_id: str, quote: str, problem: str, correction: str, severity: str = "blocker"
+) -> dict[str, Any]:
     return {
         "itemId": item_id,
-        "severity": "blocker",
+        "severity": severity,
         "part": "body",
         "quote": quote,
         "problem": problem,
@@ -560,7 +562,8 @@ async def test_a_rewritten_lesson_is_checked_again_and_its_fix_closes_the_issue(
     monkeypatch.setattr(write_module_stage, "write_lesson", fixes_it)
     monkeypatch.setattr(write_module_stage, "write_gate", fixes_the_gate)
     wrong = fact_finding("m1-l2", "1.00 mol", "Half of 18.02 g of water is 0.500 mol.", "0.500 mol")
-    gate_wrong = fact_finding("m1-g3", "Answer: B", "Option B is wrong; C is right.", "Answer: C")
+    # A minor finding is fixed too.
+    gate_wrong = fact_finding("m1-g3", "Answer: B", "Option B is wrong; C is right.", "Answer: C", "minor")
     checks = answer_fact_checks(h, monkeypatch, {"m1-l2": [wrong], "gate": [gate_wrong]})
     job_id = await h.start()
     assert await execute_build(h.services, job_id, 1) == "succeeded"

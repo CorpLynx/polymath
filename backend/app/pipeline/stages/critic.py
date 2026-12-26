@@ -321,11 +321,10 @@ async def _run(ctx: BuildContext) -> StageResult:
                 }
             )
         # The critic's follow-up sees its own issues; the fact checks own theirs and check again what changed.
+        # Every fact-check finding is fixed, minor ones too: a wrong step that the lesson later corrects is
+        # still wrong, and accuracy is the point of a course.
         critic_blocking = report.blocking()
-        blocking = [
-            *critic_blocking,
-            *(issue for issues in open_facts.values() for issue in issues if issue.severity != "minor"),
-        ]
+        blocking = [*critic_blocking, *(issue for issues in open_facts.values() for issue in issues)]
         stats[-1].blocking = len(blocking)
         previous = Reviewed(content=content, issues=critic_blocking)
         if not blocking:

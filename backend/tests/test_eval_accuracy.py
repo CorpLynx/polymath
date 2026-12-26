@@ -1,5 +1,5 @@
-"""The accuracy eval: planted mistakes must each be caught by a blocking fact-check issue, and the correct
-lesson must get none."""
+"""The accuracy eval: planted mistakes must each be caught by a fact-check finding of any severity (the
+pipeline fixes them all), and the correct lesson must get none."""
 
 from __future__ import annotations
 
@@ -59,11 +59,15 @@ async def test_a_run_passes_only_when_every_plant_is_caught_and_the_clean_lesson
     result = await run_accuracy_eval(provider, 1)
     assert result.passed and result.planted[0].caught == [p.id for p in plants]
 
-    one_minor = [catching(p, "minor" if p.id == "count" else "blocker") for p in plants]
-    false_alarm = {"issues": [issue("18.02 g/mol")]}
-    provider = FakeProvider(script={"fact_check": [false_alarm, {"issues": one_minor}]})
+    minor_ones = [catching(p, "minor") for p in plants]  # a minor finding still gets the mistake fixed
+    provider = FakeProvider(script={"fact_check": [{"issues": []}, {"issues": minor_ones}]})
+    assert (await run_accuracy_eval(provider, 1)).passed
+
+    all_but_count = [catching(p) for p in plants if p.id != "count"]
+    false_alarm = {"issues": [issue("18.02 g/mol", "minor")]}  # a minor false alarm still rewrites the lesson
+    provider = FakeProvider(script={"fact_check": [false_alarm, {"issues": all_but_count}]})
     result = await run_accuracy_eval(provider, 1)
-    assert not result.passed and result.planted[0].missed == ["count"] and result.clean[0].blocking
+    assert not result.passed and result.planted[0].missed == ["count"] and result.clean[0].findings
 
 
 def test_the_offline_run_writes_results_and_fails_without_a_real_checker(tmp_path: Path) -> None:

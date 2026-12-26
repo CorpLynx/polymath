@@ -1,9 +1,10 @@
 """Does the fact check catch mistakes? Runs the real fact_check prompt several times on two versions of one
 lesson (eval/fixtures/accuracy_lesson.yaml):
-- the lesson as written, which is correct: no run may report a blocking issue;
+- the lesson as written, which is correct: no run may report anything, since the pipeline fixes every
+  fact-check finding, minor ones included, and a false alarm would rewrite a correct lesson;
 - the lesson with every mistake in accuracy_plants.yaml planted (a wrong answer key, an arithmetic slip, a
   count that doesn't match, a wrong quiz key, a wrong card, a false claim, a wrong solution): every run must
-  catch every one with a blocking issue that quotes or names it.
+  catch every one with a finding that quotes or names it.
 """
 
 from __future__ import annotations
@@ -36,15 +37,13 @@ class Plant:
     items: tuple[str, ...] = ()
 
     def caught_by(self, issue: FactIssue) -> bool:
-        if issue.severity == "minor":
-            return False
         text = f"{issue.quote} {issue.problem} {issue.correction}".lower()
         return issue.item_id in self.items or any(marker.lower() in text for marker in self.markers)
 
 
 @dataclass
 class AccuracyRun:
-    blocking: list[dict[str, Any]]  # the run's blocking issues, as reported
+    findings: list[dict[str, Any]]  # everything the run reported (the pipeline fixes all of it)
     caught: list[str] = field(default_factory=list)  # planted mistakes found (empty for the clean lesson)
     missed: list[str] = field(default_factory=list)
 
@@ -57,7 +56,7 @@ class AccuracyResult:
 
     @property
     def passed(self) -> bool:
-        return all(not run.blocking for run in self.clean) and all(not run.missed for run in self.planted)
+        return all(not run.findings for run in self.clean) and all(not run.missed for run in self.planted)
 
 
 def load_plants(folder: Path) -> list[Plant]:
@@ -102,10 +101,9 @@ def check_values(text: str) -> dict[str, Any]:
 async def check_once(provider: LLMProvider, values: dict[str, Any], plants: list[Plant]) -> AccuracyRun:
     req = prompts.load("fact_check").request(values)
     report, _ = await complete_structured(provider, req, FactCheckReport)
-    blocking = [issue for issue in report.issues if issue.severity != "minor"]
-    run = AccuracyRun(blocking=[issue.model_dump(mode="json", by_alias=True) for issue in blocking])
+    run = AccuracyRun(findings=[issue.model_dump(mode="json", by_alias=True) for issue in report.issues])
     for p in plants:
-        (run.caught if any(p.caught_by(issue) for issue in blocking) else run.missed).append(p.id)
+        (run.caught if any(p.caught_by(issue) for issue in report.issues) else run.missed).append(p.id)
     return run
 
 
@@ -124,11 +122,13 @@ def accuracy_summary(result: AccuracyResult) -> list[str]:
     for p in result.plants:
         caught = sum(p.id in run.caught for run in result.planted)
         lines.append(f"  {'ok  ' if caught == runs else 'MISS'} {p.id}: {caught}/{runs} ({p.kind})")
-    false_alarms = [len(run.blocking) for run in result.clean]
-    clean_ok = sum(1 for n in false_alarms if n == 0)
-    lines.append(f"clean lesson: {clean_ok}/{len(result.clean)} runs with no blocking issue")
+    clean_ok = sum(1 for run in result.clean if not run.findings)
+    lines.append(f"clean lesson: {clean_ok}/{len(result.clean)} runs with no findings")
     for run in result.clean:
-        lines += [f"  flagged: {issue['quote']!r}: {issue['problem']}" for issue in run.blocking]
+        lines += [
+            f"  flagged ({issue['severity']}): {issue['quote']!r}: {issue['problem']}"
+            for issue in run.findings
+        ]
     lines.append("PASS" if result.passed else "FAIL")
     return lines
 
